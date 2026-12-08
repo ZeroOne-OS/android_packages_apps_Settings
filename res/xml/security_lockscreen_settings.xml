@@ -94,6 +94,46 @@
             android:title="@string/lockscreen_double_line_clock_setting_toggle"
             android:summary="@string/lockscreen_double_line_clock_summary"
             settings:controller="com.android.settings.display.LockscreenClockPreferenceController" />
+
+        <!-- Dark status bar -->
+        <org.zeroone.support.preferences.SystemSettingSwitchPreference
+            android:key="lockscreen_dark_status_bar"
+            android:title="@string/lockscreen_dark_status_bar_title"
+            android:summary="@string/lockscreen_dark_status_bar_summary"
+            android:defaultValue="false" />
+
+        <!-- ATHENA: hide the lock/unlock icon (Settings.System.LOCKSCREEN_HIDE_LOCK_ICON) -->
+        <org.zeroone.support.preferences.SystemSettingSwitchPreference
+            android:key="lockscreen_hide_lock_icon"
+            android:title="@string/athena_lockscreen_hide_lock_icon_title"
+            android:summary="@string/athena_lockscreen_hide_lock_icon_summary"
+            android:defaultValue="false" />
+
+        <!-- ATHENA: lock screen display timeout in ms, 0 = device default
+             (Settings.System.LOCKSCREEN_DISPLAY_TIMEOUT) -->
+        <org.zeroone.support.preferences.SystemSettingListPreference
+            android:key="lockscreen_display_timeout"
+            android:title="@string/athena_lockscreen_display_timeout_title"
+            android:summary="%s"
+            android:dialogTitle="@string/athena_lockscreen_display_timeout_title"
+            android:entries="@array/athena_lockscreen_display_timeout_entries"
+            android:entryValues="@array/athena_lockscreen_display_timeout_values"
+            android:defaultValue="0" />
+
+        <!-- In-display fingerprint icon and animation -->
+        <Preference
+            android:key="udfps_icon_picker"
+            android:title="@string/udfps_icon_picker_title"
+            android:summary="@string/udfps_icon_picker_summary"
+            android:fragment="com.android.settings.biometrics.fingerprint.udfps.UdfpsIconPicker"
+            settings:controller="com.android.settings.biometrics.fingerprint.udfps.UdfpsIconPreferenceController" />
+
+        <Preference
+            android:key="udfps_recognizing_animation"
+            android:title="@string/udfps_recog_animation_effect_title"
+            android:summary="@string/udfps_recog_animation_effect_summary"
+            android:fragment="com.android.settings.biometrics.fingerprint.udfps.UdfpsAnimationPicker"
+            settings:controller="com.android.settings.biometrics.fingerprint.udfps.UdfpsAnimationPreferenceController" />
     </PreferenceCategory>
 
     <PreferenceCategory
@@ -150,6 +190,13 @@
             settings:controller="com.android.settings.display.AmbientDisplaySettingsController">
             <intent android:action="org.lineageos.settings.device.DOZE_SETTINGS" />
         </com.android.settingslib.PrimarySwitchPreference>
+
+        <!-- ATHENA: custom always-on / ambient display brightness -->
+        <Preference
+            android:key="athena_doze_brightness"
+            android:title="@string/athena_doze_brightness_screen_title"
+            android:summary="@string/athena_doze_brightness_screen_summary"
+            android:fragment="com.android.settings.athena.AthenaDozeBrightness" />
 
     </PreferenceCategory>
 

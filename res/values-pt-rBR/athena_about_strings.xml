@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 ATHENA
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="athena_version_summary"><xliff:g id="version" example="1.0 Aegis">%1$s</xliff:g> (<xliff:g id="build_type" example="UNOFFICIAL">%2$s</xliff:g>)</string>
+    <string name="athena_maintainer">Mantenedor: <xliff:g id="name" example="alexssandro56">%1$s</xliff:g></string>
+</resources>

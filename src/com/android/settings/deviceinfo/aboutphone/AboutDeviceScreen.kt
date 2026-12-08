@@ -95,6 +95,7 @@ import com.android.settings.LegalSettings
 import com.android.settings.R
 import com.android.settings.core.SubSettingLauncher
 import com.android.settings.deviceinfo.StorageDashboardFragment
+import com.android.settings.deviceinfo.firmwareversion.AthenaVersion
 import com.android.settings.deviceinfo.firmwareversion.FirmwareVersionSettings
 import com.android.settings.deviceinfo.hardwareinfo.HardwareInfoFragment
 import com.android.settings.wifi.tether.WifiDeviceNameTextValidator
@@ -159,6 +160,12 @@ fun createAboutDeviceComposeView(
 private data class AboutDeviceSnapshot(
     val deviceName: String,
     val zeroOneVersion: String,
+    /** ATHENA: full ro.athena.version; empty when this is not an ATHENA build. */
+    val athenaVersion: String,
+    /** ATHENA: "<display version> (<build type>)". */
+    val athenaSummary: String,
+    /** ATHENA: "Maintainer: <name>", empty when none is set. */
+    val athenaMaintainer: String,
     val lineageVersion: String,
     val androidVersion: String,
     val securityPatch: String,
@@ -190,6 +197,7 @@ private fun AboutDeviceScreen(
     var snapshot by remember { mutableStateOf<AboutDeviceSnapshot?>(null) }
     var showFullKernel by remember { mutableStateOf(false) }
     var showRenameDialog by remember { mutableStateOf(false) }
+    var showAthenaDialog by remember { mutableStateOf(false) }
 
     DisposableEffect(lifecycleOwner) {
         val lifecycleObserver = LifecycleEventObserver { _, event ->
@@ -235,7 +243,14 @@ private fun AboutDeviceScreen(
                     haptic(Haptic.CONFIRM)
                     val summaryText = buildString {
                         appendLine("Device: ${data.deviceName} (${Build.MODEL} / ${Build.DEVICE})")
-                        appendLine("ZeroOne OS: ${data.zeroOneVersion}")
+                        if (data.athenaVersion.isNotEmpty()) {
+                            appendLine("ATHENA: ${data.athenaVersion}")
+                            if (data.athenaMaintainer.isNotEmpty()) {
+                                appendLine(data.athenaMaintainer)
+                            }
+                        } else {
+                            appendLine("ZeroOne OS: ${data.zeroOneVersion}")
+                        }
                         appendLine("Android: ${data.androidVersion}")
                         if (data.securityPatch.isNotBlank()) {
                             appendLine("Security Patch: ${data.securityPatch}")
@@ -267,7 +282,25 @@ private fun AboutDeviceScreen(
             val softwareCount = if (data.securityPatch.isNotBlank()) 5 else 4
             var swIdx = 0
             ConnectedGroup(label = stringResource(R.string.about_bento_section_software)) {
-                ConnectedNavRow(
+                if (data.athenaVersion.isNotEmpty()) {
+                    // ATHENA build: the version row shows ATHENA; tap for the full version.
+                    ConnectedNavRow(
+                        title = stringResource(R.string.athena_version_title),
+                        summary = data.athenaSummary,
+                        icon = Icons.Rounded.AutoAwesome,
+                        tone = ExpressiveTone.PRIMARY,
+                        index = swIdx++,
+                        count = softwareCount,
+                        onClick = { showAthenaDialog = true },
+                        onLongClick = {
+                            copyToClipboard(
+                                context,
+                                context.getString(R.string.athena_version_title),
+                                data.athenaVersion,
+                            )
+                        },
+                    )
+                } else ConnectedNavRow(
                     title = stringResource(R.string.zeroone_about_zeroone_version),
                     summary = "${data.zeroOneVersion} · zero-17",
                     icon = Icons.Rounded.AutoAwesome,
@@ -474,6 +507,29 @@ private fun AboutDeviceScreen(
         }
     }
 
+    if (showAthenaDialog) {
+        AlertDialog(
+            onDismissRequest = { showAthenaDialog = false },
+            title = { Text(stringResource(R.string.athena_version_title)) },
+            text = {
+                Text(
+                    buildString {
+                        append(data.athenaVersion)
+                        if (data.athenaMaintainer.isNotEmpty()) {
+                            append("\n")
+                            append(data.athenaMaintainer)
+                        }
+                    }
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = { showAthenaDialog = false }) {
+                    Text(stringResource(android.R.string.ok))
+                }
+            },
+        )
+    }
+
     if (showRenameDialog) {
         RenameDeviceDialog(
             currentName = data.deviceName,
@@ -577,7 +633,8 @@ private fun AboutExpressiveHero(
                 contentColor = colors.onSurface,
             )
             ExpressiveChip(
-                label = "ZeroOne OS ${data.zeroOneVersion}",
+                label = if (data.athenaVersion.isNotEmpty()) "ATHENA ${data.athenaSummary}"
+                else "ZeroOne OS ${data.zeroOneVersion}",
                 icon = Icons.Rounded.AutoAwesome,
                 containerColor = colors.surfaceContainerLowest,
                 contentColor = colors.onSurface,
@@ -764,6 +821,11 @@ private fun readFastPlaceholder(context: Context): AboutDeviceSnapshot {
         deviceName = deviceName,
         zeroOneVersion = SystemProperties.get(PROP_ZEROONE_VERSION, Build.VERSION.RELEASE)
             .ifBlank { Build.VERSION.RELEASE },
+        athenaVersion = AthenaVersion.getVersion(),
+        athenaSummary = if (AthenaVersion.isAthenaBuild()) {
+            AthenaVersion.getSummary(context).toString()
+        } else "",
+        athenaMaintainer = AthenaVersion.getMaintainerLine(context)?.toString().orEmpty(),
         lineageVersion = SystemProperties.get(PROP_LINEAGE_VERSION, ""),
         androidVersion = Build.VERSION.RELEASE,
         securityPatch = DeviceInfoUtils.getSecurityPatch().orEmpty(),

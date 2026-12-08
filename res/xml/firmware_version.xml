@@ -37,7 +37,7 @@
         android:summary="@string/summary_placeholder"
         settings:enableCopying="true"
         settings:searchable="false"
-        settings:controller="com.android.settings.deviceinfo.firmwareversion.ZeroOneVersionPreferenceController"/>
+        settings:controller="com.android.settings.deviceinfo.firmwareversion.AthenaVersionDetailPreferenceController"/>
 
     <!-- Security patch -->
     <Preference

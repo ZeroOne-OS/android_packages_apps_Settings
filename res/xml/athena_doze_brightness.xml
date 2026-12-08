@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 ATHENA
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="athena_doze_brightness_screen"
+    android:title="@string/athena_doze_brightness_screen_title">
+
+    <!-- Settings.System.DOZE_BRIGHTNESS, 0-255 (0 = device default). Persisted by AthenaDozeBrightness. -->
+    <org.zeroone.support.preferences.CustomSeekBarPreference
+        android:key="doze_brightness"
+        android:title="@string/athena_doze_brightness_title"
+        android:persistent="false"
+        android:max="255"
+        settings:min="0"
+        settings:interval="1" />
+
+    <!-- Settings.System.PULSE_BRIGHTNESS, 0-255 (0 = device default). -->
+    <org.zeroone.support.preferences.CustomSeekBarPreference
+        android:key="pulse_brightness"
+        android:title="@string/athena_pulse_brightness_title"
+        android:persistent="false"
+        android:max="255"
+        settings:min="0"
+        settings:interval="1" />
+
+    <org.zeroone.support.preferences.SystemSettingSwitchPreference
+        android:key="doze_brightness_force"
+        android:title="@string/athena_doze_brightness_force_title"
+        android:summary="@string/athena_doze_brightness_force_summary"
+        android:defaultValue="false" />
+
+    <com.android.settingslib.widget.FooterPreference
+        android:key="athena_doze_brightness_footer"
+        android:title="@string/athena_doze_brightness_footer"
+        android:selectable="false"
+        settings:searchable="false" />
+</PreferenceScreen>

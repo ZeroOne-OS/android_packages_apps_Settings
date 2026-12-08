@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 ATHENA
+     SPDX-License-Identifier: Apache-2.0
+
+     pt-BR for the ZeroOne homepage and redesign strings (res-zeroone/values/strings.xml).
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="top_level_connectivity">Conectividade</string>
+    <string name="top_level_personalize">Personalizar</string>
+    <string name="top_level_system">Sistema</string>
+    <string name="top_level_info">Informações</string>
+    <string name="wellbeing_title">Bem-estar digital e controle parental</string>
+    <string name="wellbeing_summary">Tempo de uso, timers de apps, programações para dormir</string>
+    <string name="window_blurs">Permitir desfoque no nível da janela</string>
+    <string name="heads_up_blur_title">Desfocar notificações flutuantes</string>
+    <string name="heads_up_blur_summary">Dá às notificações pop-up o mesmo fundo fosco da aba de notificações</string>
+    <string name="zeroone_home_this_device">Este dispositivo</string>
+    <string name="zeroone_home_os_subtitle">ZeroOne OS %1$s · Android %2$s</string>
+    <string name="zeroone_home_up_to_date">Atualizado</string>
+    <string name="zeroone_home_patch">Patch de %1$s</string>
+    <string name="zeroone_home_hub_summary">Animação de inicialização, Play Integrity, animações</string>
+    <string name="zeroone_home_hub_cd">Abrir o ZeroOne Hub</string>
+    <string name="zeroone_home_more_settings">Mais configurações</string>
+    <string name="zeroone_cat_display_style">Tela e estilo</string>
+    <string name="zeroone_cat_sound_haptics">Som e vibração</string>
+    <string name="zeroone_cat_battery_perf">Bateria e desempenho</string>
+    <string name="zeroone_cat_privacy_security">Privacidade e segurança</string>
+    <string name="zeroone_home_tile_zeroone_sub">Personalizações</string>
+    <string name="zeroone_home_tile_battery_charging">Carregando · %1$d%%</string>
+    <string name="zeroone_home_tile_display_dark">%1$d Hz · Escuro</string>
+    <string name="zeroone_home_tile_display_light">%1$d Hz · Claro</string>
+    <string name="zeroone_home_chip_qs">CR · %1$s</string>
+    <string name="zeroone_home_chip_dark">Escuro</string>
+    <string name="zeroone_home_chip_light">Claro</string>
+    <string name="zeroone_home_chip_colors">Cores</string>
+    <string name="zeroone_qt_mobile_data">Dados móveis</string>
+    <string name="zeroone_qt_hotspot">Ponto de acesso</string>
+    <string name="zeroone_qt_airplane">Modo avião</string>
+    <string name="zeroone_qt_on">Ativado</string>
+    <string name="zeroone_qt_off">Desativado</string>
+    <string name="zeroone_about_copy_info">Copiar informações</string>
+    <string name="zeroone_about_open_hub">Abrir o Hub</string>
+    <string name="zeroone_about_storage_used_of">de %1$s usados</string>
+    <string name="zeroone_about_imei_hold">Toque para ver</string>
+    <string name="zeroone_about_zeroone_version">Versão do ZeroOne</string>
+    <string name="zeroone_about_copied_toast">Informações do dispositivo copiadas</string>
+    <string name="zeroone_home_customize">Personalizar layout</string>
+    <string name="zeroone_home_customize_title">Layout e ícones das Configurações</string>
+    <string name="zeroone_home_layout_section">Estilo da tela inicial</string>
+    <string name="zeroone_home_layout_bento_compact">Compacto</string>
+    <string name="zeroone_home_layout_list">Lista</string>
+    <string name="zeroone_home_columns_section">Colunas da grade</string>
+    <string name="zeroone_home_columns_auto">Automático</string>
+    <string name="zeroone_home_columns_two">2 colunas</string>
+    <string name="zeroone_home_columns_three">3 colunas</string>
+    <string name="zeroone_home_icon_shape_section">Formato do fundo dos ícones</string>
+    <string name="zeroone_icon_shape_scallop">Estrela</string>
+    <string name="zeroone_icon_shape_circle">Círculo</string>
+    <string name="zeroone_icon_shape_squircle">Squircle</string>
+    <string name="zeroone_icon_shape_rounded">Arredondado</string>
+    <string name="zeroone_icon_shape_none">Sem fundo</string>
+    <string name="zeroone_home_cards_section">Cartões do topo</string>
+    <string name="zeroone_home_show_hero">Cartão do dispositivo</string>
+    <string name="zeroone_home_show_hub">Cartão do ZeroOne Hub</string>
+    <string name="zeroone_home_bento_tiles_section">Organizar, redimensionar e colorir cartões</string>
+    <string name="zeroone_home_card_size_section">Tamanho dos cartões</string>
+    <string name="zeroone_home_size_compact">Compacto</string>
+    <string name="zeroone_home_size_balanced">Médio</string>
+    <string name="zeroone_home_size_large">Grande</string>
+    <string name="zeroone_home_color_mode_section">Estilo de cor dos cartões</string>
+    <string name="zeroone_home_color_dynamic">Dinâmico</string>
+    <string name="zeroone_home_color_neutral">Neutro</string>
+    <string name="zeroone_home_color_custom">Personalizado</string>
+    <string name="zeroone_home_card_width_tile">Bloco</string>
+    <string name="zeroone_home_card_width_wide">Largo</string>
+    <string name="zeroone_home_card_color_auto">Automático</string>
+    <string name="zeroone_home_open_icon_packs">Pacotes de ícones e Theme Store</string>
+    <string name="zeroone_home_open_icon_packs_summary">Mude os ícones do sistema, das Configurações e da barra de status</string>
+    <string name="zeroone_home_reset_layout">Redefinir</string>
+    <string name="zeroone_home_done">Concluído</string>
+</resources>

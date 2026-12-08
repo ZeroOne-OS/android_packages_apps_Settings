@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 ATHENA
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="athena_home_version">ATHENA <xliff:g id="version" example="1.0 Aegis">%1$s</xliff:g> · Android <xliff:g id="android" example="17">%2$s</xliff:g></string>
+    <string name="athena_home_header_cd">Abrir o AthenaCenter</string>
+    <string name="athena_home_center_summary">Personalizações, atualizações e ajustes da ATHENA</string>
+    <string name="athena_home_group_connectivity">Conectividade</string>
+    <string name="athena_home_group_device">Aparelho</string>
+    <string name="athena_home_group_personalization">Personalização</string>
+    <string name="athena_home_group_privacy">Privacidade e segurança</string>
+    <string name="athena_home_group_system">Sistema</string>
+    <string name="athena_home_group_more">Mais configurações</string>
+    <string name="athena_home_lockscreen_summary">Relógio, atalhos e o que mostrar</string>
+    <string name="athena_home_smart_pixels_summary">Proteção contra burn-in e economia de energia</string>
+    <string name="athena_home_statusbar_title">Barra de status e painel rápido</string>
+    <string name="athena_home_statusbar_summary">Barra de bateria, ícones de rede, cor do logo, vibração do painel</string>
+    <string name="athena_home_doze_brightness_title">Brilho do Always-on Display</string>
+    <string name="athena_home_doze_brightness_summary">Brilho personalizado para o Always-on Display e o display ambiente</string>
+</resources>

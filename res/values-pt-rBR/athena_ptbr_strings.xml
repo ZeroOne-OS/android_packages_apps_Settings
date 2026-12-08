@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 ATHENA
+     SPDX-License-Identifier: Apache-2.0
+
+     pt-BR for strings added by ZeroOne OS and ATHENA that had no Brazilian Portuguese
+     translation (zeroone_strings.xml, zeroone_extra_strings.xml, the zo_* entries of
+     cm_strings.xml and athena_strings.xml).
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- athena_strings.xml: volume steps -->
+    <string name="volume_steps_title">Níveis de volume</string>
+    <string name="volume_steps_summary">Controle a quantidade de níveis de cada tipo de áudio</string>
+    <string name="max_music_volume_title">Mídia</string>
+    <string name="max_call_volume_title">Chamadas</string>
+    <string name="max_alarm_volume_title">Alarmes</string>
+    <string name="steps_unit">níveis</string>
+    <string name="max_ring_volume_title">Toque</string>
+    <string name="max_notification_volume_title">Notificação</string>
+
+    <!-- cm_strings.xml: ZeroOne additions -->
+    <string name="zo_display_refresh_rate_limit">Taxa de atualização</string>
+    <string name="zo_display_refresh_rate_adaptive">Adaptável (<xliff:g id="minimum" example="60">%1$d</xliff:g>–<xliff:g id="maximum" example="120">%2$d</xliff:g> Hz)</string>
+    <string name="zo_display_refresh_rate_custom">Personalizada</string>
+    <string name="zo_aod_clock_style">Estilo do relógio</string>
+    <string name="zo_aod_clock_shared">Também se aplica à tela de bloqueio</string>
+    <string name="zo_aod_clock_default">Relógio padrão</string>
+    <string name="zo_aod_fingerprint_ring">Anel de impressão digital com a tela desligada</string>
+    <string name="zo_aod_fingerprint_ring_summary">Mostra um anel na tela sempre ativada. Quando a tela sempre ativada estiver desligada, mostra o anel depois de bloquear e quando você tocar ou levantar o smartphone</string>
+    <string name="zo_app_refresh_rate_title">Taxa de atualização por app</string>
+    <string name="zo_app_refresh_rate_summary">Escolha uma taxa de atualização para cada app</string>
+    <string name="zo_app_refresh_rate_default">Padrão do sistema</string>
+
+    <!-- zeroone_strings.xml -->
+    <string name="zeroone_version_title">Versão do ZeroOne</string>
+    <string name="zeroone_hub_summary">Personalização, Play Integrity, animação de inicialização</string>
+    <string name="zeroone_state_on">Ativado</string>
+    <string name="zeroone_state_off">Desativado</string>
+    <string name="zeroone_blur_controls_title">Controles de vidro e desfoque</string>
+    <string name="zeroone_blur_reset">Redefinir</string>
+    <string name="zeroone_blur_preview_headsup_title">Mensagem</string>
+    <string name="zeroone_blur_preview_headsup_body">Prévia da notificação flutuante fosca</string>
+    <string name="zeroone_blur_section_shade">Aba de notificações</string>
+    <string name="zeroone_blur_section_headsup">Notificações flutuantes</string>
+    <string name="zeroone_blur_section_volume">Painel de volume</string>
+    <string name="zeroone_blur_opacity_title">Opacidade do fundo</string>
+    <string name="zeroone_blur_opacity_default">Padrão</string>
+    <string name="zeroone_blur_headsup_intensity_title">Intensidade do desfoque das notificações flutuantes</string>
+    <string name="zeroone_blur_headsup_corner_radius_title">Arredondamento dos cantos das notificações flutuantes</string>
+    <string name="zeroone_blur_volume_intensity_title">Intensidade do desfoque do painel de volume</string>
+    <string name="zeroone_blur_volume_zero_note">Em 0%, o desfoque do painel de volume fica desativado sobre apps e jogos</string>
+    <string name="zeroone_qs_title">Configurações rápidas</string>
+    <string name="zeroone_reverse_charging_title">Carregamento reverso</string>
+    <string name="zeroone_reverse_charging_summary_wired">Carregue outros dispositivos pelo USB-C</string>
+    <string name="zeroone_reverse_charging_summary_wireless">Compartilhe a bateria sem fio com outros dispositivos</string>
+
+    <!-- zeroone_extra_strings.xml -->
+    <string name="zeroone_version">Versão do ZeroOne</string>
+    <string name="soc_model">Modelo do SoC</string>
+    <string name="zeroone_summary">Criado por %s</string>
+    <string name="zeroone_maintainer_unofficial">Mantenedor não oficial</string>
+    <string name="zeroone_whats_new">Novidades</string>
+    <string name="zeroone_official_title">Você sabia?</string>
+    <string name="zeroone_official_summary">Você está usando uma versão oficial do ZeroOne.</string>
+    <string name="notification_sound_vib_screen_on_title">Notificações insistentes</string>
+    <string name="heads_up_notifications_title">Notificações flutuantes</string>
+    <string name="heads_up_blacklist_title">Bloqueio de notificações flutuantes</string>
+    <string name="swipe_to_screenshot_gesture_title">Deslizar para capturar a tela</string>
+    <string name="swipe_to_screenshot_gesture_summary">Deslize três dedos para fazer uma captura de tela</string>
+    <string name="incall_vibrate_connect_summary">Vibrar quando a chamada for conectada</string>
+    <string name="incall_vibrate_call_wait_summary">Vibrar enquanto a chamada estiver em espera</string>
+    <string name="incall_vibrate_disconnect_summary">Vibrar quando a chamada for encerrada</string>
+    <string name="prevent_ringing_option_normal">Normal</string>
+    <string name="app_list_loading">Carregando apps…</string>
+    <string name="wifi_band_24ghz_and_5ghz">2,4 GHz e 5 GHz</string>
+    <string name="wifi_band_24ghz_and_6ghz">2,4 GHz e 6 GHz</string>
+    <string name="doze_on_charge_category">Opções de carregamento</string>
+    <string name="factory_reset_battery_low_dialog_message">Para redefinir para a configuração original, a bateria precisa estar com pelo menos 15%.\n\nConecte o carregador para continuar.</string>
+    <string name="factory_reset_battery_low_dialog_button_text">Entendi</string>
+    <string name="selinux_status">Status do SELinux</string>
+    <string name="selinux_status_permissive">Permissivo</string>
+    <string name="selinux_status_enforcing">Obrigatório</string>
+    <string name="notification_vibration_pattern_title">Padrão de vibração das notificações</string>
+    <string name="notification_custom_vibrate_title">Padrão de vibração personalizado</string>
+    <string name="notification_custom_vibrate_summary">Substitui apenas o padrão do sistema\nO padrão definido pelo app tem prioridade</string>
+    <string name="notification_custom_vibrate_slider1">Vibrar por</string>
+    <string name="notification_custom_vibrate_slider2">Pausar por</string>
+    <string name="navbar_gesture_handle_category">Barra de gestos</string>
+    <string name="scroll_fling_haptic_feedback_title">Vibrar ao rolar rapidamente</string>
+    <string name="scroll_fling_haptic_feedback_summary">Vibra ao chegar ao fim de uma lista rolada com um gesto rápido</string>
+    <string name="app_lock_customization_category">Personalização</string>
+    <string name="app_lock_apps_category">Apps bloqueados</string>
+    <string name="app_lock_auto_biometric_prompt_title">Solicitação biométrica automática</string>
+    <string name="app_lock_auto_biometric_prompt_summary">Mostra a solicitação de desbloqueio assim que um app bloqueado é aberto</string>
+    <string name="app_lock_relock_behavior_title">Quando bloquear de novo</string>
+    <string name="app_lock_relock_behavior_after_timeout">Depois do tempo limite</string>
+    <string name="app_lock_relock_behavior_screen_off">Quando a tela desligar</string>
+    <string name="app_lock_grace_period_title">Tempo para bloquear de novo</string>
+    <string name="app_lock_grace_period_immediately">Imediatamente</string>
+    <string name="app_lock_separate_credential_title">Credencial do bloqueio de apps</string>
+    <string name="app_lock_separate_credential_none">Credencial do dispositivo (padrão)</string>
+    <string name="app_lock_separate_credential_pin">PIN separado</string>
+    <string name="app_lock_separate_credential_pattern">Padrão separado</string>
+    <string name="app_lock_credential_set_pin">Definir PIN separado</string>
+    <string name="app_lock_credential_set_pattern">Definir padrão separado</string>
+    <string name="app_lock_credential_remove">Usar a credencial do dispositivo</string>
+    <string name="app_lock_no_lockable_apps">Nenhum app oferece suporte ao bloqueio de apps</string>
+    <plurals name="app_lock_summary_count">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> app bloqueado</item>
+        <item quantity="many"><xliff:g id="count" example="3">%d</xliff:g> apps bloqueados</item>
+        <item quantity="other"><xliff:g id="count" example="3">%d</xliff:g> apps bloqueados</item>
+    </plurals>
+    <string name="zeroone_customizations_title">Personalizações do ZeroOne</string>
+    <string name="zeroone_customizations_summary">Personalize visual, animações, desfoque e controles</string>
+    <string name="security_dialog_title">Atualizações de segurança</string>
+    <string name="security_dialog_neutral_button">Boletins de segurança do AOSP</string>
+    <string name="android_security_title">Nível do patch de segurança do AOSP</string>
+    <string name="android_security_summary">As atualizações de segurança do Android são um conjunto de patches para a plataforma Android e para os binários do fabricante que a fazem funcionar. Como esses binários têm código fechado, dependemos dos fabricantes de componentes para fornecê-los às OEMs e das OEMs para entregá-los aos usuários, para que possamos incluí-los nas nossas versões. Como não temos nenhum controle sobre esse processo, deixamos claro que só atualizamos o nível do patch de segurança nos repositórios que vêm do Android Open Source Project. Em geral, o nível do patch de segurança do fabricante será o da ROM original mais recente.</string>
+    <string name="vendor_security_title">Nível do patch do fabricante</string>
+    <string name="hide_developer_status_title">Ocultar o status de desenvolvedor</string>
+    <string name="hide_developer_status_summary">Oculta o status de desenvolvedor dos apps selecionados</string>
+    <string name="override_mock_location_restriction_title">Ignorar a restrição de local fictício</string>
+    <string name="override_mock_location_restriction_summary">Informa locais fictícios como reais para que os apps não consigam detectar nem restringir provedores de local fictício</string>
+    <string name="settings_suggestions_title">Procurando outras configurações?</string>
+    <string name="button_settings_title">Configurações dos botões</string>
+    <string name="zeroone_suggestion_welcome_title">Boas-vindas ao ZeroOne</string>
+    <string name="zeroone_suggestion_welcome_summary">Conheça sua nova ROM e deixe-a do seu jeito</string>
+    <string name="zeroone_suggestion_gamespace_summary">Otimize sua experiência em jogos</string>
+    <string name="zeroone_suggestion_customizations_title">Personalizações do ZeroOne</string>
+    <string name="zeroone_suggestion_customizations_summary">Personalize a aparência e o comportamento do dispositivo</string>
+    <string name="zeroone_suggestion_spoofing_title">Spoofing</string>
+    <string name="zeroone_suggestion_spoofing_summary">Gerencie a impressão digital e as propriedades do dispositivo</string>
+    <string name="zeroone_suggestion_button_settings_title">Configurações dos botões</string>
+    <string name="zeroone_suggestion_button_settings_summary">Configure as ações dos botões físicos</string>
+    <string name="always_on_display_schedule_title">Programação da tela sempre ativada</string>
+    <string name="transient_task_mode_title">Modo de tarefas transitórias</string>
+    <string name="transient_task_mode_dialog_title">Modo de tarefas transitórias (reinicie o dispositivo para aplicar)</string>
+    <string name="transient_task_mode_summary">Remove os apps dos recentes quando a última atividade é fechada com o botão Voltar.</string>
+    <string name="transient_task_mode_default">Desativado (padrão)</string>
+    <string name="transient_task_mode_allow">Ativado (alguns apps continuam)</string>
+    <string name="transient_task_mode_force">Forçado (ignora o comportamento do app)</string>
+    <string name="reset_auto_brightness_adjustment_title">Redefinir preferência</string>
+    <string name="reset_auto_brightness_adjustment_summary">Faz o sistema esquecer sua preferência de brilho e voltar ao padrão</string>
+    <string name="reset_auto_brightness_adjustment_done">A preferência de brilho automático foi redefinida</string>
+    <string name="billing_cycle_hours_left">{count, plural,
+        =1      {Falta # hora}
+        one     {Falta # hora}
+        other   {Faltam # horas}
+        }</string>
+    <string name="cycle_type_weekly_sub">Dia de cada semana:\n1 = segunda-feira</string>
+    <string name="ambient_time_out_title">Tempo limite das notificações na tela ambiente</string>
+    <string name="ambient_time_out_summary">%1$d segundos</string>
+    <string name="clear_calling_footer">Para proteger sua privacidade, a Chamada nítida nunca envia áudio nem conversas ao Google. A Chamada nítida está disponível dependendo da sua rede Wi‑Fi e móvel.</string>
+    <string name="clear_calling_title">Chamada nítida</string>
+    <string name="clear_calling_toggle">Usar a Chamada nítida</string>
+    <string name="clear_calling_topintro">Reduz os ruídos de fundo durante as chamadas</string>
+    <string name="color_mode_balance_red">Intensidade do vermelho</string>
+    <string name="color_mode_balance_green">Intensidade do verde</string>
+    <string name="color_mode_balance_blue">Intensidade do azul</string>
+    <string name="keywords_color_balance">cor, equilíbrio de cores, correção de cor, vermelho, verde, azul, LiveDisplay</string>
+    <string name="color_mode_advanced_category">Controles avançados</string>
+    <string name="color_temperature_title">Temperatura de cor</string>
+    <string name="color_temperature_start_label">Quente</string>
+    <string name="color_temperature_end_label">Fria</string>
+    <string name="color_saturation_title">Saturação</string>
+    <string name="keywords_color_saturation">cor, temperatura de cor, quente, fria, LiveDisplay</string>
+    <string name="color_hue_title">Matiz</string>
+    <string name="color_contrast_title">Contraste</string>
+    <string name="color_picture_brightness_title">Brilho da imagem</string>
+    <string name="accessibility_slider_haptics_category_title">Controles deslizantes</string>
+    <string name="accessibility_brightness_slider_haptic_title">Vibração no controle de brilho</string>
+    <string name="accessibility_volume_dialog_haptic_title">Vibração no controle de volume</string>
+    <string name="status_bar_shade_split_percentage_title">Proporção da divisão da aba</string>
+    <string name="status_bar_shade_split_percentage_summary">Notificações %1$d%% · Configurações rápidas %2$d%%</string>
+    <string name="status_bar_shade_split_more_quick_settings">Mais Configurações rápidas</string>
+    <string name="status_bar_shade_split_more_notifications">Mais notificações</string>
+    <string name="keywords_shade_split_ratio">aba, divisão, proporção, notificações, configurações rápidas, limite</string>
+    <string name="edge_grip_suppression_title">Largura da rejeição de toque nas bordas</string>
+    <string name="edge_grip_suppression_summary">Ajusta a largura da rejeição de toques nas bordas curvas. 3 é a largura original</string>
+    <string name="notification_summarization_model_title">Modelo no dispositivo</string>
+    <string name="notification_summarization_model_summary">Baixe, atualize ou exclua o modelo que escreve os resumos</string>
+    <string name="about_bento_metric_android">Android</string>
+    <string name="about_bento_metric_codename">Codinome</string>
+    <string name="about_bento_metric_build_type">Versão</string>
+    <string name="about_bento_tap_to_rename">Toque para renomear o dispositivo</string>
+    <string name="about_bento_storage_used">%1$s usados de %2$s GB</string>
+    <string name="about_bento_section_hardware">Especificações de hardware</string>
+    <string name="about_bento_spec_processor">Processador</string>
+    <string name="about_bento_spec_memory">Memória</string>
+    <string name="about_bento_spec_battery">Bateria</string>
+    <string name="about_bento_spec_display">Tela</string>
+    <string name="about_bento_ram_value">%1$d GB de RAM</string>
+    <string name="about_bento_rom_value">%1$s GB de armazenamento</string>
+    <string name="about_bento_battery_value">%1$d mAh</string>
+    <string name="about_bento_section_software">Software e segurança</string>
+    <string name="about_bento_section_details">Detalhes e ferramentas</string>
+    <string name="about_bento_more_info_summary">Status do chip, IMEI, IP e MAC, tempo de atividade, informações legais</string>
+    <string name="about_bento_hardware_summary">Modelo, número de série, detalhes do hardware</string>
+    <string name="about_bento_copy_summary_title">Copiar resumo do dispositivo</string>
+    <string name="about_bento_copy_summary_subtitle">Copia informações da ROM, da versão, do kernel e do hardware</string>
+    <string name="about_bento_kernel_tap_hint">Toque para mostrar o kernel completo, mantenha pressionado para copiar</string>
+    <string name="about_bento_dev_enabled_badge">Dev</string>
+    <string name="about_bento_official_badge">Oficial</string>
+    <string name="about_bento_rename_error">Digite um nome de dispositivo válido</string>
+</resources>

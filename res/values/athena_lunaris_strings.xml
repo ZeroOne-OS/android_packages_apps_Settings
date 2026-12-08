@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Lunaris AOSP
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+
+    <!-- Adaptive playback -->
+    <string name="adaptive_playback_title">Adaptive playback</string>
+    <string name="adaptive_playback_summary">Pause media when volume is muted and resume it by increasing volume within the timeout</string>
+    <string name="adaptive_playback_intro_text">Automatically pauses media when the volume is muted and will resume automatically when volume is restored within the set time</string>
+    <string name="adaptive_playback_timeout_title">Playback timeout</string>
+    <string name="adaptive_playback_enabled">Use adaptive playback</string>
+    <string name="adaptive_playback_timeout_none">No timeout</string>
+    <string name="adaptive_playback_timeout_none_summary">On (no timeout)</string>
+    <string name="adaptive_playback_timeout_30_secs">30 seconds</string>
+    <string name="adaptive_playback_timeout_30_secs_summary">On (30 seconds)</string>
+    <string name="adaptive_playback_timeout_1_min">1 minute</string>
+    <string name="adaptive_playback_timeout_1_min_summary">On (1 minute)</string>
+    <string name="adaptive_playback_timeout_2_min">2 minutes</string>
+    <string name="adaptive_playback_timeout_2_min_summary">On (2 minutes)</string>
+    <string name="adaptive_playback_timeout_5_min">5 minutes</string>
+    <string name="adaptive_playback_timeout_5_min_summary">On (5 minutes)</string>
+    <string name="adaptive_playback_timeout_10_min">10 minutes</string>
+    <string name="adaptive_playback_timeout_10_min_summary">On (10 minutes)</string>
+    <string name="adaptive_playback_disabled_summary">Off</string>
+    <string name="adaptive_playback_screen_title">Adaptive playback</string>
+
+    <!-- Lock screen dark status bar -->
+    <string name="lockscreen_dark_status_bar_title">Dark status bar</string>
+    <string name="lockscreen_dark_status_bar_summary">Always use dark status bar icons on the lock screen</string>
+
+    <!-- Dialog and toast blur -->
+    <string name="dialog_blur_section_title">Dialogs and Toasts</string>
+    <string name="dialog_blur_title">Dialog and toast blur</string>
+    <string name="dialog_blur_summary">Blur the background of system dialogs and toasts</string>
+
+    <!-- Smart Pixels -->
+    <string name="smart_pixels_warning_text">Smart pixels is a power saving feature. Depending on how many pixels you decide to turn off, you could see improvement in battery life. Note that in some cases it can result in unresponsive areas on touch screen</string>
+    <string name="smart_pixels_title">Smart Pixels</string>
+    <string name="smart_pixels_summary">Save battery by shutting off extra pixels</string>
+    <string name="smart_pixels_enable_title">Enable Smart Pixels</string>
+    <string name="smart_pixels_percent">Percent of pixels to disable</string>
+
+    <!-- Play Store detach -->
+    <string name="play_store_detach_title">Detach from Play Store</string>
+    <string name="play_store_detach_summary">Hide selected apps from Google Play Store to prevent updates</string>
+    <string name="play_store_detach_enable">Detach apps from Play Store</string>
+    <string name="play_store_detach_apps">Detached apps</string>
+    <string name="play_store_detach_apps_count">Detached apps (<xliff:g id="count" example="3">%1$d</xliff:g>)</string>
+    <string name="play_store_detach_loading">Loading apps…</string>
+    <string name="play_store_detach_no_apps">No apps found</string>
+    <string name="play_store_detach_footer">Selected apps are hidden from Google Play Store so they will not appear in updates or auto-update. Reopen Play Store if it is already running for changes to take effect.</string>
+    <string name="play_store_detach_save_failed">Could not save app selection</string>
+
+    <!-- Application downgrade -->
+    <string name="app_downgrade_title">Allow app downgrade</string>
+    <string name="app_downgrade_summary">This allows you to downgrade applications. Note that this may lead to crashes and data corruption.</string>
+
+    <!-- In-display fingerprint icon and animation -->
+    <string name="udfps_icon_picker_title">Fingerprint icon</string>
+    <string name="udfps_icon_picker_summary">Choose the icon shown over the in-display fingerprint sensor</string>
+    <string name="udfps_icon_default">Glow ring</string>
+    <string name="udfps_recog_animation_effect_title">Fingerprint animation</string>
+    <string name="udfps_recog_animation_effect_summary">Choose the animation played while a fingerprint is being recognized</string>
+    <string name="udfps_animation_none">None</string>
+</resources>

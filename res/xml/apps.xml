@@ -166,4 +166,19 @@
         android:entryValues="@array/transient_task_mode_values"
         android:defaultValue="0" />
 
+    <!-- Play Store detach -->
+    <com.android.settingslib.PrimarySwitchPreference
+        android:key="play_store_detach"
+        android:title="@string/play_store_detach_title"
+        android:summary="@string/play_store_detach_summary"
+        android:fragment="com.android.settings.applications.playstore.PlayStoreDetachSettings"
+        settings:controller="com.android.settings.applications.playstore.PlayStoreDetachPreferenceController" />
+
+    <!-- Application downgrade -->
+    <lineageos.preference.GlobalSettingSwitchPreference
+        android:key="pm_downgrade_allowed"
+        android:title="@string/app_downgrade_title"
+        android:summary="@string/app_downgrade_summary"
+        android:defaultValue="false" />
+
 </PreferenceScreen>

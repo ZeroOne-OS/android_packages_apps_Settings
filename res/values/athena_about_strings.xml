@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 ATHENA
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- About phone: title of the ATHENA version entry. Product name, do not translate. -->
+    <string name="athena_version_title" translatable="false">ATHENA</string>
+    <!-- About phone: summary of the ATHENA version entry, e.g. "1.0 Aegis (UNOFFICIAL)". -->
+    <string name="athena_version_summary"><xliff:g id="version" example="1.0 Aegis">%1$s</xliff:g> (<xliff:g id="build_type" example="UNOFFICIAL">%2$s</xliff:g>)</string>
+    <!-- About phone: who maintains this ATHENA build. -->
+    <string name="athena_maintainer">Maintainer: <xliff:g id="name" example="alexssandro56">%1$s</xliff:g></string>
+</resources>

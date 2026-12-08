@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 ATHENA
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="athena_lockscreen_display_timeout_title">Tempo limite da tela de bloqueio</string>
+    <string name="athena_lockscreen_display_timeout_summary">Por quanto tempo a tela de bloqueio fica acesa sem atividade</string>
+    <string name="athena_timeout_device_default">Padrão do aparelho</string>
+    <string name="athena_timeout_5_seconds">5 segundos</string>
+    <string name="athena_timeout_10_seconds">10 segundos</string>
+    <string name="athena_timeout_15_seconds">15 segundos</string>
+    <string name="athena_timeout_30_seconds">30 segundos</string>
+    <string name="athena_timeout_1_minute">1 minuto</string>
+    <string name="athena_timeout_2_minutes">2 minutos</string>
+    <string name="athena_lockscreen_hide_lock_icon_title">Ocultar ícone de cadeado</string>
+    <string name="athena_lockscreen_hide_lock_icon_summary">Oculta o ícone de bloqueio e desbloqueio na tela de bloqueio. O ícone da impressão digital continua</string>
+
+    <string name="athena_doze_brightness_screen_title">Brilho do Always-on Display</string>
+    <string name="athena_doze_brightness_screen_summary">Brilho personalizado para o Always-on Display e o display ambiente</string>
+    <string name="athena_doze_brightness_title">Brilho do Always-on Display</string>
+    <string name="athena_pulse_brightness_title">Brilho do display ambiente</string>
+    <string name="athena_doze_brightness_force_title">Forçar brilho personalizado</string>
+    <string name="athena_doze_brightness_force_summary">Usa os valores acima como estão, sem limitá-los ao brilho atual da tela</string>
+    <string name="athena_doze_brightness_footer">0 mantém o padrão do aparelho e o sensor de luz. Enquanto houver um valor personalizado, o sensor de luz não é usado no Always-on Display.</string>
+
+    <string name="athena_statusbar_screen_title">Barra de status e painel rápido</string>
+    <string name="athena_statusbar_screen_summary">Barra de bateria, ícones de rede, cor do logo, vibração do painel</string>
+    <string name="athena_battery_bar_category">Barra de bateria</string>
+    <string name="athena_battery_bar_title">Barra de bateria</string>
+    <string name="athena_battery_bar_summary">Mostra uma barra fina com o nível da bateria na borda da barra de status</string>
+    <string name="athena_battery_bar_style_title">Estilo</string>
+    <string name="athena_battery_bar_style_normal">Normal</string>
+    <string name="athena_battery_bar_style_center">Do centro</string>
+    <string name="athena_battery_bar_style_reverse">Invertido</string>
+    <string name="athena_battery_bar_thickness_title">Espessura</string>
+    <string name="athena_battery_bar_color_title">Cor</string>
+    <string name="athena_battery_bar_charging_color_title">Cor ao carregar</string>
+    <string name="athena_battery_bar_low_color_title">Cor com bateria fraca</string>
+    <string name="athena_battery_bar_enable_charging_color_title">Usar cor ao carregar</string>
+    <string name="athena_battery_bar_enable_charging_color_summary">Muda a cor da barra durante o carregamento</string>
+    <string name="athena_battery_bar_animate_title">Animar ao carregar</string>
+    <string name="athena_battery_bar_blend_color_title">Misturar cores</string>
+    <string name="athena_battery_bar_blend_color_summary">Mistura a cor da barra de acordo com o nível da bateria</string>
+    <string name="athena_battery_bar_blend_color_reverse_title">Inverter mistura</string>
+    <string name="athena_logo_category">Logo da barra de status</string>
+    <string name="athena_logo_color_title">Cor do logo</string>
+    <string name="athena_logo_color_icons">Cor dos ícones</string>
+    <string name="athena_logo_color_accent">Destaque</string>
+    <string name="athena_logo_color_custom">Personalizada</string>
+    <string name="athena_logo_custom_color_title">Cor personalizada</string>
+    <string name="athena_logo_footer">Vale quando o logo da barra de status estiver ativado.</string>
+    <string name="athena_qs_category">Painel rápido</string>
+    <string name="athena_qs_fling_haptic_title">Vibrar ao abrir o painel</string>
+    <string name="athena_qs_fling_haptic_summary">Vibra quando você puxa a aba de notificações ou as Configurações rápidas</string>
+
+    <string name="athena_color_green">Verde</string>
+    <string name="athena_color_yellow">Amarelo</string>
+    <string name="athena_color_red">Vermelho</string>
+    <string name="athena_color_blue">Azul</string>
+    <string name="athena_color_gold">Dourado ATHENA</string>
+    <string name="athena_color_white">Branco</string>
+    <string name="athena_color_cyan">Ciano</string>
+    <string name="athena_color_purple">Roxo</string>
+    <string name="athena_color_orange">Laranja</string>
+    <string name="athena_mobile_network_category">Rede móvel</string>
+    <string name="athena_show_fiveg_for_fourg_title">Mostrar 5G no lugar de 4G</string>
+    <string name="athena_show_fiveg_for_fourg_summary">Mostra os ícones 5G e 5G+ em conexões 4G e 4G+</string>
+    <string name="athena_small_network_type_title">Ícone pequeno do tipo de rede</string>
+    <string name="athena_small_network_type_summary">Mostra um ícone pequeno do tipo de rede sobre o ícone de sinal</string>
+</resources>

@@ -145,6 +145,9 @@ class BlurSettings : Fragment() {
         fun readHeadsUpBlur() =
             Settings.System.getInt(cr, Settings.System.HEADS_UP_BLUR, 1) != 0
 
+        fun readDialogBlur() =
+            Settings.System.getInt(cr, Settings.System.DIALOG_BLUR_ENABLED, 1) != 0
+
         fun readHeadsUpCornerRadius(): Int {
             val raw = Settings.System.getInt(cr, Settings.System.HEADS_UP_CORNER_RADIUS, DEFAULT_CORNER_RADIUS_DP)
             return if (raw < 0) DEFAULT_CORNER_RADIUS_DP else raw.coerceIn(0, MAX_CORNER_RADIUS_DP)
@@ -165,6 +168,8 @@ class BlurSettings : Fragment() {
             mutableIntStateOf(readHeadsUpCornerRadius())
         }
 
+        var dialogBlur by remember { mutableStateOf(readDialogBlur()) }
+
         var volumeIntensity by remember {
             mutableIntStateOf(readIntensity(Settings.System.VOLUME_BLUR_INTENSITY))
         }
@@ -184,6 +189,7 @@ class BlurSettings : Fragment() {
                     headsUpCornerRadius = readHeadsUpCornerRadius()
                     volumeIntensity = readIntensity(Settings.System.VOLUME_BLUR_INTENSITY)
                     volumeOpacity = readOpacity(Settings.System.VOLUME_BLUR_OPACITY)
+                    dialogBlur = readDialogBlur()
                 }
             }
             listOf(
@@ -196,6 +202,7 @@ class BlurSettings : Fragment() {
                 Settings.System.getUriFor(Settings.System.HEADS_UP_CORNER_RADIUS),
                 Settings.System.getUriFor(Settings.System.VOLUME_BLUR_INTENSITY),
                 Settings.System.getUriFor(Settings.System.VOLUME_BLUR_OPACITY),
+                Settings.System.getUriFor(Settings.System.DIALOG_BLUR_ENABLED),
             ).forEach { uri ->
                 runCatching { cr.registerContentObserver(uri, false, observer) }
             }
@@ -481,6 +488,30 @@ class BlurSettings : Fragment() {
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(horizontal = 4.dp),
+                        )
+                    }
+                }
+
+                // 5. Dialogs and Toasts Card
+                item {
+                    SettingsCard(
+                        title = stringResource(R.string.dialog_blur_section_title),
+                        icon = Icons.Rounded.BlurOn,
+                    ) {
+                        SettingSwitch(
+                            title = stringResource(R.string.dialog_blur_title),
+                            subtitle = stringResource(R.string.dialog_blur_summary),
+                            checked = dialogBlur && blursEnabled,
+                            enabled = blursEnabled,
+                            icon = Icons.Rounded.BlurOn,
+                            onCheckedChange = { newValue ->
+                                dialogBlur = newValue
+                                Settings.System.putInt(
+                                    cr,
+                                    Settings.System.DIALOG_BLUR_ENABLED,
+                                    if (newValue) 1 else 0,
+                                )
+                            },
                         )
                     }
                 }

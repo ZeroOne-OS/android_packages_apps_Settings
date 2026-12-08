@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 ATHENA
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string-array name="athena_lockscreen_display_timeout_entries">
+        <item>@string/athena_timeout_device_default</item>
+        <item>@string/athena_timeout_5_seconds</item>
+        <item>@string/athena_timeout_10_seconds</item>
+        <item>@string/athena_timeout_15_seconds</item>
+        <item>@string/athena_timeout_30_seconds</item>
+        <item>@string/athena_timeout_1_minute</item>
+        <item>@string/athena_timeout_2_minutes</item>
+    </string-array>
+    <!-- Milliseconds; 0 = device default (SystemUI treats <= 0 as unset). -->
+    <string-array name="athena_lockscreen_display_timeout_values" translatable="false">
+        <item>0</item>
+        <item>5000</item>
+        <item>10000</item>
+        <item>15000</item>
+        <item>30000</item>
+        <item>60000</item>
+        <item>120000</item>
+    </string-array>
+
+    <string-array name="athena_battery_bar_style_entries">
+        <item>@string/athena_battery_bar_style_normal</item>
+        <item>@string/athena_battery_bar_style_center</item>
+        <item>@string/athena_battery_bar_style_reverse</item>
+    </string-array>
+    <string-array name="athena_battery_bar_style_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+
+    <string-array name="athena_logo_color_entries">
+        <item>@string/athena_logo_color_icons</item>
+        <item>@string/athena_logo_color_accent</item>
+        <item>@string/athena_logo_color_custom</item>
+    </string-array>
+    <string-array name="athena_logo_color_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+
+    <!-- Color presets, stored as signed decimal ARGB ints (what Settings.System.getInt reads). -->
+    <string-array name="athena_color_entries">
+        <item>@string/athena_color_green</item>
+        <item>@string/athena_color_yellow</item>
+        <item>@string/athena_color_red</item>
+        <item>@string/athena_color_blue</item>
+        <item>@string/athena_color_gold</item>
+        <item>@string/athena_color_white</item>
+        <item>@string/athena_color_cyan</item>
+        <item>@string/athena_color_purple</item>
+        <item>@string/athena_color_orange</item>
+    </string-array>
+    <string-array name="athena_color_values" translatable="false">
+        <item>-8994524</item>   <!-- 0xFF76C124, battery bar default -->
+        <item>-14065</item>     <!-- 0xFFFFC90F, charging default -->
+        <item>-458712</item>    <!-- 0xFFF90028, low battery default -->
+        <item>-15043608</item>  <!-- 0xFF1A73E8, logo custom default -->
+        <item>-1918884</item>   <!-- 0xFFE2B85C -->
+        <item>-1</item>         <!-- 0xFFFFFFFF -->
+        <item>-16728876</item>  <!-- 0xFF00BCD4 -->
+        <item>-6543440</item>   <!-- 0xFF9C27B0 -->
+        <item>-26624</item>     <!-- 0xFFFF9800 -->
+    </string-array>
+</resources>

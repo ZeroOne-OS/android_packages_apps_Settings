@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 ATHENA
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Settings home: ROM name on the header card. Product name, do not translate. -->
+    <string name="athena_home_brand" translatable="false">ATHENA</string>
+    <!-- Settings home: version line on the header card, e.g. "ATHENA 1.0 · Android 17". -->
+    <string name="athena_home_version">ATHENA <xliff:g id="version" example="1.0 Aegis">%1$s</xliff:g> · Android <xliff:g id="android" example="17">%2$s</xliff:g></string>
+    <!-- Settings home: accessibility label of the header card, which opens AthenaCenter. -->
+    <string name="athena_home_header_cd">Open AthenaCenter</string>
+    <!-- Settings home: entry that opens the AthenaCenter app. Product name, do not translate. -->
+    <string name="athena_home_center_title" translatable="false">AthenaCenter</string>
+    <!-- Settings home: summary of the AthenaCenter entry. -->
+    <string name="athena_home_center_summary">ATHENA customizations, updates and tweaks</string>
+    <!-- Settings home: group titles. -->
+    <string name="athena_home_group_connectivity">Connectivity</string>
+    <string name="athena_home_group_device">Device</string>
+    <string name="athena_home_group_personalization">Personalization</string>
+    <string name="athena_home_group_privacy">Privacy &amp; security</string>
+    <string name="athena_home_group_system">System</string>
+    <string name="athena_home_group_more">More settings</string>
+    <!-- Settings home: shortcut summaries in the Personalization group. -->
+    <string name="athena_home_lockscreen_summary">Clock, shortcuts and what to show</string>
+    <string name="athena_home_smart_pixels_summary">Burn-in protection and power saving</string>
+    <!-- Settings home: name of the ATHENA homepage style in the layout editor. -->
+    <string name="athena_home_layout_athena" translatable="false">ATHENA</string>
+    <!-- Settings home: shortcuts to the ATHENA SystemUI control screens (shown when present). -->
+    <string name="athena_home_statusbar_title">Status bar &amp; Quick Settings</string>
+    <string name="athena_home_statusbar_summary">Battery bar, network icons, logo color, panel haptics</string>
+    <string name="athena_home_doze_brightness_title">Always-on display brightness</string>
+    <string name="athena_home_doze_brightness_summary">Custom brightness for the always-on and ambient display</string>
+</resources>

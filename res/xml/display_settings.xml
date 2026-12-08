@@ -265,6 +265,21 @@
             android:fragment="com.android.settings.display.BlurSettings"
             settings:controller="com.android.settings.display.BlurSettingsPreferenceController" />
 
+        <!-- Smart Pixels -->
+        <com.android.settingslib.PrimarySwitchPreference
+            android:key="smart_pixels"
+            android:title="@string/smart_pixels_title"
+            android:summary="@string/smart_pixels_summary"
+            android:fragment="com.android.settings.display.SmartPixels"
+            settings:controller="com.android.settings.display.SmartPixelsPreferenceController" />
+
+        <!-- ATHENA: status bar (battery bar, logo color) and Quick Settings haptics -->
+        <Preference
+            android:key="athena_statusbar_settings"
+            android:title="@string/athena_statusbar_screen_title"
+            android:summary="@string/athena_statusbar_screen_summary"
+            android:fragment="com.android.settings.athena.AthenaStatusBarSettings" />
+
         <SwitchPreferenceCompat
             android:key="tap_to_wake"
             android:title="@string/tap_to_wake"

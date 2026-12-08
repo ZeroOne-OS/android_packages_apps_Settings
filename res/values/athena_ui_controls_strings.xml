@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 ATHENA
+     SPDX-License-Identifier: Apache-2.0
+
+     Settings screens for the ATHENA SystemUI keys (frameworks_base PRs #7-#12).
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Lock screen -->
+    <string name="athena_lockscreen_display_timeout_title">Lock screen timeout</string>
+    <string name="athena_lockscreen_display_timeout_summary">How long the lock screen stays on without activity</string>
+    <string name="athena_timeout_device_default">Device default</string>
+    <string name="athena_timeout_5_seconds">5 seconds</string>
+    <string name="athena_timeout_10_seconds">10 seconds</string>
+    <string name="athena_timeout_15_seconds">15 seconds</string>
+    <string name="athena_timeout_30_seconds">30 seconds</string>
+    <string name="athena_timeout_1_minute">1 minute</string>
+    <string name="athena_timeout_2_minutes">2 minutes</string>
+    <string name="athena_lockscreen_hide_lock_icon_title">Hide lock icon</string>
+    <string name="athena_lockscreen_hide_lock_icon_summary">Hide the lock and unlock icon on the lock screen. The fingerprint icon stays</string>
+
+    <!-- Always-on display / ambient brightness -->
+    <string name="athena_doze_brightness_screen_title">Always-on display brightness</string>
+    <string name="athena_doze_brightness_screen_summary">Custom brightness for the always-on and ambient display</string>
+    <string name="athena_doze_brightness_title">Always-on display brightness</string>
+    <string name="athena_pulse_brightness_title">Ambient display brightness</string>
+    <string name="athena_doze_brightness_force_title">Force custom brightness</string>
+    <string name="athena_doze_brightness_force_summary">Use the values above as they are, without limiting them to the current screen brightness</string>
+    <string name="athena_doze_brightness_footer">0 keeps the device default and the light sensor. While a custom value is set, the light sensor is not used on the always-on display.</string>
+
+    <!-- Status bar & Quick Settings screen -->
+    <string name="athena_statusbar_screen_title">Status bar &amp; Quick Settings</string>
+    <string name="athena_statusbar_screen_summary">Battery bar, network icons, logo color, panel haptics</string>
+    <string name="athena_battery_bar_category">Battery bar</string>
+    <string name="athena_battery_bar_title">Battery bar</string>
+    <string name="athena_battery_bar_summary">Show a thin battery level bar at the edge of the status bar</string>
+    <string name="athena_battery_bar_style_title">Style</string>
+    <string name="athena_battery_bar_style_normal">Normal</string>
+    <string name="athena_battery_bar_style_center">From the center</string>
+    <string name="athena_battery_bar_style_reverse">Reverse</string>
+    <string name="athena_battery_bar_thickness_title">Thickness</string>
+    <string name="athena_battery_bar_color_title">Color</string>
+    <string name="athena_battery_bar_charging_color_title">Charging color</string>
+    <string name="athena_battery_bar_low_color_title">Low battery color</string>
+    <string name="athena_battery_bar_enable_charging_color_title">Use charging color</string>
+    <string name="athena_battery_bar_enable_charging_color_summary">Change the bar color while charging</string>
+    <string name="athena_battery_bar_animate_title">Animate while charging</string>
+    <string name="athena_battery_bar_blend_color_title">Blend colors</string>
+    <string name="athena_battery_bar_blend_color_summary">Blend the bar color with the battery level</string>
+    <string name="athena_battery_bar_blend_color_reverse_title">Reverse blending</string>
+    <string name="athena_logo_category">Status bar logo</string>
+    <string name="athena_logo_color_title">Logo color</string>
+    <string name="athena_logo_color_icons">Icon color</string>
+    <string name="athena_logo_color_accent">Accent</string>
+    <string name="athena_logo_color_custom">Custom</string>
+    <string name="athena_logo_custom_color_title">Custom color</string>
+    <string name="athena_logo_footer">Applies when the status bar logo is turned on.</string>
+    <string name="athena_qs_category">Quick Settings</string>
+    <string name="athena_qs_fling_haptic_title">Vibrate when opening the panel</string>
+    <string name="athena_qs_fling_haptic_summary">Vibrate when you pull down the notification shade or Quick Settings</string>
+
+    <!-- Color presets -->
+    <string name="athena_color_green">Green</string>
+    <string name="athena_color_yellow">Yellow</string>
+    <string name="athena_color_red">Red</string>
+    <string name="athena_color_blue">Blue</string>
+    <string name="athena_color_gold">ATHENA gold</string>
+    <string name="athena_color_white">White</string>
+    <string name="athena_color_cyan">Cyan</string>
+    <string name="athena_color_purple">Purple</string>
+    <string name="athena_color_orange">Orange</string>
+    <!-- Mobile network icons -->
+    <string name="athena_mobile_network_category">Mobile network</string>
+    <string name="athena_show_fiveg_for_fourg_title">Show 5G instead of 4G</string>
+    <string name="athena_show_fiveg_for_fourg_summary">Show the 5G and 5G+ icons for 4G and 4G+ connections</string>
+    <string name="athena_small_network_type_title">Small network type icon</string>
+    <string name="athena_small_network_type_summary">Draw a small network type icon over the signal icon</string>
+</resources>

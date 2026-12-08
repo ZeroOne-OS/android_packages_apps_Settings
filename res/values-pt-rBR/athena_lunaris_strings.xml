@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Lunaris AOSP
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+
+    <!-- Adaptive playback -->
+    <string name="adaptive_playback_title">Reprodução adaptativa</string>
+    <string name="adaptive_playback_summary">Pausa a mídia quando o volume é silenciado e a retoma ao aumentar o volume dentro do tempo limite</string>
+    <string name="adaptive_playback_intro_text">Pausa automaticamente a mídia quando o volume é silenciado e a retoma automaticamente quando o volume é restaurado dentro do tempo definido</string>
+    <string name="adaptive_playback_timeout_title">Tempo limite da reprodução</string>
+    <string name="adaptive_playback_enabled">Usar reprodução adaptativa</string>
+    <string name="adaptive_playback_timeout_none">Sem tempo limite</string>
+    <string name="adaptive_playback_timeout_none_summary">Ativada (sem tempo limite)</string>
+    <string name="adaptive_playback_timeout_30_secs">30 segundos</string>
+    <string name="adaptive_playback_timeout_30_secs_summary">Ativada (30 segundos)</string>
+    <string name="adaptive_playback_timeout_1_min">1 minuto</string>
+    <string name="adaptive_playback_timeout_1_min_summary">Ativada (1 minuto)</string>
+    <string name="adaptive_playback_timeout_2_min">2 minutos</string>
+    <string name="adaptive_playback_timeout_2_min_summary">Ativada (2 minutos)</string>
+    <string name="adaptive_playback_timeout_5_min">5 minutos</string>
+    <string name="adaptive_playback_timeout_5_min_summary">Ativada (5 minutos)</string>
+    <string name="adaptive_playback_timeout_10_min">10 minutos</string>
+    <string name="adaptive_playback_timeout_10_min_summary">Ativada (10 minutos)</string>
+    <string name="adaptive_playback_disabled_summary">Desativada</string>
+    <string name="adaptive_playback_screen_title">Reprodução adaptativa</string>
+
+    <!-- Lock screen dark status bar -->
+    <string name="lockscreen_dark_status_bar_title">Barra de status escura</string>
+    <string name="lockscreen_dark_status_bar_summary">Sempre usar ícones escuros na barra de status da tela de bloqueio</string>
+
+    <!-- Dialog and toast blur -->
+    <string name="dialog_blur_section_title">Caixas de diálogo e avisos</string>
+    <string name="dialog_blur_title">Desfoque de caixas de diálogo e avisos</string>
+    <string name="dialog_blur_summary">Desfocar o fundo das caixas de diálogo e avisos (toasts) do sistema</string>
+
+    <!-- Smart Pixels -->
+    <string name="smart_pixels_warning_text">Smart Pixels é um recurso de economia de energia. Dependendo de quantos pixels você decidir desligar, pode haver melhora na duração da bateria. Em alguns casos, isso pode deixar áreas da tela touchscreen sem resposta</string>
+    <string name="smart_pixels_title">Smart Pixels</string>
+    <string name="smart_pixels_summary">Economize bateria desligando pixels extras</string>
+    <string name="smart_pixels_enable_title">Ativar Smart Pixels</string>
+    <string name="smart_pixels_percent">Porcentagem de pixels a desativar</string>
+
+    <!-- Play Store detach -->
+    <string name="play_store_detach_title">Desvincular da Play Store</string>
+    <string name="play_store_detach_summary">Ocultar apps selecionados da Google Play Store para evitar atualizações</string>
+    <string name="play_store_detach_enable">Desvincular apps da Play Store</string>
+    <string name="play_store_detach_apps">Apps desvinculados</string>
+    <string name="play_store_detach_apps_count">Apps desvinculados (<xliff:g id="count" example="3">%1$d</xliff:g>)</string>
+    <string name="play_store_detach_loading">Carregando apps…</string>
+    <string name="play_store_detach_no_apps">Nenhum app encontrado</string>
+    <string name="play_store_detach_footer">Os apps selecionados ficam ocultos na Google Play Store, então não aparecem nas atualizações nem na atualização automática. Se a Play Store já estiver aberta, reabra-a para aplicar as mudanças.</string>
+    <string name="play_store_detach_save_failed">Não foi possível salvar a seleção de apps</string>
+
+    <!-- Application downgrade -->
+    <string name="app_downgrade_title">Permitir downgrade de apps</string>
+    <string name="app_downgrade_summary">Permite instalar versões mais antigas de apps. Isso pode causar travamentos e corrupção de dados.</string>
+
+    <!-- In-display fingerprint icon and animation -->
+    <string name="udfps_icon_picker_title">Ícone da impressão digital</string>
+    <string name="udfps_icon_picker_summary">Escolha o ícone mostrado sobre o sensor de impressão digital na tela</string>
+    <string name="udfps_icon_default">Anel brilhante</string>
+    <string name="udfps_recog_animation_effect_title">Animação da impressão digital</string>
+    <string name="udfps_recog_animation_effect_summary">Escolha a animação exibida enquanto a impressão digital é reconhecida</string>
+    <string name="udfps_animation_none">Nenhuma</string>
+</resources>

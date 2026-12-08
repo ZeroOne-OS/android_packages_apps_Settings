@@ -165,6 +165,10 @@ private const val KEY_THEME_ENGINE_DATA = "theme_engine_data"
 private const val LAYOUT_BENTO_FULL = 0
 private const val LAYOUT_BENTO_COMPACT = 1
 private const val LAYOUT_LIST = 2
+// ATHENA: header card + grouped top-level entries (AthenaHomepage.kt). Default style.
+private const val LAYOUT_ATHENA = 3
+
+private fun isBentoLayout(mode: Int) = mode == LAYOUT_BENTO_FULL || mode == LAYOUT_BENTO_COMPACT
 
 private const val CARD_SIZE_COMPACT = 0
 private const val CARD_SIZE_MEDIUM = 1
@@ -191,7 +195,7 @@ private val CARD_CUSTOM_SWATCHES = listOf(
 ).map { it.toInt() }
 
 private data class HomeLayoutConfig(
-    val layoutMode: Int = LAYOUT_BENTO_FULL,
+    val layoutMode: Int = LAYOUT_ATHENA,
     val showHero: Boolean = true,
     val showHub: Boolean = true,
     val columnsOverride: Int = 0,
@@ -224,8 +228,8 @@ private fun serializeColorMap(map: Map<String, Int>): String =
 
 private fun readHomeLayoutConfig(context: Context): HomeLayoutConfig {
     val cr = context.contentResolver
-    val mode = runCatching { Settings.System.getInt(cr, KEY_HOME_LAYOUT, LAYOUT_BENTO_FULL) }
-        .getOrDefault(LAYOUT_BENTO_FULL).coerceIn(LAYOUT_BENTO_FULL, LAYOUT_LIST)
+    val mode = runCatching { Settings.System.getInt(cr, KEY_HOME_LAYOUT, LAYOUT_ATHENA) }
+        .getOrDefault(LAYOUT_ATHENA).coerceIn(LAYOUT_BENTO_FULL, LAYOUT_ATHENA)
     val showHero = runCatching { Settings.System.getInt(cr, KEY_SHOW_HERO, 1) != 0 }.getOrDefault(true)
     val showHub = runCatching { Settings.System.getInt(cr, KEY_SHOW_HUB, 1) != 0 }.getOrDefault(true)
     val cols = runCatching { Settings.System.getInt(cr, KEY_BENTO_COLUMNS, 0) }.getOrDefault(0)
@@ -644,7 +648,7 @@ fun ZeroOneHomepageDashboard(
 
         val bentoCards = remember(allBentoCandidates, layoutConfig) {
             when (layoutConfig.layoutMode) {
-                LAYOUT_LIST -> emptyList()
+                LAYOUT_LIST, LAYOUT_ATHENA -> emptyList()
                 LAYOUT_BENTO_COMPACT -> allBentoCandidates
                     .filter { it.key !in layoutConfig.hiddenBentoKeys }
                     .take(4)
@@ -675,8 +679,19 @@ fun ZeroOneHomepageDashboard(
                 .padding(top = 10.dp, bottom = 28.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            val athenaLayout = layoutConfig.layoutMode == LAYOUT_ATHENA
+
+            // 0. ATHENA style: header card (opens AthenaCenter) + grouped entries.
+            if (athenaLayout) {
+                AthenaHomepageSections(
+                    items = liveItems,
+                    deviceName = telemetry.deviceName,
+                    onItemClick = { key -> state.onItemClick(key) },
+                )
+            }
+
             // 1. Device Hero Card (taps open About phone)
-            if (layoutConfig.showHero) {
+            if (!athenaLayout && layoutConfig.showHero) {
                 DeviceHeroCard(
                     telemetry = telemetry,
                     onClick = {
@@ -691,7 +706,7 @@ fun ZeroOneHomepageDashboard(
             }
 
             // 2. ZeroOne Hub Wide Card
-            if (layoutConfig.showHub) {
+            if (!athenaLayout && layoutConfig.showHub) {
                 ZeroOneHubBannerCard(
                     config = layoutConfig,
                     onClick = {
@@ -758,7 +773,7 @@ fun ZeroOneHomepageDashboard(
             }
 
             // 4. All remaining top-level preferences & dynamically injected GMS/OEM tiles
-            if (extraItems.isNotEmpty()) {
+            if (!athenaLayout && extraItems.isNotEmpty()) {
                 Spacer(Modifier.height(4.dp))
                 val groupLabel = if (bentoCards.isEmpty()) null
                 else stringResource(R.string.zeroone_home_more_settings)
@@ -1489,6 +1504,7 @@ private fun SettingsLayoutEditorDialog(
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
                         listOf(
+                            LAYOUT_ATHENA to R.string.athena_home_layout_athena,
                             LAYOUT_BENTO_FULL to R.string.zeroone_home_layout_bento_full,
                             LAYOUT_BENTO_COMPACT to R.string.zeroone_home_layout_bento_compact,
                             LAYOUT_LIST to R.string.zeroone_home_layout_list,
@@ -1521,7 +1537,7 @@ private fun SettingsLayoutEditorDialog(
                 }
 
                 // 2. Grid columns & Card size (when Bento is active)
-                if (config.layoutMode != LAYOUT_LIST) {
+                if (isBentoLayout(config.layoutMode)) {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
                             text = stringResource(R.string.zeroone_home_columns_section),
@@ -1823,7 +1839,7 @@ private fun SettingsLayoutEditorDialog(
                 }
 
                 // 6. Per-card Arrange, Resize (Tile/Wide), Show/Hide & Custom Color
-                if (config.layoutMode != LAYOUT_LIST && candidates.isNotEmpty()) {
+                if (isBentoLayout(config.layoutMode) && candidates.isNotEmpty()) {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
                             text = stringResource(R.string.zeroone_home_bento_tiles_section),

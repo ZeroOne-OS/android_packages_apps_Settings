@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 ATHENA
+     SPDX-License-Identifier: Apache-2.0
+
+     pt-BR for the ZeroOne arrays with literal text (zeroone_extra_arrays.xml). Arrays that
+     only reference @string resources are translated through those strings.
+-->
+<resources>
+    <string-array name="zeroone_summaries">
+        <item>Zero bloatware, um objetivo: seu smartphone, do seu jeito</item>
+        <item>Ajuste tudo, mantenha o que você ama</item>
+        <item>Onde zeros e uns viram seus</item>
+        <item>Personalize até se sentir em casa</item>
+        <item>Pense menos, personalize mais</item>
+        <item>Vidro, gradientes e boas vibrações aqui dentro</item>
+        <item>Suas Configurações rápidas ligaram, querem um visual novo</item>
+        <item>Muitas opções, zero concessões</item>
+        <item>Feito sobre o AOSP, moldado pela ZeroOne</item>
+        <item>As coisas legais ficam aqui</item>
+        <item>De zero a um com um só toque</item>
+        <item>Deixe do seu jeito, depois mude de novo</item>
+        <item>Ajustado num POCO, polido para você</item>
+        <item>Sem anúncios, sem insistência, só chaves</item>
+        <item>Aviso: ajustar pode viciar</item>
+        <item>Cada pixel, você decide</item>
+        <item>Mais uma chave não vai fazer mal</item>
+        <item>Personalidade não incluída, adicione a sua</item>
+        <item>Feito com orgulho, sem pedir doações</item>
+        <item>Não sonhe, ajuste</item>
+        <item>&#8593; &#8593; &#8595; &#8595; &#8592; &#8594; &#8592; &#8594; B A</item>
+    </string-array>
+</resources>
