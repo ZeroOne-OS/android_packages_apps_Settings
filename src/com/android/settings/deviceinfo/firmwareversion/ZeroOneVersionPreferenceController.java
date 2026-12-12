@@ -30,7 +30,6 @@ public class ZeroOneVersionPreferenceController extends BasePreferenceController
 
     @Override
     public CharSequence getSummary() {
-        return SystemProperties.get(ZEROONE_VERSION_PROPERTY,
-                mContext.getString(R.string.device_info_default));
+        return ZeroOneVersion.getSummary(mContext);
     }
 }

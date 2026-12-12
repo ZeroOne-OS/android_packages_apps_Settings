@@ -149,14 +149,6 @@
             android:fragment="com.android.settings.deviceinfo.firmwareversion.FirmwareVersionSettings"
             settings:controller="com.android.settings.deviceinfo.firmwareversion.FirmwareVersionPreferenceController"/>
 
-        <!-- ZeroOne version (LineageOS's row, retitled) -->
-        <Preference
-            android:key="lineage_os_version"
-            android:order="43"
-            android:title="@string/zeroone_version_title"
-            android:summary="@string/summary_placeholder"
-            settings:enableCopying="true"
-            settings:controller="com.android.settings.deviceinfo.firmwareversion.LineageVersionDetailPreferenceController"/>
         <!-- ZeroOne version -->
         <Preference
             android:key="zeroone_version"

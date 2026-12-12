@@ -546,4 +546,6 @@
     <string name="about_bento_dev_enabled_badge">Dev</string>
     <string name="about_bento_official_badge">Official</string>
     <string name="about_bento_rename_error">Enter a valid device name</string>
+    <string name="about_bento_maintainer_title">Maintainer</string>
+    <string name="about_bento_vendor_patch_suffix">Vendor %1$s</string>
 </resources>

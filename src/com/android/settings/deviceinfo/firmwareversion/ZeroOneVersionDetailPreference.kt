@@ -48,10 +48,7 @@ class ZeroOneVersionDetailPreference :
     }
 
     override fun getSummary(context: Context): CharSequence =
-        SystemProperties.get(
-            ZEROONE_VERSION_PROPERTY,
-            context.getString(R.string.device_info_default)
-        )
+        ZeroOneVersion.getSummary(context)
 
     companion object {
         const val ZEROONE_VERSION_PROPERTY: String = "ro.zeroone.version"
