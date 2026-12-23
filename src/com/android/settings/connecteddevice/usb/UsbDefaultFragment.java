@@ -187,14 +187,6 @@ public class UsbDefaultFragment extends RadioButtonPickerFragment {
                 mOnStartTetheringCallback);
     }
 
-    @Override
-    public void onPause() {
-        super.onPause();
-        mCurrentFunctions = mUsbBackend.getCurrentFunctions();
-        Log.d(TAG, "onPause() : current functions : " + mCurrentFunctions);
-        mUsbBackend.setDefaultUsbFunctions(mCurrentFunctions);
-    }
-
     @VisibleForTesting
     final class OnStartTetheringCallback implements
             TetheringManager.StartTetheringCallback {

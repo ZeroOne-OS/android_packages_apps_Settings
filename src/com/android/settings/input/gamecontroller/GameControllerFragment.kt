@@ -39,6 +39,7 @@ import com.android.settingslib.widget.ButtonPreference
 import kotlinx.coroutines.launch
 
 /** Fragment that manages device specific game controller settings. */
+// LINT.IfChange
 @SuppressLint("MissingPermission")
 class GameControllerFragment
 @VisibleForTesting
@@ -140,3 +141,4 @@ internal constructor(private var viewModelFactory: ViewModelProvider.Factory? = 
         val RESET_DIALOG_TAG = GameControllerResetDialogFragment::class.java.simpleName
     }
 }
+// LINT.ThenChange(GameControllerApiScreen.kt)

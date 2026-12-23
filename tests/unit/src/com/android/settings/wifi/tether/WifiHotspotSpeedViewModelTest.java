@@ -16,7 +16,6 @@
 
 package com.android.settings.wifi.tether;
 
-import static com.android.settings.flags.Flags.FLAG_ENABLE_2_AND_6_GHZ_HOTSPOT_SPEED;
 import static com.android.settings.wifi.repository.WifiHotspotRepository.SPEED_2GHZ;
 import static com.android.settings.wifi.repository.WifiHotspotRepository.SPEED_2GHZ_5GHZ;
 import static com.android.settings.wifi.repository.WifiHotspotRepository.SPEED_2GHZ_6GHZ;
@@ -33,8 +32,6 @@ import static org.mockito.Mockito.when;
 
 import android.app.Application;
 import android.content.Context;
-import android.platform.test.annotations.DisableFlags;
-import android.platform.test.annotations.EnableFlags;
 import android.platform.test.flag.junit.SetFlagsRule;
 
 import androidx.lifecycle.MutableLiveData;
@@ -42,7 +39,6 @@ import androidx.test.annotation.UiThreadTest;
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 
-import com.android.settings.flags.Flags;
 import com.android.settings.testutils.FakeFeatureFactory;
 import com.android.settings.wifi.repository.WifiHotspotRepository;
 
@@ -144,8 +140,7 @@ public class WifiHotspotSpeedViewModelTest {
 
     @Test
     @UiThreadTest
-    @EnableFlags(FLAG_ENABLE_2_AND_6_GHZ_HOTSPOT_SPEED)
-    public void on6gAvailableChanged_flagEnabledDualBandAnd6gAvailable_showSingleBand() {
+    public void on6gAvailableChanged_dualBandAnd6gAvailable_showDualBand() {
         when(mWifiHotspotRepository.isDualBand()).thenReturn(true);
 
         mViewModel.on6gAvailableChanged(true);
@@ -157,8 +152,7 @@ public class WifiHotspotSpeedViewModelTest {
 
     @Test
     @UiThreadTest
-    @EnableFlags(FLAG_ENABLE_2_AND_6_GHZ_HOTSPOT_SPEED)
-    public void on6gAvailableChanged_flagEnabledSingleBand_showSingleBand() {
+    public void on6gAvailableChanged_singleBand_showSingleBand() {
         when(mWifiHotspotRepository.isDualBand()).thenReturn(false);
 
         mViewModel.on6gAvailableChanged(true);
@@ -170,8 +164,7 @@ public class WifiHotspotSpeedViewModelTest {
 
     @Test
     @UiThreadTest
-    @EnableFlags(FLAG_ENABLE_2_AND_6_GHZ_HOTSPOT_SPEED)
-    public void on6gAvailableChanged_flagEnabledDualBandAnd6gUnavailable_showSingleBand() {
+    public void on6gAvailableChanged_dualBandAnd6gUnavailable_showSingleBand() {
         when(mWifiHotspotRepository.isDualBand()).thenReturn(true);
 
         mViewModel.on6gAvailableChanged(false);
@@ -180,30 +173,6 @@ public class WifiHotspotSpeedViewModelTest {
         assertThat(mViewModel.mSpeedInfoMap.get(SPEED_2GHZ_6GHZ).mIsVisible).isFalse();
         // isEnabled is false because 6g is unavailable.
         assertThat(mViewModel.mSpeedInfoMap.get(SPEED_6GHZ).mIsEnabled).isFalse();
-    }
-
-    @Test
-    @UiThreadTest
-    @DisableFlags(FLAG_ENABLE_2_AND_6_GHZ_HOTSPOT_SPEED)
-    public void on6gAvailableChanged_flagDisabledDualBandAnd6gAvailable_showSingleBand() {
-        when(mWifiHotspotRepository.isDualBand()).thenReturn(true);
-
-        mViewModel.on6gAvailableChanged(true);
-
-        verify(mSpeedInfoMapData).setValue(mViewModel.mSpeedInfoMap);
-        assertThat(mViewModel.mSpeedInfoMap.containsKey(SPEED_2GHZ_6GHZ)).isFalse();
-        assertThat(mViewModel.mSpeedInfoMap.get(SPEED_6GHZ).mIsVisible).isTrue();
-    }
-
-    @Test
-    @UiThreadTest
-    public void on6gAvailableChanged_bandUnsupported_hide6gOption() {
-        when(mWifiHotspotRepository.is6GHzBandSupported()).thenReturn(false);
-
-        mViewModel.on6gAvailableChanged(false);
-
-        assertThat(mViewModel.mSpeedInfo6g.mIsVisible).isFalse();
-        assertThat(mViewModel.mSpeedInfo2g6g.mIsVisible).isFalse();
     }
 
     @Test
@@ -283,9 +252,7 @@ public class WifiHotspotSpeedViewModelTest {
         assertThat(mViewModel.mSpeedInfoMap.get(SPEED_5GHZ).mIsChecked).isFalse();
         assertThat(mViewModel.mSpeedInfoMap.get(SPEED_2GHZ_5GHZ).mIsChecked).isFalse();
         assertThat(mViewModel.mSpeedInfoMap.get(SPEED_6GHZ).mIsChecked).isFalse();
-        if (Flags.enable2And6GhzHotspotSpeed()) {
-            assertThat(mViewModel.mSpeedInfoMap.get(SPEED_2GHZ_6GHZ).mIsChecked).isFalse();
-        }
+        assertThat(mViewModel.mSpeedInfoMap.get(SPEED_2GHZ_6GHZ).mIsChecked).isFalse();
     }
 
     @Test
@@ -300,9 +267,7 @@ public class WifiHotspotSpeedViewModelTest {
         assertThat(mViewModel.mSpeedInfoMap.get(SPEED_5GHZ).mIsChecked).isTrue();
         assertThat(mViewModel.mSpeedInfoMap.get(SPEED_2GHZ_5GHZ).mIsChecked).isFalse();
         assertThat(mViewModel.mSpeedInfoMap.get(SPEED_6GHZ).mIsChecked).isFalse();
-        if (Flags.enable2And6GhzHotspotSpeed()) {
-            assertThat(mViewModel.mSpeedInfoMap.get(SPEED_2GHZ_6GHZ).mIsChecked).isFalse();
-        }
+        assertThat(mViewModel.mSpeedInfoMap.get(SPEED_2GHZ_6GHZ).mIsChecked).isFalse();
     }
 
     @Test
@@ -317,9 +282,7 @@ public class WifiHotspotSpeedViewModelTest {
         assertThat(mViewModel.mSpeedInfoMap.get(SPEED_5GHZ).mIsChecked).isFalse();
         assertThat(mViewModel.mSpeedInfoMap.get(SPEED_2GHZ_5GHZ).mIsChecked).isTrue();
         assertThat(mViewModel.mSpeedInfoMap.get(SPEED_6GHZ).mIsChecked).isFalse();
-        if (Flags.enable2And6GhzHotspotSpeed()) {
-            assertThat(mViewModel.mSpeedInfoMap.get(SPEED_2GHZ_6GHZ).mIsChecked).isFalse();
-        }
+        assertThat(mViewModel.mSpeedInfoMap.get(SPEED_2GHZ_6GHZ).mIsChecked).isFalse();
     }
 
     @Test
@@ -334,14 +297,11 @@ public class WifiHotspotSpeedViewModelTest {
         assertThat(mViewModel.mSpeedInfoMap.get(SPEED_5GHZ).mIsChecked).isFalse();
         assertThat(mViewModel.mSpeedInfoMap.get(SPEED_2GHZ_5GHZ).mIsChecked).isFalse();
         assertThat(mViewModel.mSpeedInfoMap.get(SPEED_6GHZ).mIsChecked).isTrue();
-        if (Flags.enable2And6GhzHotspotSpeed()) {
-            assertThat(mViewModel.mSpeedInfoMap.get(SPEED_2GHZ_6GHZ).mIsChecked).isFalse();
-        }
+        assertThat(mViewModel.mSpeedInfoMap.get(SPEED_2GHZ_6GHZ).mIsChecked).isFalse();
     }
 
     @Test
     @UiThreadTest
-    @EnableFlags(FLAG_ENABLE_2_AND_6_GHZ_HOTSPOT_SPEED)
     public void onSpeedTypeChanged_toSpeed2g6g_setLiveData2g6gChecked() {
         mViewModel.mSpeedInfo2g6g.mIsChecked = false;
 
@@ -374,11 +334,9 @@ public class WifiHotspotSpeedViewModelTest {
 
         verify(mWifiHotspotRepository).setSpeedType(SPEED_6GHZ);
 
-        if (Flags.enable2And6GhzHotspotSpeed()) {
-            mViewModel.setSpeedType(SPEED_2GHZ_6GHZ);
+        mViewModel.setSpeedType(SPEED_2GHZ_6GHZ);
 
-            verify(mWifiHotspotRepository).setSpeedType(SPEED_2GHZ_6GHZ);
-        }
+        verify(mWifiHotspotRepository).setSpeedType(SPEED_2GHZ_6GHZ);
     }
 
     @Test

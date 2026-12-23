@@ -24,6 +24,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.os.UserHandle;
 import android.view.View;
+import android.widget.Button;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
@@ -34,11 +35,21 @@ import com.android.settings.SetupWizardUtils;
 import com.android.settings.biometrics.BiometricUtils;
 import com.android.settings.core.instrumentation.InstrumentedDialogFragment;
 import com.android.settings.password.ChooseLockSettingsHelper;
+import com.android.settings.flags.Flags;
+import static com.android.settings.accessibility.shared.utils.SetupWizardUtilKt.shouldShowFocusRingsInSuw;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.setupdesign.util.ThemeHelper;
 
 public class SetupFingerprintEnrollFindSensor extends FingerprintEnrollFindSensor {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        if (shouldShowFocusRingsInSuw(this)) {
+            getTheme().applyStyle(R.style.SetupWizardDialogOverlay, true);
+        }
+    }
 
     @Override
     protected Intent getFingerprintEnrollingIntent() {
@@ -75,7 +86,20 @@ public class SetupFingerprintEnrollFindSensor extends FingerprintEnrollFindSenso
 
         @Override
         public Dialog onCreateDialog(Bundle savedInstanceState) {
-            return onCreateDialogBuilder().create();
+            AlertDialog dialog = onCreateDialogBuilder().create();
+            if (Flags.defaultFocusDialogFingerprintEnroll()) {
+                dialog.setOnShowListener(new DialogInterface.OnShowListener() {
+                    @Override
+                    public void onShow(DialogInterface dialogInterface) {
+                        Button positiveButton =
+                            ((AlertDialog) dialogInterface).getButton(AlertDialog.BUTTON_POSITIVE);
+                        if (positiveButton != null) {
+                            positiveButton.requestFocus();
+                        }
+                    }
+                });
+            }
+            return dialog;
         }
 
         @NonNull

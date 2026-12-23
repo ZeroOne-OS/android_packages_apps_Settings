@@ -18,11 +18,11 @@ package com.android.settings.accessibility.textreading.ui
 
 import android.Manifest
 import android.content.Context
-import android.hardware.display.DisplayManager
 import android.view.Display
 import android.view.DisplayInfo
 import androidx.preference.Preference
 import com.android.settings.R
+import com.android.settings.accessibility.Flags
 import com.android.settings.accessibility.TextReadingPreferenceFragment.EntryPoint
 import com.android.settings.accessibility.TooltipSliderPreference
 import com.android.settings.accessibility.extensions.isInSetupWizard
@@ -40,15 +40,29 @@ import com.android.settingslib.metadata.PreferenceMetadata
 import com.android.settingslib.metadata.ReadWritePermit
 import com.android.settingslib.metadata.SensitivityLevel
 import com.android.settingslib.metadata.UI_ONLY_PREFERENCE
-import com.android.settingslib.metadata.preferencesapi.preconditions.PreconditionStability
+import com.android.settingslib.metadata.preferencesapi.Stability
 import com.android.settingslib.widget.SliderPreference
 import com.android.settingslib.widget.SliderPreferenceBinding
 import com.google.android.material.slider.Slider
+import java.text.NumberFormat
 
 internal class DisplaySizePreference(
     context: Context,
     @EntryPoint private val entryPoint: Int,
     val isUiOnly: Boolean,
+    private val displaySizeDataStore: DisplaySizeDataStore =
+        if (context.resources.getBoolean(R.bool.config_independent_display_dpi_setting)) {
+            DisplaySizeDataStore(
+                context = context,
+                displayDensityUtils =
+                    DisplayDensityUtils(context) { info: DisplayInfo ->
+                        info.displayId == Display.DEFAULT_DISPLAY
+                    },
+                entryPoint = entryPoint,
+            )
+        } else {
+            DisplaySizeDataStore(context = context, entryPoint = entryPoint)
+        },
 ) :
     IntRangeValuePreference,
     SliderPreferenceBinding,
@@ -83,18 +97,7 @@ internal class DisplaySizePreference(
     override val sensitivityLevel
         get() = SensitivityLevel.NO_SENSITIVITY
 
-    private val displaySizeDataStore by lazy {
-        if (context.resources.getBoolean(R.bool.config_independent_display_dpi_setting)) {
-            DisplaySizeDataStore(
-                context = context,
-                entryPoint = entryPoint,
-                displayDensityUtils = DisplayDensityUtils(context)
-                    { info: DisplayInfo -> info.displayId == Display.DEFAULT_DISPLAY }
-            )
-        } else {
-            DisplaySizeDataStore(context = context, entryPoint = entryPoint)
-        }
-    }
+    private var percentFormat: NumberFormat? = null
 
     private val displaySizes by lazy { displaySizeDataStore.displaySizeData.value.values }
 
@@ -137,7 +140,14 @@ internal class DisplaySizePreference(
             setIconEndContentDescription(R.string.screen_zoom_make_larger_desc)
             setTickVisible(true)
             setDefaultValue(delegate.sizePreview.value.currentIndex)
-            setExtraChangeListener { _, value, _ -> delegate.onValueChange(index = value.toInt()) }
+            val onUpdateUi: (Int) -> Unit = { index ->
+                if (Flags.enableDisplaySizeSliderStateDescription()) {
+                    setSliderStateDescription(getSliderStateDescription(context, index))
+                }
+            }
+            setExtraChangeListener { _, value, _ ->
+                delegate.onValueChange(index = value.toInt(), onUpdateUi = onUpdateUi)
+            }
             setExtraTouchListener(
                 object : Slider.OnSliderTouchListener {
                     override fun onStartTrackingTouch(slider: Slider) {
@@ -163,6 +173,9 @@ internal class DisplaySizePreference(
         preference.run {
             isPersistent = false
             value = delegate.sizePreview.value.currentIndex
+            if (Flags.enableDisplaySizeSliderStateDescription()) {
+                setSliderStateDescription(getSliderStateDescription(context, value))
+            }
             // This change makes the row that contains the "Display size" slider unable to be
             // focused, but allows the slider and its buttons to be focusable.
             if (shouldShowFocusRingsInSuw(context)) {
@@ -179,12 +192,19 @@ internal class DisplaySizePreference(
         // changed outside of Settings app while the display size slider is visible, the Slider
         // widget won't save the correct index when
         // [View#onSaveInstanceState] is called.
-        val preference = context.findPreference<SliderPreference>(KEY)
-        if (context.resources.getBoolean(R.bool.config_independent_display_dpi_setting)) {
-            preference?.min = getMinValue(context)
-            preference?.max = getMaxValue(context)
+        context.findPreference<SliderPreference>(KEY)?.let { slider ->
+            val currentValue = delegate.sizePreview.value.currentIndex
+            if (context.resources.getBoolean(R.bool.config_independent_display_dpi_setting)) {
+                slider.min = getMinValue(context)
+                slider.max = getMaxValue(context)
+            }
+            slider.value = currentValue
+            if (Flags.enableDisplaySizeSliderStateDescription()) {
+                slider.setSliderStateDescription(
+                    getSliderStateDescription(slider.context, currentValue)
+                )
+            }
         }
-        preference?.value = delegate.sizePreview.value.currentIndex
     }
 
     override fun getIncrementStep(context: Context): Int {
@@ -205,9 +225,22 @@ internal class DisplaySizePreference(
 
     override val availabilityDescription = "The main display must be internal."
 
-    override fun getAvailabilityStability() = PreconditionStability.UNSTABLE
+    override fun getAvailabilityStability() = Stability.UNSTABLE
 
     override fun isAvailable(context: Context) = context.display.isInternal
+
+    internal fun getSliderStateDescription(context: Context, index: Int): String {
+        val densityRatio = displaySizeDataStore.getDensityRatio(index)
+        return formatStateDescription(context, densityRatio).toString()
+    }
+
+    private fun formatStateDescription(context: Context, densityRatio: Float): CharSequence {
+        if (percentFormat == null) {
+            percentFormat =
+                NumberFormat.getPercentInstance(context.resources.configuration.locales.get(0))
+        }
+        return percentFormat!!.format(densityRatio)
+    }
 
     companion object {
         const val KEY = "display_size"

@@ -18,6 +18,7 @@ package com.android.settings.biometrics.fingerprint;
 
 import static android.hardware.biometrics.BiometricAuthenticator.TYPE_FINGERPRINT;
 import static android.hardware.biometrics.BiometricFingerprintConstants.FINGERPRINT_ACQUIRED_IMAGER_DIRTY;
+import static android.hardware.biometrics.BiometricFingerprintConstants.FINGERPRINT_ACQUIRED_INSUFFICIENT;
 import static android.text.Layout.HYPHENATION_FREQUENCY_NONE;
 
 import android.animation.Animator;
@@ -78,7 +79,6 @@ import com.android.settings.biometrics.BiometricsEnrollEnrolling;
 import com.android.settings.biometrics.BiometricsSplitScreenDialog;
 import com.android.settings.biometrics.fingerprint.feature.SfpsEnrollmentFeature;
 import com.android.settings.core.instrumentation.InstrumentedDialogFragment;
-import com.android.settings.flags.Flags;
 import com.android.settings.overlay.FeatureFactory;
 import com.android.settingslib.display.DisplayDensityUtils;
 import com.android.systemui.unfold.compat.ScreenSizeFoldProvider;
@@ -169,6 +169,7 @@ public class FingerprintEnrollEnrolling extends BiometricsEnrollEnrolling {
     private FingerprintManager mFingerprintManager;
     private boolean mCanAssumeUdfps;
     private boolean mCanAssumeSfps;
+    private boolean mCanAssumeStandaloneFps;
     @Nullable private ProgressBar mProgressBar;
     @VisibleForTesting
     @Nullable
@@ -246,6 +247,8 @@ public class FingerprintEnrollEnrolling extends BiometricsEnrollEnrolling {
                 mFingerprintManager.getSensorPropertiesInternal();
         mCanAssumeUdfps = props != null && props.size() == 1 && props.get(0).isAnyUdfpsType();
         mCanAssumeSfps = props != null && props.size() == 1 && props.get(0).isAnySidefpsType();
+        mCanAssumeStandaloneFps = props != null && props.size() == 1 && props.get(
+                0).isStandalone();
 
         mAccessibilityManager = getSystemService(AccessibilityManager.class);
         mIsAccessibilityEnabled = mAccessibilityManager.isEnabled();
@@ -258,11 +261,27 @@ public class FingerprintEnrollEnrolling extends BiometricsEnrollEnrolling {
 
             final UdfpsEnrollEnrollingView layout =
                     (UdfpsEnrollEnrollingView) getLayoutInflater().inflate(
-                            R.layout.udfps_enroll_enrolling_non_scroll, null, false);
+                            R.layout.udfps_enroll_enrolling, null, false);
             setUdfpsEnrollHelper();
             layout.initView(props.get(0), mUdfpsEnrollHelper, mAccessibilityManager);
             setContentView(layout);
             setDescriptionText(R.string.security_settings_udfps_enroll_start_message);
+
+            if (isPortrait) {
+                final UdfpsEnrollEnrollingView layoutView = (UdfpsEnrollEnrollingView) getLayout();
+                if (layoutView != null) {
+                    final ScrollView headerScrollView = layout.findViewById(
+                            R.id.sud_header_scroll_view);
+                    if (headerScrollView != null) {
+                        final long headerScrollDuration = getResources().getInteger(
+                                R.integer.config_biometrics_header_scroll_duration);
+                        layoutView.adjustScrollableHeaderHeight(
+                                headerScrollView, mShouldShowLottie);
+                        layoutView.headerVerticalScrolling(headerScrollView, headerScrollDuration,
+                                mIsAccessibilityEnabled);
+                    }
+                }
+            }
 
         } else if (mCanAssumeSfps) {
             mSfpsEnrollmentFeature = FeatureFactory.getFeatureFactory()
@@ -587,8 +606,7 @@ public class FingerprintEnrollEnrolling extends BiometricsEnrollEnrolling {
 
     private void updateTitleAndDescriptionForUdfps() {
         final UdfpsEnrollEnrollingView layoutView = (UdfpsEnrollEnrollingView) getLayout();
-        final boolean shouldSetFocusOnDescription = Flags.enrollLayoutTruncateImprovement()
-                && mIsAccessibilityEnabled;
+        final boolean shouldSetFocusOnDescription = mIsAccessibilityEnabled;
         switch (getCurrentStage()) {
             case STAGE_CENTER:
                 setHeaderText(R.string.security_settings_fingerprint_enroll_repeat_title);
@@ -879,6 +897,11 @@ public class FingerprintEnrollEnrolling extends BiometricsEnrollEnrolling {
         if (helpMsgId == FINGERPRINT_ACQUIRED_IMAGER_DIRTY && mCanAssumeUdfps) {
             featuredString = getResources().getString(
                     R.string.fingerprint_acquired_imager_dirty_udfps);
+        }
+
+        if (helpMsgId == FINGERPRINT_ACQUIRED_INSUFFICIENT && mCanAssumeStandaloneFps) {
+            featuredString = getResources().getString(
+                    R.string.security_settings_fingerprint_enroll_lift_touch_again);
         }
 
         if (!TextUtils.isEmpty(featuredString)) {
@@ -1300,6 +1323,17 @@ public class FingerprintEnrollEnrolling extends BiometricsEnrollEnrolling {
     @Override
     public void onWindowFocusChanged(boolean hasWindowFocus) {
         super.onWindowFocusChanged(hasWindowFocus);
+        adjustEnrollViewIfOverlappedWithFooterBar();
+    }
+
+    private void adjustEnrollViewIfOverlappedWithFooterBar() {
+        if (mCanAssumeUdfps) {
+            final UdfpsEnrollEnrollingView layoutView = (UdfpsEnrollEnrollingView) getLayout();
+            if (layoutView != null) {
+                layoutView.adjustUdfpsVieWithFooterBar();
+                layoutView.onUdfpsSensorRectUpdated();
+            }
+        }
         if (hasWindowFocus && mCanAssumeUdfps) {
             hideNavigationBar();
         }

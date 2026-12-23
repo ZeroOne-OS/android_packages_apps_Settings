@@ -28,6 +28,7 @@ import com.android.settingslib.deviceinfo.AbstractBluetoothAddressPreferenceCont
 /**
  * Concrete subclass of bluetooth address preference controller
  */
+// LINT.IfChange
 public class BluetoothAddressPreferenceController extends
         AbstractBluetoothAddressPreferenceController implements PreferenceControllerMixin {
     public BluetoothAddressPreferenceController(Context context, Lifecycle lifecycle) {
@@ -46,3 +47,4 @@ public class BluetoothAddressPreferenceController extends
         });
     }
 }
+// LINT.ThenChange(aboutphone/MyDeviceInfoApiFirstScreen.kt)

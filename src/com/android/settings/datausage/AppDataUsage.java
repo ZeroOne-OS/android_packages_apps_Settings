@@ -30,10 +30,12 @@ import android.app.settings.SettingsEnums;
 import android.content.Context;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
+import android.content.res.Resources;
 import android.graphics.drawable.Drawable;
 import android.net.NetworkPolicyManager;
 import android.net.NetworkTemplate;
 import android.os.Bundle;
+import android.os.SystemConfigManager;
 import android.os.UserHandle;
 import android.util.ArraySet;
 import android.util.IconDrawableFactory;
@@ -58,6 +60,7 @@ import com.android.settingslib.RestrictedLockUtilsInternal;
 import com.android.settingslib.RestrictedSwitchPreference;
 import com.android.settingslib.net.UidDetail;
 import com.android.settingslib.net.UidDetailProvider;
+import com.android.settingslib.widget.FooterPreference;
 import com.android.settingslib.widget.IntroPreference;
 
 import kotlin.Unit;
@@ -99,6 +102,8 @@ public class AppDataUsage extends DataUsageBaseFragment implements OnPreferenceC
     CharSequence mLabel;
     @VisibleForTesting
     String mPackageName;
+    private boolean mIsImmutable;
+    private boolean mIsImmutableInitialized;
 
     @VisibleForTesting
     NetworkTemplate mTemplate;
@@ -324,10 +329,32 @@ public class AppDataUsage extends DataUsageBaseFragment implements OnPreferenceC
         }
     }
 
+    private FooterPreference mFooterPreference;
+
+    private void addImmutableFooterIfNeeded(boolean isImmutable) {
+        if (!isImmutable || mFooterPreference != null || mPackageName == null) {
+            return;
+        }
+        String footerText = AppDataUsageScreenApi.getAppProvidedString(mContext, mPackageName);
+        if (footerText != null) {
+            mFooterPreference = new FooterPreference(getPrefContext());
+            mFooterPreference.setTitle(footerText);
+            mFooterPreference.setSelectable(false);
+            getPreferenceScreen().addPreference(mFooterPreference);
+        }
+    }
+
     private void updatePrefs(boolean restrictBackground, boolean unrestrictData,
             boolean restrictAll, boolean restrictCellular, boolean restrictVpn,
             boolean restrictWifi, boolean hasInternetPermission) {
         setBackPreferenceListAnimatorIfLoaded();
+
+        final boolean isImmutable = isImmutable();
+        if (isImmutable) {
+            restrictBackground = false;
+            unrestrictData = true;
+        }
+
         final EnforcedAdmin admin = RestrictedLockUtilsInternal
                 .checkIfMeteredDataUsageUserControlDisabled(mContext, mPackageName,
                         UserHandle.getUserId(mAppItem.key));
@@ -337,11 +364,14 @@ public class AppDataUsage extends DataUsageBaseFragment implements OnPreferenceC
         }
         if (mRestrictBackground != null) {
             mRestrictBackground.setDisabledByAdmin(admin);
-            mRestrictBackground.setEnabled(hasInternetPermission &&
-                    !mRestrictBackground.isDisabledByAdmin() && !restrictAll &&
-                    !restrictCellular);
-            mRestrictBackground.setChecked(!restrictBackground && !restrictAll &&
-                    !restrictCellular);
+            mRestrictBackground.setEnabled(
+                    hasInternetPermission &&
+                            !mRestrictBackground.isDisabledByAdmin() &&
+                            !restrictAll &&
+                            !restrictCellular &&
+                            !isImmutable);
+            mRestrictBackground.setChecked(
+                    !restrictBackground && !restrictAll && !restrictCellular);
         }
         if (mRestrictCellular != null) {
             mRestrictCellular.setEnabled(hasInternetPermission && !restrictAll);
@@ -357,12 +387,36 @@ public class AppDataUsage extends DataUsageBaseFragment implements OnPreferenceC
         }
         if (mUnrestrictedData != null) {
             mUnrestrictedData.setDisabledByAdmin(admin);
-            mUnrestrictedData.setEnabled(hasInternetPermission &&
-                    !mUnrestrictedData.isDisabledByAdmin() && !restrictBackground && !restrictAll &&
-                    !restrictCellular);
-            mUnrestrictedData.setChecked(unrestrictData && !restrictBackground && !restrictAll &&
-                    !restrictCellular);
+            mUnrestrictedData.setEnabled(
+                    hasInternetPermission &&
+                            !mUnrestrictedData.isDisabledByAdmin() &&
+                            !restrictBackground &&
+                            !restrictAll &&
+                            !restrictCellular &&
+                            !isImmutable);
+            mUnrestrictedData.setChecked(
+                    unrestrictData &&
+                            !restrictBackground &&
+                            !restrictAll &&
+                            !restrictCellular);
         }
+        addImmutableFooterIfNeeded(isImmutable);
+    }
+
+    private boolean isImmutable() {
+        if (!mIsImmutableInitialized) {
+            if (mPackageName != null) {
+                SystemConfigManager sysConfigManager =
+                        mContext.getSystemService(SystemConfigManager.class);
+                if (sysConfigManager != null) {
+                    mIsImmutable = sysConfigManager
+                            .getImmutableBackgroundAndDataSaverPackages()
+                            .contains(mPackageName);
+                }
+                mIsImmutableInitialized = true;
+            }
+        }
+        return mIsImmutable;
     }
 
     private void addUid(int uid) {

@@ -178,6 +178,10 @@ public class ConfirmLockPattern extends ConfirmDeviceCredentialBaseActivity {
             };
             View view = inflater.inflate(layoutId, container, false);
             mGlifLayout = view.findViewById(R.id.setup_wizard_layout);
+            if (mGlifLayout != null && mGlifLayout.getHeaderTextView() != null) {
+                mGlifLayout.getHeaderTextView().setAccessibilityLiveRegion(
+                        View.ACCESSIBILITY_LIVE_REGION_POLITE);
+            }
 
             // TODO(b/440023111):This can be removed once SetupDesignLib and SettingsLib have
             //  integrated the solution.
@@ -559,10 +563,6 @@ public class ConfirmLockPattern extends ConfirmDeviceCredentialBaseActivity {
                     }
                     break;
             }
-
-            // Always announce the header for accessibility. This is a no-op
-            // when accessibility is disabled.
-            mGlifLayout.getHeaderTextView().announceForAccessibility(mGlifLayout.getHeaderText());
         }
 
         private String getDefaultHeader() {

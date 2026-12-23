@@ -90,11 +90,13 @@ import com.android.settings.SubSettings;
 import com.android.settings.Utils;
 import com.android.settings.biometrics.BiometricEnrollBase;
 import com.android.settings.biometrics.BiometricUtils;
+import com.android.settings.biometrics.BiometricsOnboardingProto;
 import com.android.settings.biometrics.GatekeeperPasswordProvider;
 import com.android.settings.biometrics.IdentityCheckBiometricErrorDialog;
 import com.android.settings.biometrics.fingerprint.feature.ChallengeGeneratedInvoker;
 import com.android.settings.biometrics.fingerprint.feature.FingerprintExtPreferencesProvider;
 import com.android.settings.biometrics.fingerprint.feature.PrimarySwitchIntentPreference;
+import com.android.settings.biometrics.metrics.BiometricsLogger;
 import com.android.settings.core.SettingsBaseActivity;
 import com.android.settings.core.instrumentation.InstrumentedDialogFragment;
 import com.android.settings.dashboard.DashboardFragment;
@@ -129,6 +131,7 @@ import java.util.List;
 /**
  * Settings screen for fingerprints
  */
+// LINT.IfChange
 public class FingerprintSettings extends SubSettings {
 
     private static final String TAG = "FingerprintSettings";
@@ -282,6 +285,8 @@ public class FingerprintSettings extends SubSettings {
         private static final String KEY_FINGERPRINT_ENABLE_KEYGUARD_TOGGLE =
                 "fingerprint_enable_keyguard_toggle";
         private static final String KEY_LAUNCHED_CONFIRM = "launched_confirm";
+        private static final String KEY_DELAY_RETRY_FINGERPRINT_FOR_LOCKOUT_RESET =
+                "delay_retry_fingerprint_for_lockout_reset";
         private static final String KEY_HAS_FIRST_ENROLLED = "has_first_enrolled";
         private static final String KEY_IS_ENROLLING = "is_enrolled";
         private static final String KEY_IS_LAUNCHING_EXT_PREF = "is_launching_ext_pref";
@@ -305,7 +310,7 @@ public class FingerprintSettings extends SubSettings {
                 "biometrics_authentication_requested";
         private static final String KEY_BIOMETRICS_USE_FINGERPRINT_TO_CATEGORY =
                 "biometric_settings_use_fingerprint_to";
-        private static final String KEY_GK_PW_HANDLE =
+        @VisibleForTesting static final String KEY_GK_PW_HANDLE =
                 "gk_pw_handle";
 
         private static final int MSG_REFRESH_FINGERPRINT_TEMPLATES = 1000;
@@ -323,6 +328,7 @@ public class FingerprintSettings extends SubSettings {
         private static final int AUTO_ADD_FIRST_FINGERPRINT_REQUEST = 11;
         /** For launching extern preferences coming from FingerprintExtPreferencesProvider */
         private static final int LAUNCH_EXT_PREF_REQUEST = 12;
+        private static final int RETRY_FINGERPRINT_DELAY_FOR_LOCKOUT_RESET_MS = 100;
 
         protected static final boolean DEBUG = false;
 
@@ -353,6 +359,7 @@ public class FingerprintSettings extends SubSettings {
         private int mUserId;
         private final List<FooterColumn> mFooterColumns = new ArrayList<>();
         private boolean mIsEnrolling;
+        private boolean mDelayRetryFingerprintForLockoutReset;
         /** SaveInstance key if we are waiting activity result from a extension preference */
         @NonNull private String mLaunchedExtPrefKey = "";
         /** key list for changing visibility */
@@ -442,7 +449,7 @@ public class FingerprintSettings extends SubSettings {
                         retryFingerprint();
                         break;
                     case MSG_FINGER_AUTH_FAIL:
-                        // No action required... fingerprint will allow up to 5 of these
+                        MSDLPlayerWrapper.INSTANCE.playToken(MSDLToken.FAILURE);
                         break;
                     case MSG_FINGER_AUTH_ERROR:
                         handleError(msg.arg1 /* errMsgId */, (CharSequence) msg.obj /* errStr */);
@@ -529,6 +536,12 @@ public class FingerprintSettings extends SubSettings {
                 @NonNull Context context) {
             return FeatureFactory.getFeatureFactory().getFingerprintFeatureProvider()
                     .getExtPreferenceProvider(context);
+        }
+
+        @Nullable
+        static BiometricsLogger getBiometricsLogger() {
+            return FeatureFactory.getFeatureFactory()
+                    .getBiometricsFeatureProvider().getBiometricsLogger();
         }
 
         /**
@@ -652,6 +665,8 @@ public class FingerprintSettings extends SubSettings {
                 mBiometricsAuthenticationRequested = savedInstanceState.getBoolean(
                         KEY_BIOMETRICS_AUTHENTICATION_REQUESTED);
                 mGkPwHandle = savedInstanceState.getLong(KEY_GK_PW_HANDLE);
+                mDelayRetryFingerprintForLockoutReset = savedInstanceState.getBoolean(
+                        KEY_DELAY_RETRY_FINGERPRINT_FOR_LOCKOUT_RESET, false);
             }
 
             // (mLaunchedConfirm or mIsEnrolling) means that we are waiting an activity result.
@@ -1181,12 +1196,21 @@ public class FingerprintSettings extends SubSettings {
 
         private void updatePreferences() {
             createPreferenceHierarchy();
-            retryFingerprint();
+            if (mDelayRetryFingerprintForLockoutReset) {
+                mDelayRetryFingerprintForLockoutReset = false;
+                // Delay starting fingerprint authentication to avoid a race condition where it's
+                // canceled by system's lockout reset (triggered by primary auth confirmation).
+                mHandler.postDelayed(mRetryFingerprintRunnable,
+                        RETRY_FINGERPRINT_DELAY_FOR_LOCKOUT_RESET_MS);
+            } else if (!mHandler.hasCallbacks(mRetryFingerprintRunnable)) {
+                retryFingerprint();
+            }
         }
 
         @Override
         public void onPause() {
             super.onPause();
+            mHandler.removeCallbacks(mRetryFingerprintRunnable);
             if (mRemovalSidecar != null) {
                 mRemovalSidecar.setListener(null);
             }
@@ -1223,6 +1247,8 @@ public class FingerprintSettings extends SubSettings {
             outState.putByteArray(ChooseLockSettingsHelper.EXTRA_KEY_CHALLENGE_TOKEN,
                     mToken);
             outState.putBoolean(KEY_LAUNCHED_CONFIRM, mLaunchedConfirm);
+            outState.putBoolean(KEY_DELAY_RETRY_FINGERPRINT_FOR_LOCKOUT_RESET,
+                    mDelayRetryFingerprintForLockoutReset);
             outState.putSerializable("mFingerprintsRenaming", mFingerprintsRenaming);
             outState.putBoolean(KEY_IS_ENROLLING, mIsEnrolling);
             outState.putString(KEY_IS_LAUNCHING_EXT_PREF, mLaunchedExtPrefKey);
@@ -1392,6 +1418,7 @@ public class FingerprintSettings extends SubSettings {
             if (requestCode == CONFIRM_REQUEST || requestCode == CHOOSE_LOCK_GENERIC_REQUEST) {
                 mLaunchedConfirm = false;
                 if (resultCode == RESULT_FINISHED || resultCode == RESULT_OK) {
+                    mDelayRetryFingerprintForLockoutReset = true;
                     runChallengeGeneratedInvokers();
                     if (BiometricUtils.containsGatekeeperPasswordHandle(data)) {
                         mGkPwHandle = BiometricUtils.getGatekeeperPasswordHandle(data);
@@ -1699,6 +1726,15 @@ public class FingerprintSettings extends SubSettings {
             updatePreferences();
         }
 
+        private final Runnable mRetryFingerprintRunnable = new Runnable() {
+            @Override
+            public void run() {
+                if (getActivity() != null && !isDetached()) {
+                    retryFingerprint();
+                }
+            }
+        };
+
         private final Runnable mFingerprintLockoutReset = new Runnable() {
             @Override
             public void run() {
@@ -1772,6 +1808,14 @@ public class FingerprintSettings extends SubSettings {
                     FingerprintSettingsFragment parent
                             = (FingerprintSettingsFragment) getTargetFragment();
                     parent.deleteFingerPrint(mFp);
+                    if (getBiometricsLogger() != null) {
+                        final FingerprintManager fingerprintManager =
+                                Utils.getFingerprintManagerOrNull(getContext());
+                        getBiometricsLogger().logUnenrollmentSuccess(
+                                BiometricsOnboardingProto.Modality.MODALITY_FINGERPRINT_VALUE,
+                                parent.mUserId,
+                                fingerprintManager.getEnrolledFingerprints(parent.mUserId).size());
+                    }
                 }
             }
         }
@@ -2310,3 +2354,4 @@ public class FingerprintSettings extends SubSettings {
         }
     }
 }
+// LINT.ThenChange(FingerprintSettingsApiScreen.kt)

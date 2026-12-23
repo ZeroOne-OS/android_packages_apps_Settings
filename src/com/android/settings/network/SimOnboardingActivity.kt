@@ -24,6 +24,7 @@ import android.provider.Settings
 import android.telephony.SubscriptionManager
 import android.util.Log
 import androidx.activity.viewModels
+import androidx.annotation.VisibleForTesting
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -80,7 +81,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
-class SimOnboardingActivity : SpaBaseDialogActivity() {
+open class SimOnboardingActivity : SpaBaseDialogActivity() {
     lateinit var scope: CoroutineScope
     lateinit var wifiPickerTrackerHelper: WifiPickerTrackerHelper
     lateinit var context: Context
@@ -90,9 +91,12 @@ class SimOnboardingActivity : SpaBaseDialogActivity() {
     lateinit var showDsdsProgressDialog: MutableState<Boolean>
     lateinit var showRestartDialog: MutableState<Boolean>
 
-    private val viewModel: SimOnboardingViewModel by viewModels()
+    @VisibleForTesting var customViewModel: SimOnboardingViewModel? = null
+    private val defaultViewModel: SimOnboardingViewModel by viewModels()
+    val viewModel: SimOnboardingViewModel
+        get() = customViewModel ?: defaultViewModel
 
-    private var enableMultiSimSidecar: EnableMultiSimSidecar? = null
+    @VisibleForTesting var enableMultiSimSidecar: EnableMultiSimSidecar? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -184,7 +188,7 @@ class SimOnboardingActivity : SpaBaseDialogActivity() {
             }
 
             CallbackType.CALLBACK_FINISH -> {
-                finish()
+                scope.launch { withContext(Dispatchers.Main) { finish() } }
             }
         }
     }
@@ -226,6 +230,12 @@ class SimOnboardingActivity : SpaBaseDialogActivity() {
         RestartDialogImpl()
         LaunchedEffect(Unit) {
             viewModelUiStateFlow()
+            if (viewModel.shouldSkipOnboarding(onboardingService)) {
+                Log.d(TAG, "Skip onboarding flow and enable SIM directly.")
+                onboardingService.addCurrentItemForSelectedSim()
+                callbackListener(CallbackType.CALLBACK_ONBOARDING_COMPLETE)
+                return@LaunchedEffect
+            }
 
             if (
                 showError.value != ErrorType.ERROR_NONE ||
@@ -397,11 +407,10 @@ class SimOnboardingActivity : SpaBaseDialogActivity() {
 
     fun SidecarFragment.sidecarReceiverFlow(): Flow<SidecarFragment> =
         callbackFlow {
-                val broadcastReceiver =
-                    SidecarFragment.Listener {
-                        Log.d(TAG, "onReceive: $it")
-                        trySend(it)
-                    }
+                val broadcastReceiver = SidecarFragment.Listener {
+                    Log.d(TAG, "onReceive: $it")
+                    trySend(it)
+                }
                 addListener(broadcastReceiver)
 
                 awaitClose { removeListener(broadcastReceiver) }
@@ -409,23 +418,26 @@ class SimOnboardingActivity : SpaBaseDialogActivity() {
             .catch { e -> Log.e(TAG, "Error while sidecarReceiverFlow", e) }
             .conflate()
 
-    fun startSimSwitching() {
-        Log.d(TAG, "startSimSwitching:")
+    suspend fun startSimSwitching() {
+        withContext(Dispatchers.Default) {
+            Log.d(TAG, "startSimSwitching:")
 
-        var targetSubInfo = onboardingService.targetSubInfo
-        if (onboardingService.doesTargetSimActive) {
-            Log.d(TAG, "target subInfo is already active")
-            callbackListener(CallbackType.CALLBACK_SETUP_NAME)
-            return
-        }
-        targetSubInfo?.let {
-            var removedSubInfo = onboardingService.getRemovedSim()
-            viewModel.startSimSwitching(targetSubInfo, removedSubInfo)
-        }
-            ?: run {
-                Log.e(TAG, "no target subInfo in onboardingService")
-                finish()
+            var targetSubInfo = onboardingService.targetSubInfo
+            if (onboardingService.doesTargetSimActive) {
+                Log.d(TAG, "target subInfo is already active")
+                viewModel.saveSimOnboardingResult(onboardingService)
+                callbackListener(CallbackType.CALLBACK_SETUP_NAME)
+                return@withContext
             }
+            targetSubInfo?.let {
+                var removedSubInfo = onboardingService.getRemovedSim()
+                viewModel.startSimSwitching(targetSubInfo, removedSubInfo)
+            }
+                ?: run {
+                    Log.e(TAG, "no target subInfo in onboardingService")
+                    withContext(Dispatchers.Main) { finish() }
+                }
+        }
     }
 
     fun onStateChange(fragment: SidecarFragment?) {
@@ -455,7 +467,8 @@ class SimOnboardingActivity : SpaBaseDialogActivity() {
         }
     }
 
-    private suspend fun checkSimIsReadyAndGoNext() {
+    @VisibleForTesting
+    suspend fun checkSimIsReadyAndGoNext() {
         withContext(Dispatchers.Default) {
             val waitingTimeMillis =
                 Settings.Global.getLong(
@@ -464,16 +477,23 @@ class SimOnboardingActivity : SpaBaseDialogActivity() {
                     UiccSlotUtil.DEFAULT_WAIT_AFTER_SWITCH_TIMEOUT_MILLIS,
                 )
             Log.d(TAG, "Start waiting, waitingTime is $waitingTimeMillis")
+            val targetSubIds =
+                onboardingService
+                    .getSelectedSubscriptionInfoList()
+                    .map { it.subscriptionId }
+                    .ifEmpty { listOf(onboardingService.targetSubId) }
+            Log.d(TAG, "targetSubIds: $targetSubIds")
             val isTimeout =
                 withTimeoutOrNull(waitingTimeMillis) {
                     SubscriptionRepository(context)
-                        .isSubscriptionEnabledFlow(onboardingService.targetSubId)
+                        .isAllSubscriptionsEnabledFlow(targetSubIds)
                         .firstOrNull { it }
                 } == null
             Log.d(
                 TAG,
                 if (isTimeout) "Sim is not ready after timeout" else "Sim is ready then go to next",
             )
+            viewModel.saveSimOnboardingResult(onboardingService)
             callbackListener(CallbackType.CALLBACK_SETUP_NAME)
         }
     }

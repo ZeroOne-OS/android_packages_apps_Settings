@@ -15,8 +15,11 @@
  */
 package com.android.settings.system;
 
+import static com.android.settings.flags.Flags.owlV2Enabled;
+
 import android.Manifest;
 import android.annotation.RequiresPermission;
+import android.app.settings.SettingsEnums;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
@@ -27,6 +30,7 @@ import android.util.Log;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.preference.Preference;
 
@@ -37,6 +41,9 @@ import com.android.settings.core.BasePreferenceController;
 import com.android.settings.factory_reset.Flags;
 import com.android.settings.fuelgauge.BatteryBroadcastReceiver;
 import com.android.settings.fuelgauge.BatteryInfo;
+import com.android.settings.i18n.RegionalCustomizationFeatureProvider;
+import com.android.settings.overlay.FeatureFactory;
+import com.android.settingslib.core.instrumentation.MetricsFeatureProvider;
 import com.android.settingslib.core.lifecycle.LifecycleObserver;
 import com.android.settingslib.core.lifecycle.events.OnStart;
 import com.android.settingslib.core.lifecycle.events.OnStop;
@@ -51,9 +58,12 @@ public class FactoryResetPreferenceController extends BasePreferenceController i
             "com.android.settings.ACTION_PREPARE_FACTORY_RESET";
 
     private final UserManager mUm;
+    private final MetricsFeatureProvider mMetricsFeatureProvider;
 
     @VisibleForTesting
     ActivityResultLauncher<Intent> mFactoryResetPreparationLauncher;
+    @VisibleForTesting
+    ActivityResultLauncher<Intent> mEmoneyResetLauncher;
 
     private final BatteryBroadcastReceiver mBatteryBroadcastReceiver;
     private boolean mIsBatteryPresent = true;
@@ -62,6 +72,7 @@ public class FactoryResetPreferenceController extends BasePreferenceController i
     public FactoryResetPreferenceController(Context context, String preferenceKey) {
         super(context, preferenceKey);
         mUm = (UserManager) context.getSystemService(Context.USER_SERVICE);
+        mMetricsFeatureProvider = FeatureFactory.getFeatureFactory().getMetricsFeatureProvider();
         mBatteryBroadcastReceiver = new BatteryBroadcastReceiver(mContext);
         mBatteryBroadcastReceiver.setBatteryChangedListener(type -> {
             if (type == BatteryBroadcastReceiver.BatteryUpdateType.BATTERY_NOT_PRESENT) {
@@ -81,7 +92,7 @@ public class FactoryResetPreferenceController extends BasePreferenceController i
 
     @Override
     public boolean handlePreferenceTreeClick(Preference preference) {
-        if (mPreferenceKey.equals(preference.getKey())) {
+        if (!mPreferenceKey.equals(preference.getKey())) {
             // If battery level is less than 30% and not charger plugged in.
             // then don't proceed to factory reset.
             if (mIsBatteryPresent && mBatteryInfo != null && mBatteryInfo.batteryLevel < 30
@@ -89,23 +100,10 @@ public class FactoryResetPreferenceController extends BasePreferenceController i
                 showBatteryLowDialog();
                 return true;
             }
-            if (Flags.enableFactoryResetWizard()) {
-                startFactoryResetPreparationActivity();
-            } else {
-                startFactoryResetActivity();
-            }
-            return true;
+            return false;
         }
-        return false;
-    }
-
-    private void startFactoryResetPreparationActivity() {
-        Intent prepareFactoryResetIntent = getPrepareFactoryResetIntent();
-        if (prepareFactoryResetIntent != null && mFactoryResetPreparationLauncher != null) {
-            mFactoryResetPreparationLauncher.launch(prepareFactoryResetIntent);
-        } else {
-            startFactoryResetActivity();
-        }
+        executeFullResetWorkflow();
+        return true;
     }
 
     // We check that the activity that can handle the factory reset preparation action is indeed
@@ -150,9 +148,57 @@ public class FactoryResetPreferenceController extends BasePreferenceController i
             mFactoryResetPreparationLauncher = fragment.registerForActivityResult(
                     new ActivityResultContracts.StartActivityForResult(),
                     result -> {
+                        executeEmoneyOrSystemReset();
+                    });
+        }
+
+        if (owlV2Enabled()) {
+            mEmoneyResetLauncher = fragment.registerForActivityResult(
+                    new ActivityResultContracts.StartActivityForResult(),
+                    result -> {
+                        Log.d(TAG, "EmoneyResetLauncher: resultCode: " + result.getResultCode());
+                        mMetricsFeatureProvider.action(
+                                mContext,
+                                SettingsEnums.ACTION_FACTORY_RESET_ERASE_EMONEY_SERVICES_RESULT,
+                                result.getResultCode());
                         startFactoryResetActivity();
                     });
         }
+    }
+
+    private void executeFullResetWorkflow() {
+        if (Flags.enableFactoryResetWizard()) {
+            Intent prepareIntent = getPrepareFactoryResetIntent();
+            if (prepareIntent != null && mFactoryResetPreparationLauncher != null) {
+                mFactoryResetPreparationLauncher.launch(prepareIntent);
+                return;
+            }
+        }
+        executeEmoneyOrSystemReset();
+    }
+
+    private void executeEmoneyOrSystemReset() {
+        if (owlV2Enabled()) {
+            Intent emoneyIntent = getEmoneyResetIntent();
+            if (emoneyIntent != null && mEmoneyResetLauncher != null) {
+                mEmoneyResetLauncher.launch(emoneyIntent);
+                mMetricsFeatureProvider.action(
+                        mContext, SettingsEnums.ACTION_FACTORY_RESET_ERASE_EMONEY_SERVICES);
+                return;
+            }
+        }
+        startFactoryResetActivity();
+    }
+
+    @Nullable
+    private Intent getEmoneyResetIntent() {
+        RegionalCustomizationFeatureProvider provider =
+                FeatureFactory.getFeatureFactory().getRegionalCustomizationFeatureProvider();
+
+        if (provider != null && provider.isEmoneyResetServiceAvailable(mContext)) {
+            return provider.getEmoneyResetIntent();
+        }
+        return null;
     }
 
     private void startFactoryResetActivity() {

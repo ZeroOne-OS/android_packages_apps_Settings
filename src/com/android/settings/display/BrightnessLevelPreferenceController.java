@@ -15,21 +15,21 @@ package com.android.settings.display;
 
 import static android.content.Intent.ACTION_SHOW_BRIGHTNESS_DIALOG;
 import static android.content.Intent.EXTRA_BRIGHTNESS_DIALOG_IS_FULL_WIDTH;
+import static android.content.Intent.EXTRA_BRIGHTNESS_DIALOG_WINDOW_TOKEN;
 
-import static com.android.settingslib.display.BrightnessUtils.GAMMA_SPACE_MAX;
-import static com.android.settingslib.display.BrightnessUtils.GAMMA_SPACE_MIN;
-import static com.android.settingslib.display.BrightnessUtils.convertLinearToGammaFloat;
-import static com.android.systemui.shared.Flags.brightnessDialogOnSystemUser;
 
+import static com.android.systemui.shared.Flags.brightnessSystemUiDialog;
+
+import android.app.Activity;
 import android.app.ActivityOptions;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.content.Intent;
 import android.database.ContentObserver;
-import android.hardware.display.BrightnessInfo;
 import android.hardware.display.DisplayManager;
 import android.hardware.display.DisplayManager.DisplayListener;
 import android.net.Uri;
+import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.Process;
@@ -158,15 +158,20 @@ public class BrightnessLevelPreferenceController extends BasePreferenceControlle
         intent.putExtra(SettingsBaseActivity.EXTRA_PAGE_TRANSITION_TYPE,
                 SettingsTransitionHelper.TransitionType.TRANSITION_NONE);
         intent.putExtra(EXTRA_BRIGHTNESS_DIALOG_IS_FULL_WIDTH, true);
+        final Bundle tokenBundle = new Bundle();
+        tokenBundle.putBinder(EXTRA_BRIGHTNESS_DIALOG_WINDOW_TOKEN,
+                ((Activity) mContext).getWindow().getDecorView().getWindowToken());
+        intent.putExtras(tokenBundle);
 
         // Start activity in the same task and pass fade animations
         final ActivityOptions options = ActivityOptions.makeCustomAnimation(mContext,
                 android.R.anim.fade_in, android.R.anim.fade_out);
-        if (brightnessDialogOnSystemUser()) {
+        if (brightnessSystemUiDialog()) {
+            intent.addFlags(Intent.FLAG_RECEIVER_REGISTERED_ONLY);
+            mContext.sendBroadcastAsUser(intent, UserHandle.SYSTEM);
+        } else {
             options.setOverrideTaskTransition(true);
             mContext.startActivityAsUser(intent, options.toBundle(), UserHandle.SYSTEM);
-        } else {
-            mContext.startActivityForResult(preference.getKey(), intent, 0, options.toBundle());
         }
         return true;
     }
@@ -178,40 +183,10 @@ public class BrightnessLevelPreferenceController extends BasePreferenceControlle
     }
 
     private double getCurrentBrightness() {
-        int value = 0;
-        final BrightnessInfo info = getDisplay().getBrightnessInfo();
-        if (info != null) {
-            value = convertLinearToGammaFloat(info.brightness, info.brightnessMinimum,
-                    info.brightnessMaximum);
-        }
-        return getPercentage(value, GAMMA_SPACE_MIN, GAMMA_SPACE_MAX);
-    }
-
-    private Display getDisplay() {
-        final Display currentDisplay = mContext.getDisplay();
-        final DisplayInfo info = new DisplayInfo();
-        currentDisplay.getDisplayInfo(info);
-
-        if (info.type == Display.TYPE_OVERLAY) {
-            // try to get the default (internal) display if we are in an overlay display,
-            // otherwise the brightness is always zero.
-            final Display defaultDisplay = mDisplayManager.getDisplay(Display.DEFAULT_DISPLAY);
-            if (defaultDisplay != null) {
-                return defaultDisplay;
-            }
-        }
-
-        return currentDisplay;
-    }
-
-    private double getPercentage(double value, int min, int max) {
-        if (value > max) {
-            return 1.0;
-        }
-        if (value < min) {
-            return 0.0;
-        }
-        return (value - min) / (max - min);
+        return mDisplayManager.getBrightness(
+                mContext.getDisplay().getDisplayId(),
+                DisplayManager.BRIGHTNESS_UNIT_PERCENTAGE
+        ) / 100.0;
     }
 }
 // LINT.ThenChange(BrightnessLevelPreference.kt, DisplayApiScreen.kt)

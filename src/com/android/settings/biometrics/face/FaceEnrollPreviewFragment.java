@@ -173,7 +173,7 @@ public class FaceEnrollPreviewFragment extends InstrumentedPreferenceFragment
                         }
                     }, null /* handler */);
             } catch (CameraAccessException e) {
-                e.printStackTrace();
+                Log.e(TAG, "Unable to start camera preview", e);
             }
         }
 

@@ -53,7 +53,6 @@ import androidx.annotation.VisibleForTesting;
 
 import com.android.settings.R;
 import com.android.settings.biometrics.BiometricUtils;
-import com.android.settings.flags.Flags;
 import com.android.systemui.biometrics.UdfpsUtils;
 import com.android.systemui.biometrics.shared.model.UdfpsOverlayParams;
 
@@ -359,18 +358,6 @@ public class UdfpsEnrollEnrollingView extends GlifLayout {
         fingerprintView.setPadding(0, -layoutLottieAnimationPadding,
                 0, layoutLottieAnimationPadding);
 
-        // TODO(b/260970216) Instead of hiding the description text view, we should
-        //  make the header view scrollable if the text is too long.
-        // If description text view has overlap with udfps progress view, hide it.
-        if (!Flags.enrollLayoutTruncateImprovement()) {
-            final View descView = getDescriptionTextView();
-            getViewTreeObserver().addOnDrawListener(() -> {
-                if (descView.getVisibility() == View.VISIBLE
-                        && hasOverlap(descView, mUdfpsEnrollView)) {
-                    descView.setVisibility(View.GONE);
-                }
-            });
-        }
     }
 
     private void setOnHoverListener() {

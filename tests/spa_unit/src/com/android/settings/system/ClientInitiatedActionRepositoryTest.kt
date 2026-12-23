@@ -18,7 +18,6 @@ package com.android.settings.system
 
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.telephony.CarrierConfigManager
 import androidx.core.os.persistableBundleOf
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -38,45 +37,19 @@ import org.mockito.kotlin.verify
 class ClientInitiatedActionRepositoryTest {
     private val mockCarrierConfigManager = mock<CarrierConfigManager>()
 
-    private val mockPackageManager = mock<PackageManager> {
-        on { hasSystemFeature(PackageManager.FEATURE_TELEPHONY) } doReturn true
-    }
-
-    private val context = mock<Context> {
-        on { applicationContext } doReturn mock
-        on { getSystemService(CarrierConfigManager::class.java) } doReturn mockCarrierConfigManager
-        on { packageManager } doReturn mockPackageManager
-    }
+    private val context =
+        mock<Context> {
+            on { applicationContext } doReturn mock
+            on { getSystemService(CarrierConfigManager::class.java) } doReturn
+                mockCarrierConfigManager
+        }
 
     private val repository = ClientInitiatedActionRepository(context)
 
     @Test
-    fun onSystemUpdate_noCarrierConfigManager_doesNotThrowAndDoesNothing() {
-        val noTelephonyContext = mock<Context> {
-            on { applicationContext } doReturn mock
-            on { packageManager } doReturn mockPackageManager
-        }
-
-        ClientInitiatedActionRepository(noTelephonyContext).onSystemUpdate()
-
-        verify(noTelephonyContext, never()).sendBroadcast(any())
-    }
-
-    @Test
-    fun onSystemUpdate_noTelephonyFeature_doNothing() {
-        mockPackageManager.stub {
-            on { hasSystemFeature(PackageManager.FEATURE_TELEPHONY) } doReturn false
-        }
-
-        repository.onSystemUpdate()
-
-        verify(context, never()).sendBroadcast(any())
-    }
-
-    @Test
     fun onSystemUpdate_runtimeException_doNothing() {
         mockCarrierConfigManager.stub {
-            on { getConfigForSubId(any(), any()) } doThrow(RuntimeException())
+            on { getConfigForSubId(any(), any()) } doThrow (RuntimeException())
         }
 
         repository.onSystemUpdate()
@@ -87,12 +60,26 @@ class ClientInitiatedActionRepositoryTest {
     @Test
     fun onSystemUpdate_illegalStateException_doNothing() {
         mockCarrierConfigManager.stub {
-            on { getConfigForSubId(any(), any()) } doThrow(IllegalStateException())
+            on { getConfigForSubId(any(), any()) } doThrow (IllegalStateException())
         }
 
         repository.onSystemUpdate()
 
         verify(context, never()).sendBroadcast(any())
+    }
+
+    @Test
+    fun onSystemUpdate_nullCarrierConfigManager_doNothing() {
+        val nullConfigContext =
+            mock<Context> {
+                on { applicationContext } doReturn mock
+                on { getSystemService(CarrierConfigManager::class.java) } doReturn null
+            }
+        val nullConfigRepository = ClientInitiatedActionRepository(nullConfigContext)
+
+        nullConfigRepository.onSystemUpdate()
+
+        verify(nullConfigContext, never()).sendBroadcast(any())
     }
 
     @Test
@@ -109,17 +96,16 @@ class ClientInitiatedActionRepositoryTest {
     @Test
     fun onSystemUpdate_enabled() {
         mockCarrierConfigManager.stub {
-            on { getConfigForSubId(any(), any()) } doReturn persistableBundleOf(
-                CarrierConfigManager.KEY_CI_ACTION_ON_SYS_UPDATE_BOOL to true,
-                CarrierConfigManager.KEY_CI_ACTION_ON_SYS_UPDATE_INTENT_STRING to ACTION,
-            )
+            on { getConfigForSubId(any(), any()) } doReturn
+                persistableBundleOf(
+                    CarrierConfigManager.KEY_CI_ACTION_ON_SYS_UPDATE_BOOL to true,
+                    CarrierConfigManager.KEY_CI_ACTION_ON_SYS_UPDATE_INTENT_STRING to ACTION,
+                )
         }
 
         repository.onSystemUpdate()
 
-        val intent = argumentCaptor<Intent> {
-            verify(context).sendBroadcast(capture())
-        }.firstValue
+        val intent = argumentCaptor<Intent> { verify(context).sendBroadcast(capture()) }.firstValue
         assertThat(intent.action).isEqualTo(ACTION)
     }
 

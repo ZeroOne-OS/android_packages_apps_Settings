@@ -69,7 +69,6 @@ import com.android.settings.SettingsActivity;
 import com.android.settings.dashboard.CategoryManager;
 import com.android.settings.dashboard.DashboardFeatureProvider;
 import com.android.settings.dashboard.DashboardFragmentRegistry;
-import com.android.settings.flags.Flags;
 import com.android.settings.overlay.FeatureFactory;
 import com.android.settings.slices.SettingsSliceProvider;
 import com.android.settingslib.drawer.ActivityTile;
@@ -111,7 +110,7 @@ public class SettingsSearchIndexablesProvider extends PreferenceSearchIndexables
 
     @Override
     public boolean isCatalystSearchEnabled() {
-        return Flags.catalystSettingsSearch();
+        return true;
     }
 
     @Override

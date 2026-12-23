@@ -32,7 +32,6 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.Observer;
 
 import com.android.settings.R;
-import com.android.settings.flags.Flags;
 import com.android.settings.overlay.FeatureFactory;
 import com.android.settings.wifi.repository.WifiHotspotRepository;
 
@@ -142,9 +141,7 @@ public class WifiHotspotSpeedViewModel extends AndroidViewModel {
         mSpeedInfoMap.put(SPEED_5GHZ, mSpeedInfo5g);
         mSpeedInfoMap.put(SPEED_2GHZ_5GHZ, mSpeedInfo2g5g);
         mSpeedInfoMap.put(SPEED_6GHZ, mSpeedInfo6g);
-        if (Flags.enable2And6GhzHotspotSpeed()) {
-            mSpeedInfoMap.put(SPEED_2GHZ_6GHZ, mSpeedInfo2g6g);
-        }
+        mSpeedInfoMap.put(SPEED_2GHZ_6GHZ, mSpeedInfo2g6g);
         if (mSpeedInfoMapData != null) {
             mSpeedInfoMapData.setValue(mSpeedInfoMap);
         }

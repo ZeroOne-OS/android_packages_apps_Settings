@@ -52,7 +52,6 @@ import com.android.settingslib.datastore.KeyedObserver
 import com.android.settingslib.datastore.SettingsSecureStore
 import com.android.settingslib.metadata.BooleanValuePreference
 import com.android.settingslib.metadata.PreferenceAvailabilityProvider
-import com.android.settingslib.metadata.preferencesapi.preconditions.PreconditionStability
 import com.android.settingslib.metadata.PreferenceCategory as Category
 import com.android.settingslib.metadata.PreferenceLifecycleContext
 import com.android.settingslib.metadata.PreferenceLifecycleProvider
@@ -62,9 +61,10 @@ import com.android.settingslib.metadata.ProvidePreferenceScreen
 import com.android.settingslib.metadata.ReadWritePermit
 import com.android.settingslib.metadata.SensitivityLevel
 import com.android.settingslib.metadata.preferenceHierarchy
+import com.android.settingslib.metadata.preferencesapi.PreferencesApiScreen.Companion.APP_FUNCTION_UNCATEGORIZED
+import com.android.settingslib.metadata.preferencesapi.Stability
 import com.android.systemui.shared.Flags.aodInactivityDetection
 import kotlinx.coroutines.CoroutineScope
-import com.android.settingslib.metadata.preferencesapi.PreferencesApiScreen.Companion.APP_FUNCTION_UNCATEGORIZED
 
 // LINT.IfChange
 /**
@@ -81,8 +81,8 @@ open class AmbientDisplayAlwaysOnPreferenceScreen(context: Context) :
     PreferenceRestrictionMixin,
     PreferenceLifecycleProvider,
     PreferenceSummaryProvider {
-    override fun tags(context: Context) = arrayOf(APP_FUNCTION_UNCATEGORIZED, KEY_AMBIENT_DISPLAY_ALWAYS_ON)
-
+    override fun tags(context: Context) =
+        arrayOf(APP_FUNCTION_UNCATEGORIZED, KEY_AMBIENT_DISPLAY_ALWAYS_ON)
 
     private val ambientWallpaperPreference = AmbientWallpaperPreference(context)
     private val ambientDozeOnChargePreference = AmbientDozeOnChargePreference(context)
@@ -96,7 +96,7 @@ open class AmbientDisplayAlwaysOnPreferenceScreen(context: Context) :
     override val key: String
         get() = KEY
 
-    //TODO(b/462618020) Catalyst-purpose: replace default purpose with 2 line description
+    // TODO(b/462618020) Catalyst-purpose: replace default purpose with 2 line description
     override val purpose: Int
         get() = R.string.ambient_display_always_on_screen_purpose
 
@@ -114,21 +114,20 @@ open class AmbientDisplayAlwaysOnPreferenceScreen(context: Context) :
     override val preferenceActionMetrics: Int
         get() = ACTION_AMBIENT_DISPLAY_ALWAYS_ON
 
-
-
     override val restrictionKeys: Array<String>
         get() = arrayOf(UserManager.DISALLOW_AMBIENT_DISPLAY)
 
-    override fun getEnabledDescription(): String = "This setting must not be restricted by a device administrator."
+    override fun getEnabledDescription(): String =
+        "This setting must not be restricted by a device administrator."
 
-    override fun getEnabledStability() = PreconditionStability.UNSTABLE
+    override fun getEnabledStability() = Stability.UNSTABLE
 
     override fun isEnabled(context: Context) = super<PreferenceRestrictionMixin>.isEnabled(context)
 
     override val availabilityDescription =
         "The device must support ambient display always on, and the user must not have display inversion enabled."
 
-    override fun getAvailabilityStability() = PreconditionStability.UNSTABLE
+    override fun getAvailabilityStability() = Stability.UNSTABLE
 
     override fun isAvailable(context: Context): Boolean {
         return !SystemProperties.getBoolean(PROP_AWARE_AVAILABLE, false) &&
@@ -191,10 +190,11 @@ open class AmbientDisplayAlwaysOnPreferenceScreen(context: Context) :
                 +Category(
                     "ambient_wallpaperGroup",
                     R.string.ambient_wallpaper_group_purpose,
-                    R.string.doze_always_on_wallpaper_options
-                ) += {
-                    +ambientWallpaperPreference
-                }
+                    R.string.doze_always_on_wallpaper_options,
+                ) +=
+                    {
+                        +ambientWallpaperPreference
+                    }
             }
             if (ambientDozeOnChargePreference.isAvailable(context)) {
                 +Category(

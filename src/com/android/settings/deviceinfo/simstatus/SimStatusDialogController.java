@@ -65,6 +65,7 @@ import java.util.function.Supplier;
 /**
  * Controller for Sim Status information within the About Phone Settings page.
  */
+// LINT.IfChange
 public class SimStatusDialogController implements DefaultLifecycleObserver {
 
     private final static String TAG = "SimStatusDialogCtrl";
@@ -704,3 +705,4 @@ public class SimStatusDialogController implements DefaultLifecycleObserver {
         }
     }
 }
+// LINT.ThenChange(SimStatusDialogRepository.kt, SimStatusApiScreen.kt)
