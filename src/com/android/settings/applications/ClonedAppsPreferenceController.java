@@ -27,6 +27,7 @@ import androidx.lifecycle.OnLifecycleEvent;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
 
+import com.android.internal.dualapps.AxDualAppsManager;
 import com.android.settings.R;
 import com.android.settings.Utils;
 import com.android.settings.core.BasePreferenceController;
@@ -49,10 +50,18 @@ public class ClonedAppsPreferenceController extends BasePreferenceController
         mContext = context;
     }
 
+    /**
+     * Apps are cloned with Dual Apps, in ZeroOne Hub. This page is only there for a clone profile it
+     * made before that, so its apps can still be managed and deleted.
+     */
     @Override
     public int getAvailabilityStatus() {
-        return mContext.getResources().getBoolean(R.bool.config_cloned_apps_page_enabled)
-                ? AVAILABLE : UNSUPPORTED_ON_DEVICE;
+        if (!mContext.getResources().getBoolean(R.bool.config_cloned_apps_page_enabled)) {
+            return UNSUPPORTED_ON_DEVICE;
+        }
+        final int cloneUserId = Utils.getCloneUserId(mContext);
+        return cloneUserId != -1 && cloneUserId != AxDualAppsManager.DUAL_APPS_USER_ID
+                ? AVAILABLE : CONDITIONALLY_UNAVAILABLE;
     }
 
     @Override

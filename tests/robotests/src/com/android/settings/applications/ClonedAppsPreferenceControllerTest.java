@@ -22,15 +22,20 @@ import static com.android.settings.core.BasePreferenceController.AVAILABLE;
 
 import static com.google.common.truth.Truth.assertThat;
 
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.when;
 
 import android.content.Context;
+import android.content.pm.UserInfo;
 import android.content.res.Resources;
+import android.os.UserHandle;
+import android.os.UserManager;
 import android.provider.DeviceConfig;
 
 import androidx.test.core.app.ApplicationProvider;
 
+import com.android.internal.dualapps.AxDualAppsManager;
 import com.android.settings.R;
 import com.android.settings.Utils;
 import com.android.settings.testutils.shadow.ShadowDeviceConfig;
@@ -40,6 +45,8 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
+
+import java.util.List;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(shadows = {ShadowDeviceConfig.class})
@@ -70,12 +77,41 @@ public class ClonedAppsPreferenceControllerTest {
     }
 
     @Test
-    public void getAvailabilityStatus_featureEnabled_shouldReturnAvailable() {
-        DeviceConfig.setProperty(NAMESPACE_APP_CLONING, Utils.PROPERTY_CLONED_APPS_ENABLED,
-                "true", true /* makeDefault */);
+    public void getAvailabilityStatus_noCloneProfile_shouldNotReturnAvailable() {
         when(mResources.getBoolean(R.bool.config_cloned_apps_page_enabled)).thenReturn(true);
+        setCloneProfile(-1);
+
+        assertThat(mController.getAvailabilityStatus()).isNotEqualTo(AVAILABLE);
+    }
+
+    @Test
+    public void getAvailabilityStatus_olderCloneProfile_shouldReturnAvailable() {
+        when(mResources.getBoolean(R.bool.config_cloned_apps_page_enabled)).thenReturn(true);
+        setCloneProfile(10);
 
         assertThat(mController.getAvailabilityStatus()).isEqualTo(AVAILABLE);
+    }
+
+    @Test
+    public void getAvailabilityStatus_dualAppsProfile_shouldNotReturnAvailable() {
+        when(mResources.getBoolean(R.bool.config_cloned_apps_page_enabled)).thenReturn(true);
+        setCloneProfile(AxDualAppsManager.DUAL_APPS_USER_ID);
+
+        assertThat(mController.getAvailabilityStatus()).isNotEqualTo(AVAILABLE);
+    }
+
+    private void setCloneProfile(int userId) {
+        final UserManager userManager = mock(UserManager.class);
+        when(mContext.getSystemService(Context.USER_SERVICE)).thenReturn(userManager);
+        when(userManager.getUserInfo(0)).thenReturn(new UserInfo(0, "owner", 0));
+        if (userId == -1) {
+            when(userManager.getUserProfiles()).thenReturn(List.of(UserHandle.of(0)));
+            return;
+        }
+        when(userManager.getUserProfiles())
+                .thenReturn(List.of(UserHandle.of(0), UserHandle.of(userId)));
+        when(userManager.getUserInfo(userId)).thenReturn(
+                new UserInfo(userId, "clone", null, 0, UserManager.USER_TYPE_PROFILE_CLONE));
     }
 
     @Test
