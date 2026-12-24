@@ -77,12 +77,6 @@
             settings:keywords="@string/app_lock_search_terms">
             <intent android:action="android.settings.APP_LOCK_SETTINGS" />
         </Preference>
-        <Preference
-            android:key="app_lock_settings_security"
-            android:title="@string/app_lock_settings_title"
-            android:summary="@string/summary_placeholder"
-            android:fragment="com.android.settings.security.applock.AppLockSettings"
-            settings:controller="com.android.settings.security.applock.AppLockPreferenceController" />
         <com.android.settingslib.safetycenter.SafetySourcePreference
             android:key="private_space"
             settings:controller="com.android.settings.safetycenter.ui.SafetySourcePreferenceController"

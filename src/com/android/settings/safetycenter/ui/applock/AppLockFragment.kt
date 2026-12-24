@@ -37,6 +37,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.VisibleForTesting
 import androidx.core.net.toUri
 import androidx.core.text.HtmlCompat
+import androidx.preference.Preference
 import com.android.internal.widget.LockPatternUtils
 import com.android.settings.R
 import com.android.settings.core.SubSettingLauncher
@@ -45,6 +46,7 @@ import com.android.settings.overlay.FeatureFactory
 import com.android.settings.password.ChooseLockGeneric.ChooseLockGenericFragment
 import com.android.settings.safetycenter.AppLockSafetySource
 import com.android.settings.search.BaseSearchIndexProvider
+import com.android.settings.security.applock.AppLockSettings
 import com.android.settings.spa.applock.AppLockAuthTracker
 import com.android.settingslib.search.SearchIndexable
 import com.android.settingslib.widget.BannerMessagePreference
@@ -164,6 +166,16 @@ class AppLockFragment : DashboardFragment() {
             FeatureFactory.featureFactory.securityFeatureProvider.getLockPatternUtils(context)
 
         setUpAppListController(savedInstanceState)
+        findPreference<Preference>(KEY_APP_LOCK_OPTIONS)?.setOnPreferenceClickListener {
+            // Same as for the page with all apps: the options open without asking again
+            AppLockAuthTracker.isTransitioningToSpa = true
+            SubSettingLauncher(requireContext())
+                .setDestination(AppLockSettings::class.java.name)
+                .setTitleRes(R.string.app_lock_customization_category)
+                .setSourceMetricsCategory(metricsCategory)
+                .launch()
+            true
+        }
         setUpMainFooter()
         setUpPrivateSpacePromo()
     }
@@ -192,10 +204,11 @@ class AppLockFragment : DashboardFragment() {
         activity?.let { AppLockActivityHelper.setupRecentsPrivacy(it) }
         logDebug("onStart: isSecure=$isDeviceSecure, isAuthed=${AppLockAuthTracker.isAuthed}")
 
-        if (isDeviceSecure) {
+        if (isDeviceSecure || AppLockAuthHelper.hasSeparateCredential(requireContext())) {
             val controller = use(AppLockMainAppListPreferenceController::class.java)
             val isLoaded = controller?.isLoaded ?: false
-            if (!isLoaded) {
+            // Without a screen lock the list is not loaded, there is only the banner
+            if (!isLoaded && isDeviceSecure) {
                 setLoading(/* loading= */ true, /* animate= */ false)
             }
             if (!AppLockAuthTracker.isAuthed) {
@@ -688,6 +701,7 @@ class AppLockFragment : DashboardFragment() {
          * boolean extra in the fragment arguments bundle.
          */
         internal const val KEY_PRE_AUTHED = "pre_authed"
+        private const val KEY_APP_LOCK_OPTIONS = "app_lock_options"
         internal val SHARED_PREFS_NAME = AppLockFragment::class.java.name + "_prefs"
         internal const val KEY_BIOMETRIC_BANNER_DISMISSED = "app_lock_biometric_banner_dismissed"
 

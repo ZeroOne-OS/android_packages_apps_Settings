@@ -81,8 +81,9 @@
         android:title="@string/app_lock_settings_title"
         android:summary="@string/summary_placeholder"
         android:order="-994"
-        android:fragment="com.android.settings.security.applock.AppLockSettings"
-        settings:controller="com.android.settings.security.applock.AppLockPreferenceController" />
+        settings:controller="com.android.settings.security.applock.AppLockPreferenceController">
+        <intent android:action="android.settings.APP_LOCK_SETTINGS" />
+    </Preference>
 
     <Preference
         android:key="game_settings"

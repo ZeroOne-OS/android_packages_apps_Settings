@@ -499,4 +499,5 @@
     <string name="keywords_shade_split_ratio">下拉面板, 分界, 比例, 通知, 快速設定, 邊界</string>
     <string name="status_bar_more_options_title">更多選項</string>
     <string name="status_bar_more_options_summary">系統圖示、時鐘、電池和亮度滑桿</string>
+    <string name="app_lock_options_summary">重新鎖定方式、自動驗證提示，以及獨立 PIN 碼或圖案</string>
 </resources>

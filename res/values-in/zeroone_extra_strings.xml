@@ -141,4 +141,5 @@
             }</string>
     <string name="status_bar_more_options_title">Opsi lainnya</string>
     <string name="status_bar_more_options_summary">Ikon sistem, jam, baterai, dan penggeser kecerahan</string>
+    <string name="app_lock_options_summary">Perilaku kunci ulang, prompt otomatis, dan PIN atau pola terpisah</string>
 </resources>

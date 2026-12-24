@@ -41,7 +41,9 @@ class AppLockAuthenticationActivity : FragmentActivity() {
             return
         }
         val keyguardManager = getSystemService(KeyguardManager::class.java)
-        if (keyguardManager.isDeviceSecure(userId)) {
+        if (
+            keyguardManager.isDeviceSecure(userId) || AppLockAuthHelper.hasSeparateCredential(this)
+        ) {
             if (DEBUG) Log.d(TAG, "Device secure, showing biometric prompt")
             showBiometricPrompt()
         } else {

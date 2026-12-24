@@ -44,6 +44,13 @@
 
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
+    <!-- ZeroOne: relock behavior, automatic prompt and the separate credential -->
+    <Preference
+        android:key="app_lock_options"
+        android:title="@string/app_lock_customization_category"
+        android:summary="@string/app_lock_options_summary"
+        settings:searchable="false" />
+
     <com.android.settingslib.widget.ZeroStatePreference
         android:key="app_lock_zero_state"
         android:title="@string/app_lock_zero_state_title"

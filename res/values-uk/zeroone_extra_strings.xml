@@ -279,4 +279,5 @@
             }</string>
     <string name="status_bar_more_options_title">Інші параметри</string>
     <string name="status_bar_more_options_summary">Системні значки, годинник, акумулятор і повзунок яскравості</string>
+    <string name="app_lock_options_summary">Повторне блокування, автоматичний запит і окремий PIN-код або ключ</string>
 </resources>

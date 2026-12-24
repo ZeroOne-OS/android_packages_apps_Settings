@@ -20,69 +20,42 @@ import android.app.Activity;
 import android.app.AppLockExtras;
 import android.app.settings.SettingsEnums;
 import android.content.Intent;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
-import android.hardware.biometrics.BiometricManager;
 import android.hardware.biometrics.BiometricPrompt;
 import android.os.Bundle;
 import android.os.CancellationSignal;
-import android.os.UserHandle;
 import android.provider.Settings;
-import android.util.IconDrawableFactory;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.preference.ListPreference;
 import androidx.preference.Preference;
-import androidx.preference.PreferenceCategory;
 import androidx.preference.SwitchPreferenceCompat;
 
-import com.android.internal.app.AppLockActivity;
-import com.android.internal.content.PackageMonitor;
-import com.android.internal.os.BackgroundThread;
 import com.android.settings.R;
 import com.android.settings.SettingsPreferenceFragment;
+import com.android.settings.safetycenter.ui.applock.AppLockAuthHelper;
+import com.android.settings.spa.applock.AppLockAuthTracker;
 
 import java.util.ArrayList;
 import java.util.List;
 
+/** ZeroOne's App lock options, opened from the App lock page. */
 public class AppLockSettings extends SettingsPreferenceFragment {
 
     private static final String KEY_AUTO_PROMPT = "app_lock_auto_biometric_prompt";
     private static final String KEY_RELOCK_BEHAVIOR = "app_lock_relock_behavior";
     private static final String KEY_GRACE_PERIOD = "app_lock_grace_period";
     private static final String KEY_CREDENTIAL = "app_lock_separate_credential";
-    private static final String KEY_APPS_CATEGORY = "app_lock_apps_category";
 
     private static final String SYSTEM_PACKAGE_NAME = "android";
     private static final String CREDENTIAL_ACTIVITY =
             "com.android.internal.app.AppLockCredentialActivity";
 
-    private static final int REQUEST_VERIFY_CREDENTIAL = 1;
-
     private SwitchPreferenceCompat mAutoPrompt;
     private ListPreference mRelockBehavior;
     private ListPreference mGracePeriod;
     private Preference mCredential;
-    private PreferenceCategory mAppsCategory;
-    private boolean mAuthenticated;
-    private boolean mMonitoring;
-
-    private final PackageMonitor mPackageMonitor = new PackageMonitor() {
-        @Override
-        public void onPackageAppLockEnabled(String packageName) {
-            postRefreshApps();
-        }
-
-        @Override
-        public void onPackageAppLockDisabled(String packageName) {
-            postRefreshApps();
-        }
-
-        @Override
-        public void onSomePackagesChanged() {
-            postRefreshApps();
-        }
-    };
+    private CancellationSignal mCancellationSignal;
+    private boolean mShowingCredential;
 
     @Override
     public int getMetricsCategory() {
@@ -98,7 +71,6 @@ public class AppLockSettings extends SettingsPreferenceFragment {
         mRelockBehavior = findPreference(KEY_RELOCK_BEHAVIOR);
         mGracePeriod = findPreference(KEY_GRACE_PERIOD);
         mCredential = findPreference(KEY_CREDENTIAL);
-        mAppsCategory = findPreference(KEY_APPS_CATEGORY);
 
         mAutoPrompt.setOnPreferenceChangeListener((pref, value) -> {
             Settings.Secure.putInt(getContentResolver(),
@@ -129,81 +101,50 @@ public class AppLockSettings extends SettingsPreferenceFragment {
     @Override
     public void onStart() {
         super.onStart();
-        if (!mAuthenticated) {
-            getPreferenceScreen().setVisible(false);
-            requireAuthentication();
+        mShowingCredential = false;
+        if (AppLockAuthTracker.INSTANCE.isAuthed()) {
+            showContent();
             return;
         }
-        startMonitoring();
-    }
-
-    @Override
-    public void onStop() {
-        super.onStop();
-        if (mMonitoring) {
-            mPackageMonitor.unregister();
-            mMonitoring = false;
-        }
-    }
-
-    private void requireAuthentication() {
-        final int type = Settings.Secure.getInt(getContentResolver(),
-                AppLockExtras.SETTING_SEPARATE_CREDENTIAL_TYPE,
-                AppLockExtras.CREDENTIAL_TYPE_NONE);
-        if (type != AppLockExtras.CREDENTIAL_TYPE_NONE) {
-            final Intent intent = new Intent(AppLockExtras.ACTION_VERIFY_CREDENTIAL);
-            intent.setClassName(SYSTEM_PACKAGE_NAME, CREDENTIAL_ACTIVITY);
-            startActivityForResult(intent, REQUEST_VERIFY_CREDENTIAL);
-            return;
-        }
-        final BiometricPrompt prompt = new BiometricPrompt.Builder(requireContext())
-                .setTitle(getString(R.string.app_lock_settings_title))
-                .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG
-                        | BiometricManager.Authenticators.DEVICE_CREDENTIAL)
-                .build();
-        prompt.authenticate(new CancellationSignal(), requireContext().getMainExecutor(),
+        getPreferenceScreen().setVisible(false);
+        mCancellationSignal = new CancellationSignal();
+        AppLockAuthHelper.INSTANCE.showBiometricPrompt(requireContext(), mCancellationSignal,
+                requireContext().getMainExecutor(),
                 new BiometricPrompt.AuthenticationCallback() {
                     @Override
                     public void onAuthenticationSucceeded(
                             BiometricPrompt.AuthenticationResult result) {
-                        onAuthenticated();
+                        AppLockAuthTracker.INSTANCE.setAuthed(true);
+                        showContent();
                     }
 
                     @Override
                     public void onAuthenticationError(int errorCode, CharSequence errString) {
-                        requireActivity().finish();
+                        if (getActivity() != null) {
+                            getActivity().finish();
+                        }
                     }
                 });
     }
 
     @Override
-    public void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode != REQUEST_VERIFY_CREDENTIAL) {
-            return;
+    public void onStop() {
+        super.onStop();
+        if (mCancellationSignal != null) {
+            mCancellationSignal.cancel();
+            mCancellationSignal = null;
         }
-        if (resultCode == Activity.RESULT_OK) {
-            onAuthenticated();
-        } else {
-            requireActivity().finish();
+        // Back goes to the App lock page, which stays unlocked; leaving Settings locks both.
+        final Activity activity = getActivity();
+        if (activity != null && !activity.isFinishing() && !activity.isChangingConfigurations()
+                && !mShowingCredential) {
+            AppLockAuthTracker.INSTANCE.setAuthed(false);
         }
     }
 
-    private void onAuthenticated() {
-        mAuthenticated = true;
+    private void showContent() {
         getPreferenceScreen().setVisible(true);
-        startMonitoring();
-    }
-
-    private void startMonitoring() {
-        if (mMonitoring) {
-            return;
-        }
-        mMonitoring = true;
-        mPackageMonitor.register(requireContext(), BackgroundThread.getHandler().getLooper(),
-                UserHandle.of(UserHandle.myUserId()), false);
         refreshState();
-        refreshApps();
     }
 
     private void refreshState() {
@@ -275,70 +216,7 @@ public class AppLockSettings extends SettingsPreferenceFragment {
         final Intent intent = new Intent(action)
                 .setClassName(SYSTEM_PACKAGE_NAME, CREDENTIAL_ACTIVITY)
                 .putExtra(AppLockExtras.EXTRA_CREDENTIAL_TYPE, type);
+        mShowingCredential = true;
         startActivity(intent);
-    }
-
-    private void postRefreshApps() {
-        final var activity = getActivity();
-        if (activity == null) {
-            return;
-        }
-        activity.runOnUiThread(() -> {
-            if (isAdded()) {
-                refreshApps();
-            }
-        });
-    }
-
-    private void refreshApps() {
-        mAppsCategory.removeAll();
-        final PackageManager pm = requireContext().getPackageManager();
-        final IconDrawableFactory iconFactory = IconDrawableFactory.newInstance(requireContext());
-        final List<ApplicationInfo> apps = pm.getInstalledApplications(
-                PackageManager.ApplicationInfoFlags.of(PackageManager.GET_APP_LOCK_INFO));
-
-        final ArrayList<AppEntry> entries = new ArrayList<>();
-        for (int i = 0; i < apps.size(); i++) {
-            final ApplicationInfo app = apps.get(i);
-            if (app.isAppLockSupported) {
-                entries.add(new AppEntry(app, app.loadLabel(pm)));
-            }
-        }
-        entries.sort((a, b) -> a.mLabel.toString().compareToIgnoreCase(b.mLabel.toString()));
-
-        if (entries.isEmpty()) {
-            final Preference empty = new Preference(getPrefContext());
-            empty.setTitle(R.string.app_lock_no_lockable_apps);
-            empty.setSelectable(false);
-            mAppsCategory.addPreference(empty);
-            return;
-        }
-
-        for (int i = 0; i < entries.size(); i++) {
-            final AppEntry entry = entries.get(i);
-            final SwitchPreferenceCompat preference =
-                    new SwitchPreferenceCompat(getPrefContext());
-            preference.setKey("app_lock_app_" + entry.mAppInfo.packageName);
-            preference.setTitle(entry.mLabel);
-            preference.setIcon(iconFactory.getBadgedIcon(entry.mAppInfo));
-            preference.setPersistent(false);
-            preference.setChecked(entry.mAppInfo.isAppLockEnabled);
-            preference.setOnPreferenceChangeListener((pref, newValue) -> {
-                startActivity(AppLockActivity.createAppLockActivityIntent(
-                        entry.mAppInfo.packageName, Boolean.TRUE.equals(newValue)));
-                return false;
-            });
-            mAppsCategory.addPreference(preference);
-        }
-    }
-
-    private static final class AppEntry {
-        final ApplicationInfo mAppInfo;
-        final CharSequence mLabel;
-
-        AppEntry(ApplicationInfo appInfo, CharSequence label) {
-            mAppInfo = appInfo;
-            mLabel = label;
-        }
     }
 }

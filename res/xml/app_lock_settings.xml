@@ -7,11 +7,10 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:settings="http://schemas.android.com/apk/res-auto"
     android:key="app_lock_settings"
-    android:title="@string/app_lock_settings_title">
+    android:title="@string/app_lock_customization_category">
 
     <PreferenceCategory
-        android:key="app_lock_customization_category"
-        android:title="@string/app_lock_customization_category">
+        android:key="app_lock_customization_category">
 
         <SwitchPreferenceCompat
             android:key="app_lock_auto_biometric_prompt"
@@ -39,8 +38,4 @@
             android:title="@string/app_lock_separate_credential_title"
             android:summary="@string/app_lock_separate_credential_none" />
     </PreferenceCategory>
-
-    <PreferenceCategory
-        android:key="app_lock_apps_category"
-        android:title="@string/app_lock_apps_category" />
 </PreferenceScreen>
