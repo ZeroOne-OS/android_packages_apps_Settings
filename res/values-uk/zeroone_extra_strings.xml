@@ -277,4 +277,6 @@
             =1      {Залишилося # годину}
             other   {# годин залишилося}
             }</string>
+    <string name="status_bar_more_options_title">Інші параметри</string>
+    <string name="status_bar_more_options_summary">Системні значки, годинник, акумулятор і повзунок яскравості</string>
 </resources>

@@ -497,4 +497,6 @@
     <string name="status_bar_shade_split_more_quick_settings">增加快速設定區域</string>
     <string name="status_bar_shade_split_more_notifications">增加通知區域</string>
     <string name="keywords_shade_split_ratio">下拉面板, 分界, 比例, 通知, 快速設定, 邊界</string>
+    <string name="status_bar_more_options_title">更多選項</string>
+    <string name="status_bar_more_options_summary">系統圖示、時鐘、電池和亮度滑桿</string>
 </resources>

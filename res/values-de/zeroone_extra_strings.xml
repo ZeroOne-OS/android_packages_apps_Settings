@@ -451,4 +451,6 @@ Die Funktion „Glasklare Anrufe“ ist bei der WLAN-Telefonie und in den meiste
     <!-- Edge grip suppression -->
     <string name="edge_grip_suppression_title">Breite der Kantengriff-Unterdrückung</string>
     <string name="edge_grip_suppression_summary">Breite der Griffunterdrückung an gewölbten Kanten anpassen. 3 ist die Standardbreite</string>
+    <string name="status_bar_more_options_title">Weitere Optionen</string>
+    <string name="status_bar_more_options_summary">Systemsymbole, Uhr, Akku und Helligkeitsregler</string>
 </resources>

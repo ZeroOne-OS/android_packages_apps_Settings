@@ -141,4 +141,6 @@
             =1      {# Остался час}
             other   {# час. осталось}
             }</string>
+    <string name="status_bar_more_options_title">Другие параметры</string>
+    <string name="status_bar_more_options_summary">Системные значки, часы, батарея и ползунок яркости</string>
 </resources>

@@ -144,4 +144,6 @@
             =1      {# hora restante}
             other   {# horas restantes}
             }</string>
+    <string name="status_bar_more_options_title">Más opciones</string>
+    <string name="status_bar_more_options_summary">Iconos del sistema, reloj, batería y control de brillo</string>
 </resources>

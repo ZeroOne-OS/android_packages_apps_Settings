@@ -139,4 +139,6 @@
             =1      {# satu jam tersisa}
             other   {# beberapa jam lagi}
             }</string>
+    <string name="status_bar_more_options_title">Opsi lainnya</string>
+    <string name="status_bar_more_options_summary">Ikon sistem, jam, baterai, dan penggeser kecerahan</string>
 </resources>

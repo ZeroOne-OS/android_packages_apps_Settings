@@ -405,4 +405,6 @@
             =1      {剩余# 小时}
             other   {剩余# 小时}
             }</string>
+    <string name="status_bar_more_options_title">更多选项</string>
+    <string name="status_bar_more_options_summary">系统图标、时钟、电池和亮度滑块</string>
 </resources>

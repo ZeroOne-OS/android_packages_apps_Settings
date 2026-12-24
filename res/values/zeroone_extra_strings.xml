@@ -561,4 +561,7 @@
     <string name="about_bento_status_title">Status</string>
     <string name="about_bento_status_summary">SIM, IMEI, IP and MAC, uptime</string>
     <string name="about_bento_legal_summary">Licences, regulatory labels</string>
+    <!-- Status bar page: link to the LineageOS options -->
+    <string name="status_bar_more_options_title">More options</string>
+    <string name="status_bar_more_options_summary">System icons, clock, battery and brightness slider</string>
 </resources>
