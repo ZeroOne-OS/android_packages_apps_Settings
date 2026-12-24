@@ -1324,6 +1324,9 @@ public class FingerprintEnrollEnrolling extends BiometricsEnrollEnrolling {
     public void onWindowFocusChanged(boolean hasWindowFocus) {
         super.onWindowFocusChanged(hasWindowFocus);
         adjustEnrollViewIfOverlappedWithFooterBar();
+        if (hasWindowFocus && mCanAssumeUdfps) {
+            hideNavigationBar();
+        }
     }
 
     private void adjustEnrollViewIfOverlappedWithFooterBar() {
@@ -1333,9 +1336,6 @@ public class FingerprintEnrollEnrolling extends BiometricsEnrollEnrolling {
                 layoutView.adjustUdfpsVieWithFooterBar();
                 layoutView.onUdfpsSensorRectUpdated();
             }
-        }
-        if (hasWindowFocus && mCanAssumeUdfps) {
-            hideNavigationBar();
         }
     }
 

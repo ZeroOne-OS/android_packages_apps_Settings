@@ -29,4 +29,6 @@
     <!-- Wakelock timeout (ms) when waking from pickup (raise-to-wake).
          Default: 300. Overlay in device config to tune. -->
     <integer name="config_dozePulsePickup_WakelockTimeoutMs" translatable="false">300</integer>
+    <!-- Whether the setup wizard's language picker always shows its icon -->
+    <bool name="config_force_showing_icon_on_locale_picker_screen">false</bool>
 </resources>

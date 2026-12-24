@@ -828,11 +828,7 @@ public class ChooseLockGeneric extends SettingsActivity {
             mPinScramblePreferenceController = new PinScramblePreferenceController(
                     getContext(), mUserId, mLockPatternUtils);
             mPowerButtonInstantLockPreferenceController =
-                    new StatusBarPreferenceController(
-                    getContext(), mUserId, mLockPatternUtils));
-            mUnlockSettingsControllers.add(new PowerButtonInstantLockPreferenceController(
-                    getContext(), mUserId, mLockPatternUtils));
-            mUnlockSettingsControllers.add(new StatusBarPreferenceController(
+                    new PowerButtonInstantLockPreferenceController(
                             getContext(), mUserId, mLockPatternUtils);
             mLockAfterTimeoutPreferenceController = new LockAfterTimeoutPreferenceController(
                     getContext(), mUserId, mLockPatternUtils);
@@ -844,6 +840,8 @@ public class ChooseLockGeneric extends SettingsActivity {
             mUnlockSettingsControllers.add(mPatternDotsVisiblePreferenceController);
             mUnlockSettingsControllers.add(mPinPrivacyPreferenceController);
             mUnlockSettingsControllers.add(mPinScramblePreferenceController);
+            mUnlockSettingsControllers.add(new StatusBarPreferenceController(
+                    getContext(), mUserId, mLockPatternUtils));
             mUnlockSettingsControllers.add(mPowerButtonInstantLockPreferenceController);
             mUnlockSettingsControllers.add(mLockAfterTimeoutPreferenceController);
             mUnlockSettingsControllers.add(mAutoPinConfirmPreferenceController);
