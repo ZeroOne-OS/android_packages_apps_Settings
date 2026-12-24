@@ -23,7 +23,7 @@ import com.android.settings.R
 import com.android.settingslib.metadata.BooleanValuePreference
 import com.android.settingslib.metadata.PreferenceMetadata
 import com.android.settingslib.metadata.PreferenceAvailabilityProvider
-import com.android.settingslib.metadata.preferencesapi.preconditions.PreconditionStability
+import com.android.settingslib.metadata.preferencesapi.Stability
 import com.android.settingslib.preference.PreferenceBinding
 import lineageos.providers.LineageSettings
 
@@ -53,7 +53,7 @@ class DarkModeBlackThemePreference(context: Context, private val darkModeStorage
 
     override val availabilityDescription = "The LineageOS pure black overlay must be installed."
 
-    override fun getAvailabilityStability() = PreconditionStability.STABLE_UNTIL_APK_UPDATE
+    override fun getAvailabilityStability() = Stability.STABLE_UNTIL_APK_UPDATE
 
     override fun isAvailable(context: Context): Boolean {
         return try {

@@ -24,7 +24,7 @@ import com.android.settingslib.metadata.PreferenceLifecycleProvider
 import com.android.settingslib.metadata.PreferenceMetadata
 import com.android.settingslib.metadata.ProvidePreferenceScreen
 import com.android.settingslib.metadata.preferenceHierarchy
-import com.android.settingslib.metadata.preferencesapi.preconditions.PreconditionStability
+import com.android.settingslib.metadata.preferencesapi.Stability
 import kotlinx.coroutines.CoroutineScope
 
 @ProvidePreferenceScreen(AmbientSensorSettingsScreen.KEY)
@@ -61,7 +61,7 @@ class AmbientSensorSettingsScreen(context: Context) :
     override val availabilityDescription =
         "The device must have a compatible tilt, pickup, or proximity sensor for ambient display gestures."
 
-    override fun getAvailabilityStability() = PreconditionStability.UNSTABLE
+    override fun getAvailabilityStability() = Stability.UNSTABLE
 
     override fun isAvailable(context: Context): Boolean {
         return DozeUtils.isDozeAdditionalSettingsAvailable(context) &&

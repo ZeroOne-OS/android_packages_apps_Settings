@@ -17,7 +17,7 @@ import com.android.settings.display.AODSchedule
 import com.android.settingslib.metadata.PreferenceAvailabilityProvider
 import com.android.settingslib.metadata.PreferenceMetadata
 import com.android.settingslib.metadata.PreferenceSummaryProvider
-import com.android.settingslib.metadata.preferencesapi.preconditions.PreconditionStability
+import com.android.settingslib.metadata.preferencesapi.Stability
 import com.android.settingslib.preference.PreferenceBinding
 
 class AmbientAODSchedulePreference(context: Context) :
@@ -46,12 +46,12 @@ class AmbientAODSchedulePreference(context: Context) :
     override val availabilityDescription =
         "The device must support ambient display always on."
 
-    override fun getAvailabilityStability() = PreconditionStability.UNSTABLE
+    override fun getAvailabilityStability() = Stability.UNSTABLE
 
     override fun getEnabledDescription(): String =
         "Always-on display must be available and enabled."
 
-    override fun getEnabledStability() = PreconditionStability.UNSTABLE
+    override fun getEnabledStability() = Stability.UNSTABLE
 
     override fun isEnabled(context: Context): Boolean {
         // Enable only when AOD is on (greyed out when AOD is off)

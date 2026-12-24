@@ -14,7 +14,7 @@ import com.android.settingslib.datastore.KeyValueStore
 import com.android.settingslib.datastore.SettingsSecureStore
 import com.android.settingslib.metadata.PreferenceAvailabilityProvider
 import com.android.settingslib.metadata.SwitchPreference
-import com.android.settingslib.metadata.preferencesapi.preconditions.PreconditionStability
+import com.android.settingslib.metadata.preferencesapi.Stability
 
 class AmbientDozeOnChargePreference(context: Context) :
     SwitchPreference(
@@ -34,12 +34,12 @@ class AmbientDozeOnChargePreference(context: Context) :
     override val availabilityDescription =
         "The device must support ambient display always on."
 
-    override fun getAvailabilityStability() = PreconditionStability.UNSTABLE
+    override fun getAvailabilityStability() = Stability.UNSTABLE
 
     override fun getEnabledDescription(): String =
         "Always-on display must be available and not enabled."
 
-    override fun getEnabledStability() = PreconditionStability.UNSTABLE
+    override fun getEnabledStability() = Stability.UNSTABLE
 
     override fun isEnabled(context: Context): Boolean {
         // Enable only when AOD is available and not enabled (greyed out when AOD is on)

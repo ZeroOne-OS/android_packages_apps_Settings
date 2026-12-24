@@ -13,7 +13,7 @@ import com.android.settings.display.ambient.doze.DozeUtils
 import com.android.settingslib.metadata.PreferenceAvailabilityProvider
 import com.android.settingslib.metadata.PreferenceMetadata
 import com.android.settingslib.metadata.PreferenceSummaryProvider
-import com.android.settingslib.metadata.preferencesapi.preconditions.PreconditionStability
+import com.android.settingslib.metadata.preferencesapi.Stability
 import com.android.settingslib.preference.PreferenceBinding
 
 class AmbientDozeVibratePreference(context: Context) :
@@ -39,7 +39,7 @@ class AmbientDozeVibratePreference(context: Context) :
     override val availabilityDescription =
         "The device must have a compatible tilt, pickup, or proximity sensor for ambient display gestures."
 
-    override fun getAvailabilityStability() = PreconditionStability.UNSTABLE
+    override fun getAvailabilityStability() = Stability.UNSTABLE
 
     override fun isAvailable(context: Context): Boolean {
         return DozeUtils.isDozeAdditionalSettingsAvailable(context) &&

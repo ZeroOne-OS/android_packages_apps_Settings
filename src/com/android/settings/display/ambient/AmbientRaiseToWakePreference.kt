@@ -11,7 +11,7 @@ import com.android.settingslib.datastore.KeyValueStore
 import com.android.settingslib.datastore.SettingsSecureStore
 import com.android.settingslib.metadata.PreferenceAvailabilityProvider
 import com.android.settingslib.metadata.SwitchPreference
-import com.android.settingslib.metadata.preferencesapi.preconditions.PreconditionStability
+import com.android.settingslib.metadata.preferencesapi.Stability
 
 class AmbientRaiseToWakePreference(context: Context) :
     SwitchPreference(
@@ -29,7 +29,7 @@ class AmbientRaiseToWakePreference(context: Context) :
     override val availabilityDescription =
         "The device must have a compatible tilt, pickup, or proximity sensor for ambient display gestures."
 
-    override fun getAvailabilityStability() = PreconditionStability.UNSTABLE
+    override fun getAvailabilityStability() = Stability.UNSTABLE
 
     override fun isAvailable(context: Context): Boolean {
         return DozeUtils.isDozeAdditionalSettingsAvailable(context) &&
