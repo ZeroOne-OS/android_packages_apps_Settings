@@ -354,7 +354,7 @@ public abstract class SimpleModeUtils {
         final int navModeConfig = getNavigationModeConfig(context);
         final int touchTime =
                 Settings.Secure.getInt(
-                        contentResolver, "long_press_timeout", Integer.parseInt(touchTimeArray[0]));
+                        contentResolver, "long_press_timeout", touchTimeArray[0]);
         final String gridOption = Strings.nullToEmpty(getGridOption(context));
         final long initTime = System.currentTimeMillis();
         rxDataStore
@@ -587,7 +587,7 @@ public abstract class SimpleModeUtils {
         int navModeConfig = getNavigationModeConfig(context);
         int touchTime =
                 Settings.Secure.getInt(
-                        contentResolver, "long_press_timeout", Integer.parseInt(touchTimeArray[0]));
+                        contentResolver, "long_press_timeout", touchTimeArray[0]);
         return String.valueOf(isSimpleViewEnabled)
                 + ","
                 + String.valueOf(displaySize)
