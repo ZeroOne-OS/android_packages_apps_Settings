@@ -22,6 +22,7 @@ import android.os.SELinux;
 import com.android.settings.R;
 import com.android.settings.core.BasePreferenceController;
 
+// LINT.IfChange
 public class SelinuxStatusPreferenceController extends BasePreferenceController {
 
     private static final String TAG = "SelinuxStatusCtrl";
@@ -46,3 +47,4 @@ public class SelinuxStatusPreferenceController extends BasePreferenceController 
         }
     }
 }
+// LINT.ThenChange(SelinuxStatusPreference.kt)
