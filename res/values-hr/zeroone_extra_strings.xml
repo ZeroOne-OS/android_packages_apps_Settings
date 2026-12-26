@@ -104,4 +104,6 @@
     <string name="caution">Oprez</string>
     <string name="sensor_warning_message">Postavke temeljene na senzorima podliježu kompatibilnosti hardvera. Omogućavanje senzora za ambijentalni zaslon može povećati potrošnju energije.</string>
     <string name="display_engine_default">Zadano</string>
+    <string name="pulse_important_only_title">Samo važne obavijesti</string>
+    <string name="pulse_important_only_summary">Uključi zaslon samo za osobe, pozive, alarme i podsjetnike</string>
 </resources>

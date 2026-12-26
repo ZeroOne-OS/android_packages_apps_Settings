@@ -122,4 +122,6 @@
     <string name="caution">Varovanie</string>
     <string name="sensor_warning_message">Nastavenia založené na senzoroch podliehajú hardvérovej kompatibilite. Povolenie senzorov pre Ambientne zobrazenie môže zvýšiť spotrebu batérie.</string>
     <string name="display_engine_default">Predvolená</string>
+    <string name="pulse_important_only_title">Iba dôležité upozornenia</string>
+    <string name="pulse_important_only_summary">Zapínať obrazovku iba pre ľudí, hovory, budíky a pripomenutia</string>
 </resources>

@@ -108,4 +108,6 @@
     <string name="caution">Pozor</string>
     <string name="sensor_warning_message">Nastavitve, ki temeljijo na tipalih so odvisne od združljivosti strojne opreme. Omogočenje tipal za okoliški zaslon lahko poveča porabo energije.</string>
     <string name="display_engine_default">Privzeta</string>
+    <string name="pulse_important_only_title">Samo pomembna obvestila</string>
+    <string name="pulse_important_only_summary">Zaslon se vklopi samo za osebe, klice, alarme in opomnike</string>
 </resources>

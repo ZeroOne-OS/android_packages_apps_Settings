@@ -134,4 +134,6 @@
     <string name="caution">Увага</string>
     <string name="sensor_warning_message">Дадзеныя налады залежаць ад апаратнай сумяшчальнасці. Уключэнне датчыкаў для аўтаматычнага ўключэння экрана можа паскорыць разрад батарэі.</string>
     <string name="display_engine_default">Па змаўчанні</string>
+    <string name="pulse_important_only_title">Толькі важныя апавяшчэнні</string>
+    <string name="pulse_important_only_summary">Уключаць экран толькі для людзей, выклікаў, будзільнікаў і напамінаў</string>
 </resources>

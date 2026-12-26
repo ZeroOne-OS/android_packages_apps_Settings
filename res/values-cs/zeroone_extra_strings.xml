@@ -129,4 +129,6 @@
             =1      {zbývá # hodina}
             other   {zbývá # hodin}
             }</string>
+    <string name="pulse_important_only_title">Jen důležitá oznámení</string>
+    <string name="pulse_important_only_summary">Zapínat obrazovku jen kvůli lidem, hovorům, budíkům a připomenutím</string>
 </resources>

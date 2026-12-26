@@ -144,4 +144,6 @@
             =1      {# óra van hátra}
             other   {# óra van hátra}
             }</string>
+    <string name="pulse_important_only_title">Csak fontos értesítések</string>
+    <string name="pulse_important_only_summary">A képernyő csak személyek, hívások, ébresztések és emlékeztetők esetén kapcsol be</string>
 </resources>

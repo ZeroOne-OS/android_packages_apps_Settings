@@ -156,6 +156,12 @@
             android:entryValues="@array/ambient_time_out_values"
             android:persistent="false" />
 
+        <lineageos.preference.SystemSettingSwitchPreference
+            android:key="zeroone_pulse_important_only"
+            android:title="@string/pulse_important_only_title"
+            android:summary="@string/pulse_important_only_summary"
+            android:defaultValue="false" />
+
         <com.android.settingslib.PrimarySwitchPreference
             android:key="doze_device_settings"
             android:title="@string/ambient_display_screen_title"

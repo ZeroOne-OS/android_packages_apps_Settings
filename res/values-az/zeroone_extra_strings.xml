@@ -105,4 +105,6 @@
     <string name="caution">Xәbәrdarlıq</string>
     <string name="sensor_warning_message">Sensorlara bağlı tənzimləmələr donanım uyumluluğuna bağlıdır. Ortam ekranı üçün sensorların aktivləşdirilməsi əlavə sərfiyyata səbəb ola bilər.</string>
     <string name="display_engine_default">Defolt</string>
+    <string name="pulse_important_only_title">Yalnız vacib bildirişlər</string>
+    <string name="pulse_important_only_summary">Ekranı yalnız insanlar, zənglər, zəngli saatlar və xatırlatmalar üçün yandırın</string>
 </resources>

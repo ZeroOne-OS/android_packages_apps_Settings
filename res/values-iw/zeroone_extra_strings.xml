@@ -110,4 +110,6 @@
     <string name="caution">זהירות</string>
     <string name="sensor_warning_message">הגדרות המבוססות על חיישנים כפופות לתאימות החומרה. הפעלת חיישנים לתצוגת סביבה עשויה להגביר את צריכת החשמל.</string>
     <string name="display_engine_default">ברירת מחדל</string>
+    <string name="pulse_important_only_title">רק התראות חשובות</string>
+    <string name="pulse_important_only_summary">הדלקת המסך רק עבור אנשים, שיחות, שעונים מעוררים ותזכורות</string>
 </resources>

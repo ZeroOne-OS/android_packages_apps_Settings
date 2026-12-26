@@ -93,4 +93,6 @@
     <string name="caution">Precaució</string>
     <string name="sensor_warning_message">La configuració basada en sensors està subjecta a la compatibilitat del dispositiu. L\'activació dels sensors per a la visualització ambiental pot augmentar el consum d\'energia.</string>
     <string name="display_engine_default">Per defecte</string>
+    <string name="pulse_important_only_title">Només notificacions importants</string>
+    <string name="pulse_important_only_summary">Encén la pantalla només per a persones, trucades, alarmes i recordatoris</string>
 </resources>

@@ -138,4 +138,6 @@
             =1      {# ساعت باقی مانده}
             other   {# ساعت باقی مانده}
             }</string>
+    <string name="pulse_important_only_title">فقط اعلان‌های مهم</string>
+    <string name="pulse_important_only_summary">روشن شدن صفحه فقط برای افراد، تماس‌ها، زنگ‌ها و یادآورها</string>
 </resources>

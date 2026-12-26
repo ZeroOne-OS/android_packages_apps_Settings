@@ -408,4 +408,6 @@
     <string name="status_bar_more_options_title">更多选项</string>
     <string name="status_bar_more_options_summary">系统图标、时钟、电池和亮度滑块</string>
     <string name="app_lock_options_summary">重新锁定方式、自动验证提示以及独立 PIN 码或图案</string>
+    <string name="pulse_important_only_title">仅限重要通知</string>
+    <string name="pulse_important_only_summary">仅在有对话、来电、闹钟和提醒时亮屏</string>
 </resources>

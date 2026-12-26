@@ -144,4 +144,6 @@
             =1      {# saat kaldı}
             other   {# saat kaldı}
             }</string>
+    <string name="pulse_important_only_title">Yalnızca önemli bildirimler</string>
+    <string name="pulse_important_only_summary">Ekranı yalnızca kişiler, aramalar, alarmlar ve hatırlatıcılar için aç</string>
 </resources>

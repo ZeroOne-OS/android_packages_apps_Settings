@@ -361,4 +361,6 @@
     <string name="caution">Attenzione</string>
     <string name="sensor_warning_message">Le impostazioni basate sui sensori sono soggette a compatibilità hardware. L\'abilitazione dei sensori per monitorare l\'ambient display può aumentare il consumo di energia.</string>
     <string name="display_engine_default">Predefinito</string>
+    <string name="pulse_important_only_title">Solo notifiche importanti</string>
+    <string name="pulse_important_only_summary">Accendi lo schermo solo per persone, chiamate, sveglie e promemoria</string>
 </resources>

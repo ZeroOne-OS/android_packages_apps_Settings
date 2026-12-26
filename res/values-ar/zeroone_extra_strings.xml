@@ -133,4 +133,6 @@
     <string name="display_engine_mode_title">محرك الشاشة</string>
     <string name="x_reality_engine_mode_title">555</string>
     <string name="display_engine_default">الإفتراضي</string>
+    <string name="pulse_important_only_title">الإشعارات المهمة فقط</string>
+    <string name="pulse_important_only_summary">تشغيل الشاشة فقط للأشخاص والمكالمات والمنبهات والتذكيرات</string>
 </resources>

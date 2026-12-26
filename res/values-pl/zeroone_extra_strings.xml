@@ -144,4 +144,6 @@
             =1      {Pozostała # godzina}
             other   {Pozostało # godzin}
             }</string>
+    <string name="pulse_important_only_title">Tylko ważne powiadomienia</string>
+    <string name="pulse_important_only_summary">Włączaj ekran tylko dla osób, połączeń, alarmów i przypomnień</string>
 </resources>

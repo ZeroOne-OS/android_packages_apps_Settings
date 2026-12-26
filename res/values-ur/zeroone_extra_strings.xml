@@ -83,4 +83,6 @@
     <string name="caution">انتباہ</string>
     <string name="sensor_warning_message">سینسر کی بنیاد پر ترتیبات ہارڈ ویئر مطابقت کے تابع ہیں. وسیع پیمانے پر ڈسپلے کے لئے سینسر کو چالو کرنے میں بجلی کے ضیاں میں اضافہ ہوسکتا ہے.</string>
     <string name="display_engine_default">پہلے سے طے شدہ</string>
+    <string name="pulse_important_only_title">صرف اہم اطلاعات</string>
+    <string name="pulse_important_only_summary">اسکرین صرف لوگوں، کالز، الارمز اور یاد دہانیوں کے لیے آن کریں</string>
 </resources>

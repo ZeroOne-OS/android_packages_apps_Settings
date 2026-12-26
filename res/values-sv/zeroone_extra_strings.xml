@@ -110,4 +110,6 @@
     <string name="caution">Försiktighet</string>
     <string name="sensor_warning_message">Inställningar baserade på sensorer är beroende på hårdvarukompatibilitet. Att aktivera sensorer för aktiv låsskärm kan öka strömförbrukningen.</string>
     <string name="display_engine_default">Standard</string>
+    <string name="pulse_important_only_title">Endast viktiga aviseringar</string>
+    <string name="pulse_important_only_summary">Slå bara på skärmen för personer, samtal, alarm och påminnelser</string>
 </resources>

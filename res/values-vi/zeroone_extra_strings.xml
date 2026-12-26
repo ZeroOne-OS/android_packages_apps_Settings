@@ -161,4 +161,6 @@
             =1      {# giờ còn lại}
             other   {# giờ còn lại}
             }</string>
+    <string name="pulse_important_only_title">Chỉ thông báo quan trọng</string>
+    <string name="pulse_important_only_summary">Chỉ bật màn hình cho người, cuộc gọi, chuông báo và lời nhắc</string>
 </resources>

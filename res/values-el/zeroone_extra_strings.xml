@@ -113,4 +113,6 @@
     <string name="caution">Προσοχή</string>
     <string name="sensor_warning_message">Οι ρυθμίσεις που βασίζονται σε αισθητήρες υπόκεινται σε συμβατότητα υλικού. Η ενεργοποίηση των αισθητήρων για την οθόνη περιβάλλοντος μπορεί να αυξήσει την κατανάλωση ενέργειας.</string>
     <string name="display_engine_default">Προεπιλογή</string>
+    <string name="pulse_important_only_title">Μόνο σημαντικές ειδοποιήσεις</string>
+    <string name="pulse_important_only_summary">Ενεργοποίηση οθόνης μόνο για άτομα, κλήσεις, ξυπνητήρια και υπενθυμίσεις</string>
 </resources>

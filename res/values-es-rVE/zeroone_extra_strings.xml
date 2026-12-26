@@ -164,4 +164,6 @@
             =1      {# hora restante}
             other   {# horas restantes}
             }</string>
+    <string name="pulse_important_only_title">Solo notificaciones importantes</string>
+    <string name="pulse_important_only_summary">Encender la pantalla solo para personas, llamadas, alarmas y recordatorios</string>
 </resources>

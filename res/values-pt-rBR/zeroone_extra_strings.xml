@@ -201,4 +201,6 @@
     <string name="doze_vibrate_summary">Duração da vibração quando pulsar notificações</string>
     <string name="caution">Cuidado</string>
     <string name="sensor_warning_message">Configurações com base nos sensores estão sujeitos a compatibilidade de hardware. Permitir o uso dos sensores para a exibição da tela ambiente pode aumentar o consumo de energia.</string>
+    <string name="pulse_important_only_title">Somente notificações importantes</string>
+    <string name="pulse_important_only_summary">Ligar a tela somente para pessoas, chamadas, alarmes e lembretes</string>
 </resources>

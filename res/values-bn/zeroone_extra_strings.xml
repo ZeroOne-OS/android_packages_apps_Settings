@@ -82,4 +82,6 @@
     <string name="caution">সাবধান</string>
     <string name="sensor_warning_message">সেন্সর ভিত্তিক সেটিংস হার্ডওয়্যার সামঞ্জস্য সাপেক্ষে। পরিবেষ্টিত প্রদর্শনের জন্য সেন্সর সক্ষম করলে বিদ্যুৎ নিষ্কাশন বৃদ্ধি পেতে পারে।.</string>
     <string name="display_engine_default">ডিফল্ট</string>
+    <string name="pulse_important_only_title">শুধু গুরুত্বপূর্ণ বিজ্ঞপ্তি</string>
+    <string name="pulse_important_only_summary">শুধু মানুষ, কল, অ্যালার্ম ও রিমাইন্ডারের জন্য স্ক্রিন চালু হবে</string>
 </resources>

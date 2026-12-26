@@ -90,4 +90,6 @@
     <string name="caution">Upozorenje</string>
     <string name="sensor_warning_message">Podešavanja zasnovana na senzorima zavise od kompatibilnosti hardvera. Uključivanje senzora za ambijentalno osvetljenje će možda pojačati potrošnju baterije.</string>
     <string name="display_engine_default">Podrazumevano</string>
+    <string name="pulse_important_only_title">Samo važna obaveštenja</string>
+    <string name="pulse_important_only_summary">Uključi ekran samo za osobe, pozive, alarme i podsetnike</string>
 </resources>

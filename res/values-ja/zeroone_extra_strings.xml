@@ -141,4 +141,6 @@
       =1    {残り # 時間}
       other {残り # 時間}
     }</string>
+    <string name="pulse_important_only_title">重要な通知のみ</string>
+    <string name="pulse_important_only_summary">会話、着信、アラーム、リマインダーのときだけ画面をオンにします</string>
 </resources>

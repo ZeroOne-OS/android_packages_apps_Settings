@@ -37,4 +37,6 @@
     <string name="app_lock_grace_period_5_minutes">5 خوله‌ک</string>
     <string name="disabled">ناچالاکه‌</string>
     <string name="display_engine_default">Destçûnî</string>
+    <string name="pulse_important_only_title">Tenê agahdariyên girîng</string>
+    <string name="pulse_important_only_summary">Ekranê tenê ji bo kes, bang, alarm û bibîrxistinan veke</string>
 </resources>

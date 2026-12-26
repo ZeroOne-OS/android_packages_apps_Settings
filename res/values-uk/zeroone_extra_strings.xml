@@ -280,4 +280,6 @@
     <string name="status_bar_more_options_title">Інші параметри</string>
     <string name="status_bar_more_options_summary">Системні значки, годинник, акумулятор і повзунок яскравості</string>
     <string name="app_lock_options_summary">Повторне блокування, автоматичний запит і окремий PIN-код або ключ</string>
+    <string name="pulse_important_only_title">Лише важливі сповіщення</string>
+    <string name="pulse_important_only_summary">Вмикати екран лише для людей, викликів, будильників і нагадувань</string>
 </resources>

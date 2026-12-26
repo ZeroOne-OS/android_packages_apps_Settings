@@ -454,4 +454,6 @@ Die Funktion „Glasklare Anrufe“ ist bei der WLAN-Telefonie und in den meiste
     <string name="status_bar_more_options_title">Weitere Optionen</string>
     <string name="status_bar_more_options_summary">Systemsymbole, Uhr, Akku und Helligkeitsregler</string>
     <string name="app_lock_options_summary">Sperrverhalten, automatische Abfrage und eigene PIN oder eigenes Muster</string>
+    <string name="pulse_important_only_title">Nur wichtige Benachrichtigungen</string>
+    <string name="pulse_important_only_summary">Bildschirm nur für Personen, Anrufe, Wecker und Erinnerungen einschalten</string>
 </resources>

@@ -56,4 +56,6 @@
     <string name="caution">Bemærk</string>
     <string name="sensor_warning_message">Indstillinger baseret på sensorer er underlagt hardwarekompatibilitet. Aktivering af sensorer til omgivelsesafhængighed kan forøge strømforbruget.</string>
     <string name="display_engine_default">Standard</string>
+    <string name="pulse_important_only_title">Kun vigtige notifikationer</string>
+    <string name="pulse_important_only_summary">Tænd kun skærmen for personer, opkald, alarmer og påmindelser</string>
 </resources>

@@ -144,4 +144,6 @@
             =1      {A mai rămas # oră}
             other   {# ore rămase}
             }</string>
+    <string name="pulse_important_only_title">Doar notificări importante</string>
+    <string name="pulse_important_only_summary">Aprinde ecranul doar pentru persoane, apeluri, alarme și mementouri</string>
 </resources>

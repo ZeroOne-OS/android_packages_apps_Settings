@@ -136,4 +136,6 @@
     <string name="caution">Ettevaatust</string>
     <string name="sensor_warning_message">Anduritel põhinevad sätted sõltuvad riistvara ühilduvusest. Säästliku ekraani jaoks andurite lubamine võib energiatarbimist suurendada.</string>
     <string name="display_engine_default">Vaikimisi</string>
+    <string name="pulse_important_only_title">Ainult olulised märguanded</string>
+    <string name="pulse_important_only_summary">Lülita ekraan sisse ainult inimeste, kõnede, äratuste ja meeldetuletuste puhul</string>
 </resources>

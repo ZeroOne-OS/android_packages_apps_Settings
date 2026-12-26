@@ -144,4 +144,6 @@
     <string name="status_bar_more_options_title">Другие параметры</string>
     <string name="status_bar_more_options_summary">Системные значки, часы, батарея и ползунок яркости</string>
     <string name="app_lock_options_summary">Повторная блокировка, автоматический запрос и отдельный PIN-код или графический ключ</string>
+    <string name="pulse_important_only_title">Только важные уведомления</string>
+    <string name="pulse_important_only_summary">Включать экран только для людей, звонков, будильников и напоминаний</string>
 </resources>

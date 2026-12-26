@@ -565,4 +565,6 @@
     <string name="status_bar_more_options_title">More options</string>
     <string name="status_bar_more_options_summary">System icons, clock, battery and brightness slider</string>
     <string name="app_lock_options_summary">Relock behavior, automatic prompt and a separate PIN or pattern</string>
+    <string name="pulse_important_only_title">Important notifications only</string>
+    <string name="pulse_important_only_summary">Turn on the screen only for people, calls, alarms and reminders</string>
 </resources>

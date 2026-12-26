@@ -147,4 +147,6 @@
     <string name="status_bar_more_options_title">Más opciones</string>
     <string name="status_bar_more_options_summary">Iconos del sistema, reloj, batería y control de brillo</string>
     <string name="app_lock_options_summary">Bloqueo automático, solicitud automática y PIN o patrón independiente</string>
+    <string name="pulse_important_only_title">Solo notificaciones importantes</string>
+    <string name="pulse_important_only_summary">Encender la pantalla solo para personas, llamadas, alarmas y recordatorios</string>
 </resources>

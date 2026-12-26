@@ -142,4 +142,6 @@
             =1      {# uur resterend}
             other   {# uren resterend}
             }</string>
+    <string name="pulse_important_only_title">Alleen belangrijke meldingen</string>
+    <string name="pulse_important_only_summary">Zet het scherm alleen aan voor mensen, oproepen, wekkers en herinneringen</string>
 </resources>

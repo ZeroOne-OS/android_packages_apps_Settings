@@ -22,7 +22,6 @@ import static android.app.admin.DevicePolicyResources.Strings.Settings.WORK_PROF
 import android.app.settings.SettingsEnums;
 import android.content.Context;
 import android.database.ContentObserver;
-import android.content.res.Resources;
 import android.hardware.display.AmbientDisplayConfiguration;
 import android.net.Uri;
 import android.os.Bundle;
@@ -102,19 +101,10 @@ public class LockscreenDashboardFragment extends DashboardFragment
         replaceEnterpriseStringTitle("security_setting_lock_screen_notif_work_header",
                 WORK_PROFILE_NOTIFICATIONS_SECTION_HEADER, R.string.profile_section_header);
 
-        Resources systemUiResources;
-        try {
-            systemUiResources = getPackageManager().getResourcesForApplication("com.android.systemui");
-        } catch (Exception e) {
-            return;
-        }
-
-        int defaultTimeOut = systemUiResources.getInteger(systemUiResources.getIdentifier(
-                    "com.android.systemui:integer/heads_up_notification_decay", null, null));
         mAmbientTimeOut = (ListPreference) findPreference(PREF_AMBIENT_TIME_OUT);
         mAmbientTimeOut.setOnPreferenceChangeListener(this);
         int ambientTimeOut = Settings.System.getInt(getContentResolver(),
-                Settings.System.AMBIENT_NOTIF_TIMEOUT, defaultTimeOut);
+                Settings.System.AMBIENT_NOTIF_TIMEOUT, 0 /* automatic */);
         mAmbientTimeOut.setValue(String.valueOf(ambientTimeOut));
         updateAmbientTimeOutSummary(ambientTimeOut);
     }
@@ -211,7 +201,9 @@ public class LockscreenDashboardFragment extends DashboardFragment
     }
 
     private void updateAmbientTimeOutSummary(int value) {
-        String summary = getResources().getString(R.string.ambient_time_out_summary, value / 1000);
+        String summary = value > 0
+                ? getResources().getString(R.string.ambient_time_out_summary, value / 1000)
+                : getResources().getString(R.string.time_format_automatic);
         mAmbientTimeOut.setSummary(summary);
     }
 

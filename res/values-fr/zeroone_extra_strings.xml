@@ -139,4 +139,6 @@
             =1      {# heure restante}
             other   {# heures restantes}
             }</string>
+    <string name="pulse_important_only_title">Notifications importantes uniquement</string>
+    <string name="pulse_important_only_summary">Allumer l\'écran uniquement pour les personnes, les appels, les alarmes et les rappels</string>
 </resources>

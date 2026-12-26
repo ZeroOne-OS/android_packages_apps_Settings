@@ -88,4 +88,6 @@
     <string name="caution">Varoitus</string>
     <string name="sensor_warning_message">Antureihin perustuvat asetukset riippuvat laitteiston yhteensopivuudesta. Antureiden ottaminen käyttöön ambient-näyttöä varten voi lisätä virrankulutusta.</string>
     <string name="display_engine_default">Oletus</string>
+    <string name="pulse_important_only_title">Vain tärkeät ilmoitukset</string>
+    <string name="pulse_important_only_summary">Sytytä näyttö vain ihmisille, puheluille, herätyksille ja muistutuksille</string>
 </resources>
