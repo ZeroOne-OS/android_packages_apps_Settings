@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 ZeroOne OS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- 关于手机：ZeroOne 版本行 -->
+    <string name="zeroone_version_title">ZeroOne 版本</string>
+    <string name="zeroone_version_summary"><xliff:g id="version" example="17">%1$s</xliff:g> · <xliff:g id="build_date" example="30 November 2026">%2$s</xliff:g></string>
+    <!-- 设置主页：打开 ZeroOne Hub 的入口 -->
+    <string name="zeroone_hub_title">ZeroOne Hub</string>
+    <string name="zeroone_hub_summary">自定义、Play Integrity、开机动画</string>
+    <string name="zeroone_state_on">开启</string>
+    <string name="zeroone_state_off">关闭</string>
+
+    <!-- 模糊设置页面（显示 > 模糊） -->
+    <string name="zeroone_blur_controls_title">玻璃与模糊控制</string>
+    <string name="zeroone_blur_reset">重置</string>
+    <string name="zeroone_blur_preview_headsup_title">消息</string>
+    <string name="zeroone_blur_preview_headsup_body">磨砂悬浮通知预览</string>
+    <string name="zeroone_blur_section_shade">通知栏</string>
+    <string name="zeroone_blur_section_headsup">悬浮通知</string>
+    <string name="zeroone_blur_section_volume">音量面板</string>
+    <string name="zeroone_blur_opacity_title">背景不透明度</string>
+    <string name="zeroone_blur_opacity_default">默认</string>
+    <string name="zeroone_blur_opacity_value">%1$d%%</string>
+    <string name="zeroone_blur_headsup_intensity_title">悬浮通知模糊强度</string>
+    <string name="zeroone_blur_headsup_corner_radius_title">悬浮通知圆角半径</string>
+    <string name="zeroone_blur_corner_radius_value">%1$d dp</string>
+    <string name="zeroone_blur_volume_intensity_title">音量面板模糊强度</string>
+    <string name="zeroone_blur_volume_zero_note">设为 0% 时，覆盖在应用和游戏上的音量面板将不再模糊</string>
+    <!-- 设置建议：ZeroOne Hub 的快捷设置页面 -->
+    <string name="zeroone_qs_title">快捷设置</string>
+
+    <!-- 电池：反向充电开关 -->
+    <string name="zeroone_reverse_charging_title">反向充电</string>
+    <string name="zeroone_reverse_charging_summary_wired">通过 USB-C 为其他设备充电</string>
+    <string name="zeroone_reverse_charging_summary_wireless">以无线方式与其他设备共享电量</string>
+
+    <!-- 显示：Dolby Vision HDR 开关 -->
+    <string name="zeroone_dolby_vision_title">Dolby Vision</string>
+    <string name="zeroone_dolby_vision_summary">允许应用播放 Dolby Vision HDR 视频</string>
+    <string name="zeroone_dolby_vision_keywords">dolby vision, 杜比视界, hdr, color, 色彩, video, 视频</string>
+
+    <!-- 电池：充电记录入口 -->
+    <string name="zeroone_charging_history_title">充电记录</string>
+    <string name="zeroone_charging_history_summary">记录充电功率、电池温度和充电时长</string>
+    <string name="zeroone_charging_history_summary_last">上次：峰值 %1$s · %2$s · %3$d 分钟</string>
+    <string name="zeroone_charging_history_summary_live">正在充电 · 峰值 %1$s · %2$s · %3$d 分钟</string>
+    <string name="zeroone_charging_history_keywords">充电, 历史, 记录, 功率, 瓦, 温度, 电池, 发热, charging, history, watt, power, temperature, battery, thermal</string>
+
+    <!-- 电池：待机耗电与深度睡眠入口 -->
+    <string name="zeroone_idle_drain_title">待机耗电与深度睡眠</string>
+    <string name="zeroone_idle_drain_summary">监控息屏待机耗电和深度睡眠比例</string>
+    <string name="zeroone_idle_drain_summary_last">上次：%1$s · 深度睡眠 %2$d%%</string>
+    <string name="zeroone_idle_drain_keywords">待机, 耗电, 深度睡眠, 睡眠, 过夜, 电池, idle, drain, deep sleep, standby, overnight, battery</string>
+</resources>

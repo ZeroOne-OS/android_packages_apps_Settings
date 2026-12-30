@@ -853,4 +853,6 @@
     <string name="voice_interaction_security_warning" product="desktop" msgid="2843847065370789672">"此语音输入服务能够始终进行语音监测，并能代表您控制支持语音功能的应用。该服务来自“<xliff:g id="VOICE_INPUT_SERVICE_APP_NAME">%s</xliff:g>”应用。要启用此服务吗？"</string>
     <string name="voice_service_preference_section_title" product="default" msgid="7298539505624772707">"语音输入服务"</string>
     <string name="voice_service_preference_section_title" product="desktop" msgid="7298539505624772707">"语音输入服务"</string>
+    <string name="unified_battery_saver_page_intro" product="default">节省电量，让手机在两次充电之间续航更久</string>
+    <string name="unified_battery_saver_page_intro" product="tablet">节省电量，让平板电脑在两次充电之间续航更久</string>
 </resources>

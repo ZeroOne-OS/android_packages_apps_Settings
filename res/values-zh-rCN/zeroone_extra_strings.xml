@@ -26,11 +26,11 @@
     <string name="duration_less_than_one_minute">不到 1 分钟</string>
 
     <!-- Summary for Wellbeing screen time usage. [CHAR LIMIT=NONE] -->
-    <string name="screen_time_summary_usage_today">%1$s 今天</string>
+    <string name="screen_time_summary_usage_today">今天 %1$s</string>
 
     <!-- Clipboard -->
     <string name="copied_to_clipboard">已复制到剪贴板</string>
-    <string name="longpress_to_clipboard">长按以复制</string>
+    <string name="longpress_to_clipboard">长按复制</string>
 
     <!-- Ambient wake -->
     <string name="doze_gesture_ambient_title">显示息屏</string>
@@ -39,7 +39,7 @@
     <string name="gesture_wake">完全唤醒</string>
 
     <!-- Pulse on music track change -->
-    <string name="pulse_on_new_tracks_title">曲目切换显示</string>
+    <string name="pulse_on_new_tracks_title">音乐曲目显示</string>
     <string name="pulse_on_new_tracks_summary">播放新曲目时显示息屏</string>
 
     <!-- Game Space -->
@@ -48,7 +48,7 @@
 
     <!-- Annoying Notifications -->
     <string name="notification_sound_vib_screen_on_title">亮屏通知提醒</string>
-    <string name="notification_sound_vib_screen_on_summary">在屏幕打开时播放通知音效并振动</string>
+    <string name="notification_sound_vib_screen_on_summary">屏幕亮起时播放通知声音并振动</string>
 
     <!-- If blurs are supported on SurfaceFlinger. [CHAR LIMIT=60] -->
     <string name="enable_blurs_on_windows_title">启用模糊</string>
@@ -71,17 +71,17 @@
     <string name="adaptive_playback_timeout_none_summary">始终启用</string>
     <string name="adaptive_playback_timeout_30_secs">30 秒</string>
     <string name="adaptive_playback_timeout_30_secs_summary">启用（30 秒）</string>
-    <string name="adaptive_playback_timeout_1_min">1 minute</string>
+    <string name="adaptive_playback_timeout_1_min">1 分钟</string>
     <string name="adaptive_playback_timeout_1_min_summary">启用（1 分钟）</string>
-    <string name="adaptive_playback_timeout_2_min">2 minutes</string>
+    <string name="adaptive_playback_timeout_2_min">2 分钟</string>
     <string name="adaptive_playback_timeout_2_min_summary">启用（2 分钟）</string>
-    <string name="adaptive_playback_timeout_5_min">5 minutes</string>
+    <string name="adaptive_playback_timeout_5_min">5 分钟</string>
     <string name="adaptive_playback_timeout_5_min_summary">启用（5 分钟）</string>
-    <string name="adaptive_playback_timeout_10_min">10 minutes</string>
+    <string name="adaptive_playback_timeout_10_min">10 分钟</string>
     <string name="adaptive_playback_timeout_10_min_summary">启用（10 分钟）</string>
 
     <!-- Incall vibrate options -->
-    <string name="incall_vibration_category">来电振动选项</string>
+    <string name="incall_vibration_category">通话振动选项</string>
     <string name="incall_vibrate_connect_title">接通时振动</string>
     <string name="incall_vibrate_call_wait_title">呼叫等待时振动</string>
     <string name="incall_vibrate_disconnect_title">挂断时振动</string>
@@ -89,11 +89,11 @@
     <!-- Cycle through ringer modes gesture -->
     <string name="prevent_ringing_option_cycle">循环切换响铃模式</string>
     <string name="prevent_ringing_option_cycle_summary">开启（在各模式间循环）</string>
-    <string name="prevent_ringing_option_normal">标准</string>
+    <string name="prevent_ringing_option_normal">正常</string>
 
     <!-- Notch: Full screen apps -->
-    <string name="display_cutout_force_fullscreen_title">全面屏应用</string>
-    <string name="display_cutout_force_fullscreen_summary">强制应用程序忽略挖孔空间</string>
+    <string name="display_cutout_force_fullscreen_title">全屏应用</string>
+    <string name="display_cutout_force_fullscreen_summary">强制应用忽略挖孔区域</string>
     <string name="display_cutout_force_fullscreen_search">搜索</string>
     <string name="display_cutout_force_fullscreen_search_apps">搜索应用</string>
 
@@ -120,13 +120,13 @@
     <string name="wifi_timeout">自动关闭 Wi-Fi</string>
 
     <!-- Network preferences screen, setting option summary to change wifi timeout -->
-    <string name="wifi_timeout_summary">如果没有连接到网络， Wi-Fi 将于 <xliff:g id="timeout_description">%1$s</xliff:g>后关闭</string>
+    <string name="wifi_timeout_summary">如果未连接到网络，Wi-Fi 将在 <xliff:g id="timeout_description">%1$s</xliff:g> 后关闭</string>
     <string name="wifi_timeout_summary2">已禁用</string>
 
     <!-- Connected devices screen, setting option name to change bluetooth timeout -->
     <string name="bluetooth_timeout">自动关闭蓝牙</string>
     <!-- Connected devices screen, setting option summary to change bluetooth timeout -->
-    <string name="bluetooth_timeout_summary">如果没有连接到设备，蓝牙将于 <xliff:g id="timeout_description">%1$s</xliff:g>后关闭</string>
+    <string name="bluetooth_timeout_summary">如果未连接设备，蓝牙将在 <xliff:g id="timeout_description">%1$s</xliff:g> 后关闭</string>
     <string name="bluetooth_timeout_summary2">不自动关闭蓝牙</string>
 
     <!-- Navigation Bar -->
@@ -152,8 +152,8 @@
 
     <!-- Per-app volume -->
     <string name="app_volume">应用音量</string>
-    <string name="app_volume_title">多应用音量控制</string>
-    <string name="app_volume_summary">允许为每个应用程序设置不同的音量。\n注意: 这将启用多音频输出</string>
+    <string name="app_volume_title">应用音量单独控制</string>
+    <string name="app_volume_summary">在音量面板中显示各应用的音量按钮</string>
 
     <!-- WiFi Hotspot -->
     <string name="wifi_hotspot_ap_band_title">AP 频段</string>
@@ -166,10 +166,10 @@
     <string name="wifi_hotspot_blocked_clients_list_title">已屏蔽设备</string>
     <string name="wifi_hotspot_connected_clients_list_title">已连接设备</string>
     <string name="wifi_hotspot_block_client_dialog_title">屏蔽设备</string>
-    <string name="wifi_hotspot_block_client_dialog_text">此操作将断开设备“<xliff:g id="device_name">%1$s</xliff:g>”的连接并将其加入黑名单</string>
+    <string name="wifi_hotspot_block_client_dialog_text">此操作将断开设备 \"<xliff:g id="device_name">%1$s</xliff:g>\" 与此设备的连接，并将其加入屏蔽列表</string>
     <string name="wifi_hotspot_unblock_client_dialog_title">取消屏蔽设备</string>
-    <string name="wifi_hotspot_unblock_client_dialog_text">设备“<xliff:g id="device_name">%1$s</xliff:g>”将能够连接到此热点</string>
-    <string name="wifi_hotspot_client_manager_footer_text">当前没有可用的客户端。已连接和屏蔽的设备将在可用时列出。</string>
+    <string name="wifi_hotspot_unblock_client_dialog_text">设备 \"<xliff:g id="device_name">%1$s</xliff:g>\" 将能够连接到此热点</string>
+    <string name="wifi_hotspot_client_manager_footer_text">当前没有可用的客户端。已连接和已屏蔽的设备将在可用时显示在此处。</string>
     <string name="wifi_band_24ghz_and_5ghz">2.4 GHz &amp; 5 GHz</string>
     <string name="wifi_band_24ghz_and_6ghz">2.4 GHz &amp; 6 GHz</string>
     <plurals name="wifi_hotspot_client_limit_summary">
@@ -203,12 +203,12 @@
     <string name="custom_timeout_summary_1hour_def">1 小时（默认）</string>
 
 	<!-- Doze on charge -->
-    <string name="doze_on_charge_title">在充电时始终显示息屏</string>
-    <string name="doze_on_charge_summary">在充电时始终显示时间和信息</string>
+    <string name="doze_on_charge_title">充电时始终显示息屏</string>
+    <string name="doze_on_charge_summary">充电时始终显示时间和信息</string>
 
     <!-- ZeroOne Customizations on homepage -->
     <string name="zeroone_customizations_title">ZeroOne 自定义设置</string>
-    <string name="zeroone_customizations_summary">Where the broken stuff is placed</string>
+    <string name="zeroone_customizations_summary">自定义视觉外观、动效、模糊与控件</string>
     <string name="menu_key_zeroone">top_level_zeroone_customizations</string>
 
     <!-- ZeroOne maintainer -->
@@ -222,7 +222,7 @@
     <string name="selinux_status">SELinux 状态</string>
     <string name="selinux_status_disabled">已禁用</string>
     <string name="selinux_status_permissive">宽容模式</string>
-    <string name="selinux_status_enforcing">强制执行</string>
+    <string name="selinux_status_enforcing">强制模式</string>
 
     <!-- USB configuration -->
     <string name="usb_default_config_title">USB 配置</string>
@@ -234,7 +234,7 @@
     <!-- Units -->
     <string name="unit_milliseconds">毫秒</string>
     <string name="unit_pixels">dp</string>
-    <string name="unit_hz">hz</string>
+    <string name="unit_hz">Hz</string>
 
     <!-- Vibration patterns -->
     <string name="vibration_pattern_title">响铃振动模式</string>
@@ -250,9 +250,9 @@
 
     <!-- Per-channel vibration pattern -->
     <string name="notification_custom_vibrate_title">自定义振动模式</string>
-    <string name="notification_custom_vibrate_summary">仅替换默认设置下的模式\n应用另外设置的模式优先</string>
-    <string name="notification_custom_vibrate_slider1">振动</string>
-    <string name="notification_custom_vibrate_slider2">暂停</string>
+    <string name="notification_custom_vibrate_summary">仅替换默认模式\n应用设置的模式优先</string>
+    <string name="notification_custom_vibrate_slider1">振动时长</string>
+    <string name="notification_custom_vibrate_slider2">暂停时长</string>
 
     <!-- Menu option for not validating the EAP server -->
     <string name="wifi_do_not_validate_eap_server">不进行验证</string>
@@ -260,7 +260,7 @@
     <string name="wifi_do_not_validate_eap_server_warning">未指定证书。您的连接将不再私密。</string>
 
     <!-- Back gesture animation -->
-    <string name="navbar_gesture_handle_category">手势处理</string>
+    <string name="navbar_gesture_handle_category">手势条</string>
     <string name="back_gesture_arrow_title">返回手势动画</string>
     <string name="back_gesture_arrow_summary">显示返回手势的动画箭头</string>
 
@@ -288,23 +288,23 @@
     <string name="always_on_display_schedule_title">息屏显示时间表</string>
     <string name="always_on_display_schedule_sunset">日落</string>
     <string name="always_on_display_schedule_sunrise">日出</string>
-    <string name="always_on_display_schedule_mixed_sunset">在日落到某个时间期间开启</string>
-    <string name="always_on_display_schedule_mixed_sunrise">在某个时间到日出期间开启</string>
-    <string name="disabled">禁用</string>
+    <string name="always_on_display_schedule_mixed_sunset">在日落至指定时间期间开启</string>
+    <string name="always_on_display_schedule_mixed_sunrise">在指定时间至日出期间开启</string>
+    <string name="disabled">已禁用</string>
 
     <!-- Pocket mode -->
     <string name="pocket_judge_title">口袋检测</string>
-    <string name="pocket_judge_summary">当设备在口袋中时，屏蔽屏幕和按键输入</string>
+    <string name="pocket_judge_summary">设备在口袋中时，屏蔽屏幕和按键输入</string>
 
     <!-- Enforce DNS for VPN -->
-    <string name="vpn_enforce_dns_title">为 VPN 禁用</string>
-    <string name="vpn_enforce_dns_summary">连接到 VPN 时禁用专用 DNS。断开连接后将恢复。</string>
+    <string name="vpn_enforce_dns_title">连接 VPN 时禁用</string>
+    <string name="vpn_enforce_dns_summary">连接到 VPN 时禁用私人 DNS。断开连接后将恢复。</string>
 
     <!-- Per-app configs -->
-    <string name="per_app_config_empty_text">无支持当前设定的已安装应用程序</string>
+    <string name="per_app_config_empty_text">没有支持当前设置的已安装应用</string>
 
     <!-- Per-app refresh rate -->
-    <string name="per_app_refresh_rate_title">多应用刷新率控制</string>
+    <string name="per_app_refresh_rate_title">应用刷新率单独配置</string>
     <string name="per_app_refresh_rate_summary">为每个应用单独配置刷新率</string>
     <string name="per_app_refresh_rate_default">跟随系统</string>
 
@@ -313,7 +313,7 @@
     <string name="min_refresh_rate_title">最低刷新率</string>
     <string name="max_refresh_rate_title">最高刷新率</string>
     <string name="battery_saver_refresh_rate_title">降低刷新率</string>
-    <string name="battery_saver_refresh_rate_summary">在开启省电模式时使用 60 Hz 屏幕刷新率以节省电量</string>
+    <string name="battery_saver_refresh_rate_summary">开启省电模式时使用 60 Hz 屏幕刷新率以节省电量</string>
     <string name="battery_saver_refresh_rate_disabled_summary">极限刷新率已开启</string>
 
     <!-- Extreme refresh rate -->
@@ -326,7 +326,7 @@
 
     <!-- IME button space -->
     <string name="show_ime_space_title">显示输入法切换按钮</string>
-    <string name="show_ime_space_summary">启用输入法快速切换功能，以在屏幕底部的功能栏切换输入法或隐藏屏幕键盘</string>
+    <string name="show_ime_space_summary">启用输入法快速切换功能，输入时可在屏幕底部的功能栏切换输入法或隐藏屏幕键盘</string>
 
     <!-- Running services - Background processes tab -->
     <string name="background_processes_settings_title">后台进程</string>
@@ -335,14 +335,14 @@
 
     <string name="security_dialog_title">安全更新</string>
     <string name="security_dialog_neutral_button">AOSP 安全公告</string>
-    <string name="android_security_title">AOSP 安全补丁等级</string>
-    <string name="android_security_summary">Android 安全更新是面向 Android 平台及其配套供应商二进制文件的补丁集合。由于这些二进制文件闭源，我们只能依靠供应商向设备制造商提供更新，再由设备制造商推送给终端用户，最终才能将其整合到我们的构建中。鉴于该流程完全不受我们控制，特此声明：我们仅更新来自 Android 开源项目（AOSP）代码库的安全补丁级别。通常情况下，供应商安全补丁级别将保持与设备原厂 ROM 的最新版本一致。</string>
-    <string name="vendor_security_title">供应商补丁等级</string>
+    <string name="android_security_title">AOSP 安全补丁级别</string>
+    <string name="android_security_summary">Android 安全更新是面向 Android 平台以及协助其运行的供应商二进制文件的补丁集合。由于这些二进制文件闭源，我们只能依靠供应商向设备制造商提供更新，再由设备制造商推送给终端用户，最终才能将其整合到我们的构建中。鉴于该流程完全不受我们控制，特此声明：我们仅更新来自 Android 开源项目（AOSP）代码库的安全补丁级别。通常情况下，供应商安全补丁级别将与设备最新原厂 ROM 的补丁级别保持一致。</string>
+    <string name="vendor_security_title">供应商补丁级别</string>
 
     <!-- Transient task mode (Tadi mode) -->
-    <string name="transient_task_mode_title">瞬时任务模式</string>
-    <string name="transient_task_mode_dialog_title">瞬时任务模式（重启设备以应用更改）</string>
-    <string name="transient_task_mode_summary">当通过返回键关闭最后一个活动时，自动从最近任务中清理应用</string>
+    <string name="transient_task_mode_title">临时任务模式</string>
+    <string name="transient_task_mode_dialog_title">临时任务模式（重启设备后生效）</string>
+    <string name="transient_task_mode_summary">使用返回键关闭应用的最后一个界面时，从最近任务中移除该应用</string>
     <string name="transient_task_mode_default">禁用（默认）</string>
     <string name="transient_task_mode_allow">启用（部分应用将保留）</string>
     <string name="transient_task_mode_force">强制（覆盖应用行为）</string>
@@ -362,7 +362,7 @@
     <string name="app_lock_grace_period_30_seconds">30 秒</string>
     <string name="app_lock_grace_period_1_minute">1 分钟</string>
     <string name="app_lock_grace_period_5_minutes">5 分钟</string>
-    <string name="clear_search_query_description">清除查询记录</string>
+    <string name="clear_search_query_description">清除查询内容</string>
     <string name="language_picker_page">语言选择页面</string>
     <string name="search_region">搜索区域</string>
     <string name="search_region_page">搜索区域页面</string>
@@ -370,18 +370,18 @@
     <string name="billing_cycle_type_monthly">每月</string>
     <string name="billing_cycle_type_weekly">每周</string>
     <string name="billing_cycle_type_daily">每天</string>
-    <string name="billing_cycle_less_than_one_hour_left">还剩不到1小时</string>
+    <string name="billing_cycle_less_than_one_hour_left">还剩不到 1 小时</string>
     <string name="cycle_type_weekly_title">使用周期重置日</string>
-    <string name="cycle_type_weekly_sub">每周的日期：\n1 = 星期一</string>
-    <string name="cycle_type_daily_title">使用周期重置小时</string>
-    <string name="cycle_type_daily_sub">每天的小时数：</string>
-    <string name="multi_audio_focus_title">多音频聚焦</string>
+    <string name="cycle_type_weekly_sub">每周的星期几：\n1 = 星期一</string>
+    <string name="cycle_type_daily_title">使用周期重置时间</string>
+    <string name="cycle_type_daily_sub">每天的几点：</string>
+    <string name="multi_audio_focus_title">多音频焦点</string>
     <string name="multi_audio_focus_summary">允许多个应用同时播放音频</string>
-    <string name="doze_additional_settings_title">更多设置</string>
+    <string name="doze_additional_settings_title">其他设置</string>
     <string name="doze_additional_settings_summary">调整设备特有的息屏显示设置</string>
     <string name="doze_sensor_title">基于传感器</string>
     <string name="tilt_title">倾斜</string>
-    <string name="tilt_summary">倾斜时显示通知</string>
+    <string name="tilt_summary">倾斜时显示通知光效</string>
     <string name="pickup_title">拿起</string>
     <string name="pickup_summary">拿起时显示通知光效</string>
     <string name="handwave_title">挥手</string>
@@ -391,25 +391,25 @@
     <string name="raise_to_wake_title">唤醒屏幕</string>
     <string name="raise_to_wake_summary">有通知时直接唤醒屏幕</string>
     <string name="doze_vibrate">振动</string>
-    <string name="doze_vibrate_summary">光效显示时振动的持续时间</string>
+    <string name="doze_vibrate_summary">显示通知光效时的振动时长</string>
     <string name="caution">警告</string>
     <string name="sensor_warning_message">基于传感器的设置需要相关硬件支持。为息屏显示启用传感器可能会增加耗电量。</string>
     <string name="display_engine_category">显示引擎</string>
-    <string name="display_engine_mode_title">实景显示引擎</string>
-    <string name="x_reality_engine_mode_title">X - 锐晰引擎</string>
+    <string name="display_engine_mode_title">真实显示引擎</string>
+    <string name="x_reality_engine_mode_title">X-Reality 引擎</string>
     <string name="vivid_engine_mode_title">鲜艳显示</string>
     <string name="triluminous_engine_mode_title">特丽魅彩显示</string>
     <string name="display_engine_default">默认</string>
-    <string name="display_engine_mode_footer_text">显示引擎基于索尼 Bravia、X - 锐晰技术打造：鲜艳模式提亮增艳，X - 锐晰优化细节与色彩精准度，特丽魅彩拓宽色域。</string>
+    <string name="display_engine_mode_footer_text">显示引擎灵感源自索尼 Bravia/X-Reality 引擎，提供鲜艳模式（增强亮度与色彩饱和度）、X-Reality 模式（改善细节与色彩准确度）以及特丽魅彩模式（更宽广的色域）。</string>
     <string name="billing_cycle_hours_left">{count, plural,
             =1      {剩余# 小时}
             other   {剩余# 小时}
             }</string>
     <string name="status_bar_more_options_title">更多选项</string>
     <string name="status_bar_more_options_summary">系统图标、时钟、电池和亮度滑块</string>
-    <string name="app_lock_options_summary">重新锁定方式、自动验证提示以及独立 PIN 码或图案</string>
+    <string name="app_lock_options_summary">重新锁定方式、自动提示以及独立的 PIN 码或图案</string>
     <string name="pulse_important_only_title">仅限重要通知</string>
-    <string name="pulse_important_only_summary">仅在有对话、来电、闹钟和提醒时亮屏</string>
+    <string name="pulse_important_only_summary">仅对联系人、来电、闹钟和提醒亮屏</string>
     <string name="zeroone_home_good">一切正常</string>
     <plurals name="zeroone_home_needs">
         <item quantity="other">有 %d 项需要您处理</item>
@@ -424,8 +424,8 @@
     <string name="zeroone_home_hot_charge">充电时温度过高</string>
     <string name="zeroone_home_as_list">以列表显示</string>
     <string name="zeroone_home_as_tiles">以磁贴显示</string>
-    <string name="zeroone_about_owner">仅供您查看</string>
-    <string name="zeroone_about_copy_text">用于错误报告，不含手机号码和 IMEI</string>
+    <string name="zeroone_about_owner">仅您可见</string>
+    <string name="zeroone_about_copy_text">用于错误报告，不包含您的手机号码和 IMEI</string>
     <string name="zeroone_battery_day">过去 24 小时</string>
     <string name="zeroone_battery_charging">充电</string>
     <string name="zeroone_battery_records">记录</string>
@@ -442,4 +442,144 @@
     <string name="zeroone_nr_sa_summary">在可用时使用 SA 网络</string>
     <string name="zeroone_nr_sa_summary_no_5g">请先选择包含 5G 的网络类型</string>
     <string name="zeroone_nr_sa_failed">无法更改 5G SA</string>
+    <string name="zeroone_maintainer_unofficial">非官方维护者</string>
+    <string name="zeroone_whats_new">新功能</string>
+    <string name="zeroone_about_header_content_description">%1$s。%2$s</string>
+    <string name="zeroone_lock_studio_title">ZeroOne 锁屏工作室</string>
+    <string name="zeroone_lock_studio_summary">时钟工坊、AGSL 着色器、3D 景深与视差</string>
+    <string name="doze_gesture_vibrate_title">振动反馈</string>
+    <string name="doze_gesture_vibrate_summary">触发此手势时振动</string>
+    <string name="heads_up_notifications_title">悬浮通知</string>
+    <string name="heads_up_blacklist_title">悬浮通知黑名单</string>
+    <string name="incall_vibrate_connect_summary">开启后，电话接通时振动</string>
+    <string name="incall_vibrate_call_wait_summary">开启后，呼叫等待时振动</string>
+    <string name="incall_vibrate_disconnect_summary">开启后，电话挂断时振动</string>
+    <string name="doze_on_charge_category">充电选项</string>
+    <string name="factory_reset_battery_low_dialog_message">要执行恢复出厂设置，电量必须至少达到 15%。\n\n请连接充电器以继续。</string>
+    <string name="factory_reset_battery_low_dialog_button_text">知道了</string>
+    <string name="scroll_fling_haptic_feedback_title">惯性滑动时振动</string>
+    <string name="scroll_fling_haptic_feedback_summary">使用惯性滑动手势滚动到边缘时振动</string>
+    <string name="advanced_vpn_preference_group_title">内置</string>
+    <string name="vpn_preference_group_title">其他</string>
+    <string name="wifi_qr_code_animation_control">暂停动画</string>
+    <string name="app_lock_settings_summary">快速锁定应用，防止未经授权的访问</string>
+    <string name="app_lock_customization_category">自定义</string>
+    <string name="app_lock_apps_category">已锁定应用</string>
+    <string name="app_lock_auto_biometric_prompt_title">自动生物识别提示</string>
+    <string name="app_lock_auto_biometric_prompt_summary">打开已锁定应用时立即显示解锁提示</string>
+    <string name="app_lock_relock_behavior_title">重新锁定方式</string>
+    <string name="app_lock_relock_behavior_after_timeout">超时后</string>
+    <string name="app_lock_relock_behavior_screen_off">屏幕关闭时</string>
+    <string name="app_lock_grace_period_title">重新锁定超时</string>
+    <string name="app_lock_grace_period_immediately">立即</string>
+    <string name="app_lock_separate_credential_title">应用锁凭据</string>
+    <string name="app_lock_separate_credential_none">设备凭据（默认）</string>
+    <string name="app_lock_separate_credential_pin">独立 PIN</string>
+    <string name="app_lock_separate_credential_pattern">独立图案</string>
+    <string name="app_lock_credential_set_pin">设置独立 PIN</string>
+    <string name="app_lock_credential_set_pattern">设置独立图案</string>
+    <string name="app_lock_credential_remove">使用设备凭据</string>
+    <string name="app_lock_no_lockable_apps">没有支持应用锁的应用</string>
+    <string name="hide_developer_status_title">隐藏开发者状态</string>
+    <string name="hide_developer_status_summary">对选定的应用隐藏开发者状态</string>
+    <string name="override_mock_location_restriction_title">覆盖模拟位置限制</string>
+    <string name="override_mock_location_restriction_summary">将模拟位置报告为真实位置，使应用无法检测或限制模拟位置提供程序</string>
+    <string name="settings_suggestions_title">还在寻找其他设置？</string>
+    <string name="button_settings_title">按键设置</string>
+    <string name="gamespace_title">游戏空间</string>
+    <string name="zeroone_suggestion_welcome_title">欢迎使用 ZeroOne</string>
+    <string name="zeroone_suggestion_welcome_summary">探索您的新 ROM，打造专属体验</string>
+    <string name="zeroone_suggestion_gamespace_title">游戏空间</string>
+    <string name="zeroone_suggestion_gamespace_summary">优化您的游戏体验</string>
+    <string name="zeroone_suggestion_customizations_title">ZeroOne 自定义设置</string>
+    <string name="zeroone_suggestion_customizations_summary">自定义设备的外观与行为</string>
+    <string name="zeroone_suggestion_spoofing_title">伪装</string>
+    <string name="zeroone_suggestion_spoofing_summary">管理设备指纹与属性</string>
+    <string name="zeroone_suggestion_button_settings_title">按键设置</string>
+    <string name="zeroone_suggestion_button_settings_summary">配置硬件按键操作</string>
+    <string name="ambient_time_out_title">息屏通知超时时间</string>
+    <string name="ambient_time_out_summary">%1$d 秒</string>
+    <string name="adaptive_battery_entry_purpose">允许用户启用或停用自适应电池。它会根据手机的使用习惯优化应用耗电，以延长电池续航。</string>
+    <string name="adaptive_battery_management_enabled_purpose">是否启用自适应电池以根据应用使用习惯优化耗电。</string>
+    <string name="adaptive_battery_switch_title">使用自适应电池</string>
+    <string name="basic_battery_saver_title">标准省电模式</string>
+    <string name="basic_battery_saver_summary">限制视觉效果和后台活动。如果尚未开启深色主题，则会自动开启。</string>
+    <string name="basic_battery_saver_purpose">启用标准省电模式，限制视觉效果和后台活动</string>
+    <string name="battery_saver_reminder_category">提醒</string>
+    <string name="battery_saver_reminder_switch_title">省电模式提醒</string>
+    <string name="battery_saver_reminder_switch_summary">电量低时接收提醒</string>
+    <string name="battery_saver_schedule_category">计划</string>
+    <string name="battery_saver_schedule_switch_title">按电量自动开启</string>
+    <string name="battery_saver_schedule_switch_summary">当电量降至设定水平时开启省电模式</string>
+    <string name="battery_saver_schedule_purpose">允许用户配置省电模式计划，包括根据电量百分比自动开启、充电后自动关闭，以及管理低电量通知提醒。</string>
+    <string name="battery_schedule_title">计划与提醒</string>
+    <string name="battery_schedule_summary">管理省电模式的开启时机</string>
+    <string name="extreme_battery_saver_title">极限省电模式</string>
+    <string name="extreme_battery_saver_summary">包含上述所有更改，并暂停非必要应用及其通知。</string>
+    <string name="extreme_battery_saver_purpose">启用极限省电模式，暂停非必要应用及其通知</string>
+    <string name="low_power_mode_reminder_enabled_purpose">电量低时是否接收通知提醒</string>
+    <string name="clear_calling_footer">为保护您的隐私，清晰通话绝不会将音频或对话发送给 Google。清晰通话的可用性取决于您的 Wi-Fi 和移动网络。</string>
+    <string name="clear_calling_footer_learn_more_link">https://support.google.com/pixelphone?p=clear_calling</string>
+    <string name="clear_calling_title">清晰通话</string>
+    <string name="clear_calling_toggle">使用清晰通话</string>
+    <string name="clear_calling_topintro">降低通话时的背景噪声</string>
+    <string name="color_mode_balance_red">红色强度</string>
+    <string name="color_mode_balance_green">绿色强度</string>
+    <string name="color_mode_balance_blue">蓝色强度</string>
+    <string name="keywords_color_balance">颜色, 色彩平衡, 色彩校正, 红, 绿, 蓝, LiveDisplay, color, color balance, color correction, red, green, blue</string>
+    <string name="color_mode_advanced_category">高级控制</string>
+    <string name="color_temperature_title">色温</string>
+    <string name="color_temperature_start_label">暖色</string>
+    <string name="color_temperature_end_label">冷色</string>
+    <string name="keywords_color_temperature">颜色, 色温, 暖色, 冷色, LiveDisplay, color, color temperature, warm, cool</string>
+    <string name="color_saturation_title">饱和度</string>
+    <string name="keywords_color_saturation">颜色, 色温, 饱和度, 暖色, 冷色, LiveDisplay, color, color temperature, saturation, warm, cool</string>
+    <string name="color_hue_title">色相</string>
+    <string name="color_contrast_title">对比度</string>
+    <string name="color_picture_brightness_title">画面亮度</string>
+    <string name="accessibility_slider_haptics_category_title">滑块</string>
+    <string name="accessibility_brightness_slider_haptic_title">亮度滑块振动反馈</string>
+    <string name="accessibility_volume_dialog_haptic_title">音量滑块振动反馈</string>
+    <string name="status_bar_shade_split_percentage_title">通知栏分割比例</string>
+    <string name="status_bar_shade_split_percentage_summary">通知 %1$d%% · 快捷设置 %2$d%%</string>
+    <string name="status_bar_shade_split_percentage_value">%1$d%%</string>
+    <string name="status_bar_shade_split_more_quick_settings">更多快捷设置</string>
+    <string name="status_bar_shade_split_more_notifications">更多通知</string>
+    <string name="keywords_shade_split_ratio">通知栏, 分割, 比例, 通知, 快捷设置, 边界, shade, split, ratio, notifications, quick settings, boundary</string>
+    <string name="edge_grip_suppression_title">边缘防误触宽度</string>
+    <string name="edge_grip_suppression_summary">调整曲面边缘的防误触宽度。3 为默认宽度</string>
+    <string name="notification_summarization_model_title">端侧模型</string>
+    <string name="notification_summarization_model_summary">下载、更新或删除用于生成摘要的模型</string>
+    <string name="about_bento_section_hardware">硬件规格</string>
+    <string name="about_bento_spec_processor">处理器</string>
+    <string name="about_bento_spec_memory">内存</string>
+    <string name="about_bento_spec_battery">电池</string>
+    <string name="about_bento_spec_display">显示屏</string>
+    <string name="about_bento_ram_value">%1$d GB RAM</string>
+    <string name="about_bento_battery_value">%1$d mAh</string>
+    <string name="about_bento_copy_summary_title">复制设备摘要</string>
+    <string name="about_bento_official_badge">官方</string>
+    <string name="about_bento_rename_error">请输入有效的设备名称</string>
+    <string name="about_bento_maintainer_title">维护者</string>
+    <string name="about_bento_vendor_patch_suffix">供应商 %1$s</string>
+    <string name="about_bento_section_software_short">软件</string>
+    <string name="about_bento_section_more">更多</string>
+    <string name="about_bento_status_title">状态</string>
+    <string name="about_bento_status_summary">SIM、IMEI、IP 和 MAC、运行时间</string>
+    <string name="about_bento_legal_summary">许可协议、法规标签</string>
+    <plurals name="app_lock_summary_count">
+        <item quantity="one">已锁定 1 个应用</item>
+        <item quantity="other">已锁定 <xliff:g id="count" example="3">%d</xliff:g> 个应用</item>
+    </plurals>
+    <!-- ZeroOne HotspotGuard -->
+    <string name="zeroone_hotspot_guard_title">实时热点守护</string>
+    <string name="zeroone_hotspot_guard_session">本次会话</string>
+    <string name="zeroone_hotspot_guard_active">已连接设备：%1$d · 已用移动数据：%2$s</string>
+    <string name="zeroone_hotspot_guard_last_session">热点已关闭 · 上次会话：%1$s</string>
+    <string name="zeroone_hotspot_guard_off">热点已关闭</string>
+    <string name="zeroone_hotspot_guard_limit">每次会话的数据上限</string>
+    <string name="zeroone_hotspot_guard_limit_summary">达到 %1$s 后关闭热点</string>
+    <string name="zeroone_hotspot_guard_custom">自定义…</string>
+    <string name="zeroone_hotspot_guard_custom_range">%1$s 至 %2$s</string>
+    <string name="zeroone_hotspot_guard_no_limit">无限制</string>
 </resources>

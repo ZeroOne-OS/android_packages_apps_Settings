@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 ZeroOne OS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- ZeroOne 自定义设置主页的轮播摘要 -->
+    <string-array name="zeroone_summaries">
+        <item>零冗余，一个目标：你的手机，你做主</item>
+        <item>调校一切，保留你喜欢的</item>
+        <item>零与一在此成就你的风格</item>
+        <item>自定义到称心如意</item>
+        <item>少些纠结，多些自定义</item>
+        <item>玻璃、渐变与好心情，尽在其中</item>
+        <item>你的快捷设置来电了，它们想要一个新造型</item>
+        <item>选项丰富，绝不妥协</item>
+        <item>基于 AOSP 构建，由 ZeroOne 塑造</item>
+        <item>酷炫功能都在这里</item>
+        <item>轻点一下，从零到一</item>
+        <item>让它属于你，再让它焕然一新</item>
+        <item>在 POCO 上精心调校，为你打磨</item>
+        <item>没有广告，没有唠叨，只有开关</item>
+        <item>警告：调校可能会上瘾</item>
+        <item>每一个像素，由你决定</item>
+        <item>再多一个开关也无妨</item>
+        <item>不含个性，请自行添加</item>
+        <item>自豪构建，绝不乞讨捐赠</item>
+        <item>别光幻想，动手调校</item>
+        <item>↑ ↑ ↓ ↓ ← → ← → B A</item>
+    </string-array>
+</resources>

@@ -25,4 +25,13 @@
 
     <string name="wellbeing_title">数字健康与家长控制</string>
     <string name="wellbeing_summary">屏幕使用时间、应用使用定时器、就寝时间安排</string>
+
+    <!-- Window blur settings -->
+    <string name="window_blurs">允许窗口级模糊</string>
+    <string name="blur_intensity_title">模糊强度</string>
+    <string name="blur_intensity_value">%1$d%%</string>
+    <string name="blur_settings_summary_on">开启（%1$d%%）</string>
+    <string name="blur_settings_summary_off">关闭</string>
+    <string name="heads_up_blur_title">模糊悬浮通知</string>
+    <string name="heads_up_blur_summary">让弹出通知拥有与通知栏相同的磨砂背景</string>
 </resources>

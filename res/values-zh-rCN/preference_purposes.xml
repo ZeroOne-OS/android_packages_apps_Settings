@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="notification_sound_enabled_title">启用通知声音</string>
+    <string name="notification_sound_enabled_purpose">启用通知声音</string>
+    <string name="print_job_id_parameter_description">由打印服务先前创建的打印任务的唯一标识符，以 UUID 字符串格式表示（例如 f81d4fae-7dec-11d0-a765-00a0c91e6bf6）。</string>
+</resources>

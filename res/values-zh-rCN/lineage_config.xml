@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="security_settings_face_enroll_finish_description_with_bp">现在你可以使用面部解锁手机或验证身份，例如登录应用或批准购买时</string>
+</resources>
