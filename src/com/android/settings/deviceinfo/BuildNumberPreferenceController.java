@@ -393,9 +393,9 @@ public class BuildNumberPreferenceController extends BasePreferenceController im
     @Override
     public void displayPreference(PreferenceScreen screen) {
         super.displayPreference(screen);
-        
-        LayoutPreference preference = (LayoutPreference) screen.findPreference(getPreferenceKey());
-        if (preference != null) {
+
+        Preference found = screen.findPreference(getPreferenceKey());
+        if (found instanceof LayoutPreference preference) {
             // Get the root view of your custom layout
             View widgetFrame = preference.findViewById(android.R.id.widget_frame);
             if (widgetFrame != null && widgetFrame.getParent() instanceof View) {
