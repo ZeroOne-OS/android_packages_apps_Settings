@@ -188,4 +188,9 @@
     <string name="zeroone_hotspot_guard_custom">Atur sendiri…</string>
     <string name="zeroone_hotspot_guard_custom_range">Dari %1$s sampai %2$s</string>
     <string name="zeroone_hotspot_guard_no_limit">Tanpa batas</string>
+
+    <!-- 32 kHz call codecs on the Bluetooth page -->
+    <string name="zeroone_bluetooth_hd_calls_title">Suara HD untuk panggilan</string>
+    <string name="zeroone_bluetooth_hd_calls_summary">Panggilan lebih jernih di earbud yang mendukung LC3 atau aptX Voice. Matikan lalu nyalakan lagi Bluetooth untuk menerapkan.</string>
+    <string name="zeroone_bluetooth_hd_calls_in_call">Tidak bisa diubah saat panggilan berlangsung</string>
 </resources>

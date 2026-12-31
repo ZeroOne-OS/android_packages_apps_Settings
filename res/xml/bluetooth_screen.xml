@@ -25,6 +25,12 @@
         android:summary="@string/bluetooth_screen_auto_on_summary"
         settings:controller="com.android.settings.bluetooth.BluetoothAutoOnPreferenceController"/>
 
+    <SwitchPreferenceCompat
+        android:key="zeroone_bluetooth_hd_calls"
+        android:title="@string/zeroone_bluetooth_hd_calls_title"
+        android:summary="@string/zeroone_bluetooth_hd_calls_summary"
+        settings:controller="com.android.settings.bluetooth.HdCallsPreferenceController"/>
+
     <Preference
         android:key="bluetooth_screen_bt_pair_rename_devices"
         android:title="@string/bluetooth_device_name"

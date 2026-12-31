@@ -594,4 +594,9 @@
     <string name="zeroone_hotspot_guard_custom">Custom…</string>
     <string name="zeroone_hotspot_guard_custom_range">From %1$s to %2$s</string>
     <string name="zeroone_hotspot_guard_no_limit">No limit</string>
+
+    <!-- 32 kHz call codecs on the Bluetooth page -->
+    <string name="zeroone_bluetooth_hd_calls_title">HD voice for calls</string>
+    <string name="zeroone_bluetooth_hd_calls_summary">Clearer calls on earbuds that support LC3 or aptX Voice. Turn Bluetooth off and on again to apply.</string>
+    <string name="zeroone_bluetooth_hd_calls_in_call">Can\'t be changed during a call</string>
 </resources>
