@@ -9,6 +9,10 @@
     <string name="zeroone_state_on">Aktif</string>
     <string name="zeroone_state_off">Mati</string>
 
+    <!-- Blur settings page (display > blur) -->
+    <string name="zeroone_blur_hide_notif_scrim_title">Sembunyikan scrim panel notifikasi</string>
+    <string name="zeroone_blur_hide_notif_scrim_summary">Hilangkan latar membulat di belakang notifikasi pada Setelan Cepat</string>
+
     <!-- Battery: charging history shortcut -->
     <string name="zeroone_charging_history_title">Riwayat pengisian</string>
     <string name="zeroone_charging_history_summary">Pantau daya watt, suhu baterai, dan durasi pengisian</string>

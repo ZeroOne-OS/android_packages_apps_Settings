@@ -21,6 +21,8 @@
     <string name="zeroone_blur_preview_headsup_title">Message</string>
     <string name="zeroone_blur_preview_headsup_body">Frosted heads-up preview</string>
     <string name="zeroone_blur_section_shade">Notification Shade</string>
+    <string name="zeroone_blur_hide_notif_scrim_title">Hide notification panel scrim</string>
+    <string name="zeroone_blur_hide_notif_scrim_summary">Remove the rounded backdrop behind notifications in Quick Settings</string>
     <string name="zeroone_blur_section_headsup">Heads-up Notifications</string>
     <string name="zeroone_blur_section_volume">Volume Panel</string>
     <string name="zeroone_blur_opacity_title">Background opacity</string>
