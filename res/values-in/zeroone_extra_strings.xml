@@ -193,4 +193,6 @@
     <string name="zeroone_bluetooth_hd_calls_title">Suara HD untuk panggilan</string>
     <string name="zeroone_bluetooth_hd_calls_summary">Panggilan lebih jernih di earbud yang mendukung LC3 atau aptX Voice. Matikan lalu nyalakan lagi Bluetooth untuk menerapkan.</string>
     <string name="zeroone_bluetooth_hd_calls_in_call">Tidak bisa diubah saat panggilan berlangsung</string>
+    <string name="bluetooth_details_audio_codec_title">Codec audio</string>
+    <string name="bluetooth_details_audio_codec_unavailable">Tidak tersedia</string>
 </resources>

@@ -599,4 +599,9 @@
     <string name="zeroone_bluetooth_hd_calls_title">HD voice for calls</string>
     <string name="zeroone_bluetooth_hd_calls_summary">Clearer calls on earbuds that support LC3 or aptX Voice. Turn Bluetooth off and on again to apply.</string>
     <string name="zeroone_bluetooth_hd_calls_in_call">Can\'t be changed during a call</string>
+
+    <!-- Title for the Bluetooth device details preference that chooses which audio codec a paired device is played with. [CHAR LIMIT=40] -->
+    <string name="bluetooth_details_audio_codec_title">Audio codec</string>
+    <!-- Summary shown when the audio codec of a paired device cannot be read or chosen. [CHAR LIMIT=40] -->
+    <string name="bluetooth_details_audio_codec_unavailable">Not available</string>
 </resources>
