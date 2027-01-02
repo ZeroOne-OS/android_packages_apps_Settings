@@ -27,6 +27,7 @@ import com.android.settings.supervision.SupervisionBypassUtils
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.LifecycleOwner
 import com.android.settings.R
 import com.android.settings.core.SubSettingLauncher
@@ -34,7 +35,6 @@ import com.android.settings.development.DevelopmentSettingsDashboardFragment
 import com.android.settings.spa.preference.ComposePreferenceController
 import com.android.settingslib.spa.framework.util.collectLatestWithLifecycle
 import com.android.settingslib.spa.widget.preference.PreferenceModel
-import com.android.settingslib.spa.widget.ui.SettingsIcon
 import com.android.settingslib.spaprivileged.framework.common.userManager
 import com.android.settingslib.spaprivileged.model.enterprise.Restrictions
 import com.android.settingslib.spaprivileged.settingsprovider.settingsGlobalBooleanFlow
@@ -42,6 +42,8 @@ import com.android.settingslib.spaprivileged.template.preference.RestrictedPrefe
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
+import org.zeroone.support.expressive.RowBadge
+import org.zeroone.support.expressive.ZeroOneExpressiveTheme
 
 class DeveloperOptionsController
 @JvmOverloads
@@ -93,7 +95,13 @@ constructor(
                 override val title =
                     stringResource(com.android.settingslib.R.string.development_settings_title)
                 override val icon = @Composable {
-                    SettingsIcon(ImageVector.vectorResource(R.drawable.ic_settings_development))
+                    ZeroOneExpressiveTheme {
+                        RowBadge(
+                            icon = ImageVector.vectorResource(R.drawable.ic_settings_development),
+                            size = 40.dp,
+                            turn = 2,
+                        )
+                    }
                 }
                 override val onClick = {
                     SubSettingLauncher(mContext).apply {
