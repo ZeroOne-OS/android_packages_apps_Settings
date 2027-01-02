@@ -53,8 +53,7 @@ public class FirmwareVersionPreferenceController extends BasePreferenceControlle
     public void displayPreference(PreferenceScreen screen) {
         super.displayPreference(screen);
         
-        LayoutPreference preference = (LayoutPreference) screen.findPreference(getPreferenceKey());
-        if (preference != null) {
+        if (screen.findPreference(getPreferenceKey()) instanceof LayoutPreference preference) {
             // Get the root view of your custom layout
             View widgetFrame = preference.findViewById(android.R.id.widget_frame);
             if (widgetFrame != null && widgetFrame.getParent() instanceof View) {
