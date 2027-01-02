@@ -25,4 +25,8 @@
     <string name="zeroone_idle_drain_summary">Pantau konsumsi baterai layar mati dan rasio deep sleep</string>
     <string name="zeroone_idle_drain_summary_last">Terakhir: %1$s · %2$d%% deep sleep</string>
     <string name="zeroone_idle_drain_keywords">idle, drain, deep sleep, siaga, semalaman, baterai</string>
+    <!-- Display: motion cues shortcut (anti-mabuk perjalanan) -->
+    <string name="zeroone_motion_cues_title">Indikator gerak</string>
+    <string name="zeroone_motion_cues_summary">Kurangi mabuk perjalanan dengan titik bergerak di tepi layar</string>
+    <string name="zeroone_motion_cues_keywords">indikator gerak, motion cues, mabuk perjalanan, motion sickness, kendaraan, mobil</string>
 </resources>

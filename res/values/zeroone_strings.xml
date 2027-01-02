@@ -58,4 +58,8 @@
     <string name="zeroone_idle_drain_summary">Monitor screen-off battery drain and deep sleep ratio</string>
     <string name="zeroone_idle_drain_summary_last">Last: %1$s · %2$d%% deep sleep</string>
     <string name="zeroone_idle_drain_keywords">idle, drain, deep sleep, standby, overnight, battery</string>
+    <!-- Display: motion cues shortcut (anti-motion sickness) -->
+    <string name="zeroone_motion_cues_title">Motion cues</string>
+    <string name="zeroone_motion_cues_summary">Reduce motion sickness with moving dots along screen edges</string>
+    <string name="zeroone_motion_cues_keywords">motion cues, motion sickness, vehicle, car, travel, dots</string>
 </resources>
